@@ -1,1 +1,1 @@
-Web application project
+IMDB clone website project.
