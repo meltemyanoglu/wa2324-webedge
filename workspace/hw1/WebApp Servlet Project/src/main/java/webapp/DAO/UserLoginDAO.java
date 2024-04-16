@@ -26,7 +26,7 @@ public class UserLoginDAO extends AbstractDAO<User> {
 	
 	private static final String STATEMENT = 
             "SELECT name, surname, email, username, password"
-        + "FROM movie.User WHERE username = ? AND password = ?";
+          + "FROM movie.User WHERE username = ? AND password = ?";
 
 	private final String username;
 	private final String password;
@@ -59,7 +59,7 @@ public class UserLoginDAO extends AbstractDAO<User> {
 	                        rs.getString("username"), 
 	                        rs.getString("password"));
 	
-			LOGGER.info("User: %d successfully listed.", username, password);
+			LOGGER.info("User: %d successfully logged in.", username, password);
 		} finally {
 			if (rs != null) {
 				rs.close();
