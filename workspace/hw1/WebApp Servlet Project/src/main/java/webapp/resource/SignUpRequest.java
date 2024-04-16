@@ -12,6 +12,7 @@ public class SignUpRequest {
 	private String surname;
 	private String email;
 	private String password;
+	
 	/**
 	 * @param username the username to set
 	 */

@@ -1,7 +1,7 @@
 /**
  * 
  */
-package it.unipd.dei.webapp.database;
+package webapp.DAO;
 import webapp.resource.User;
 
 import java.sql.Connection;
