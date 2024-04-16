@@ -25,16 +25,26 @@ public class Person {
     //The birthplace of the person.
     private final String birthplace;
     
-    //The birthdate of the person;
+    //The birthdate of the person.
     private final Date birthdate;
     
-    public Person(final String name, final String surname, final String gender, final Role role, final String birthplace, final Date birthdate) {
+    //The photo of the person.
+    private final byte[] photo;
+    
+    //The mediatype of the photo.
+    private final String photoMediaType;
+    
+    public Person(final String name, final String surname, final String gender,
+            final Role role, final String birthplace, final Date birthdate,
+            final byte[] photo, final String photoMediaType) {
         this.name = name;
         this.surname = surname;
         this.gender = gender;
         this.role = role;
         this.birthplace = birthplace;
         this.birthdate = birthdate;
+        this.photo = photo;
+        this.photoMediaType = photoMediaType;
     }
     
     public final String getName(){
@@ -69,4 +79,22 @@ public class Person {
     public final Date getBirthdate(){
         return birthdate;
     }
+    
+    public final byte[] getPhoto() {
+        return photo;
+    }
+
+    public final String getPhotoMediaType() {
+        return photoMediaType;
+    }
+    
+    public final boolean hasPhoto() {
+        return photo != null && photo.length > 0 && photoMediaType != null && !photoMediaType.isBlank();
+    }
+    
+    public final int getPhotoSize() {
+        return photo != null ? photo.length : Integer.MIN_VALUE;
+    }
+    
+    
 }

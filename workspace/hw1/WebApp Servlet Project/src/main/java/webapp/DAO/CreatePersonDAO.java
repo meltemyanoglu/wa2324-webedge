@@ -15,7 +15,9 @@ import java.sql.SQLException;
  */
 public class CreatePersonDAO extends AbstractDAO {
     
-    private static final String STATEMENT = "INSERT INTO movie.Person (name, surname, gender, role, birthplace, birthdate) VALUES (?, ?, ?, ?, ?, ?)";
+    private static final String STATEMENT = 
+            "INSERT INTO movie.Person (name, surname, gender, role, birthplace, birthdate, photo, photoMediaType) "
+            + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
     
     private final Person person;
     
@@ -43,6 +45,8 @@ public class CreatePersonDAO extends AbstractDAO {
             pstmt.setString(4, person.getRoleString());
             pstmt.setString(5, person.getBirthplace());
             pstmt.setDate(6, person.getBirthdate());
+            pstmt.setBytes(7, person.getPhoto());
+            pstmt.setString(8, person.getPhotoMediaType());
 
             pstmt.execute();
 
