@@ -8,7 +8,7 @@ package webapp.resource;
  *
  * @author vladislavtihonov
  */
-enum Role {
+public enum Role {
     Actor,
     Director,
     Writer,
