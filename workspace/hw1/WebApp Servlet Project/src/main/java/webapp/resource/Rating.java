@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package it.unipd.dei.webapp.resource;
+package webapp.resource;
 
 /**
  * Represents the data about a rating.
