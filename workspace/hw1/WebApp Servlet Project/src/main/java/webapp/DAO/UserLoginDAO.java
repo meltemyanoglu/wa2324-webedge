@@ -1,7 +1,5 @@
 package webapp.DAO;
 
-import webapp.resource.Person;
-import webapp.resource.Role;
 import webapp.resource.User;
 
 import java.io.IOException;
@@ -10,17 +8,6 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-
-//import javax.servlet.RequestDispatcher;
-//import javax.servlet.ServletException;
-//import javax.servlet.annotation.WebServlet;
-//import javax.servlet.http.HttpServlet;
-//import javax.servlet.http.HttpServletRequest;
-//import javax.servlet.http.HttpServletResponse;
-//import javax.servlet.http.HttpSession;
-
-//import org.apache.catalina.Session;
-
 
 public class UserLoginDAO extends AbstractDAO<User> {
 	
@@ -31,7 +18,7 @@ public class UserLoginDAO extends AbstractDAO<User> {
 	private final String username;
 	private final String password;
 	
-	public UserLoginDAO(final Connection con, final String username, final String password) {
+	public UserLoginDAO (final Connection con, final String username, final String password) {
 		super(con);
 	    this.username = username;
 	    this.password = password;
@@ -59,7 +46,7 @@ public class UserLoginDAO extends AbstractDAO<User> {
 	                        rs.getString("username"), 
 	                        rs.getString("password"));
 	
-			LOGGER.info("User: %d successfully logged in.", username, password);
+			LOGGER.info("User %d successfully logged in.", username, password);
 		} finally {
 			if (rs != null) {
 				rs.close();
@@ -68,7 +55,6 @@ public class UserLoginDAO extends AbstractDAO<User> {
 			if (pstmt != null) {
 				pstmt.close();
 			}
-	
 		}
 	
 		this.outputParam = user;
