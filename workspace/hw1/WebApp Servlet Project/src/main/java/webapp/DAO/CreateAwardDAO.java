@@ -2,6 +2,7 @@ package webapp.DAO;
 import webapp.DAO.AbstractDAO;
 import webapp.resource.Award;
 import java.sql.Connection;
+import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
@@ -38,7 +39,7 @@ public class CreateAwardDAO extends AbstractDAO {
             pstmt = con.prepareStatement(STATEMENT);
             pstmt.setInt(1, award.getAwardId());
             pstmt.setString(2, award.getCategory());
-            pstmt.setDate(3, award.getYear());
+            pstmt.setDate(3, (Date) award.getYear());
             pstmt.setString(4, award.getGenre());
     
 
