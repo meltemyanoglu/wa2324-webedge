@@ -1,7 +1,7 @@
 
 package webapp.DAO;
-import it.unipd.dei.webapp.database.AbstractDAO;
-import webapp.resource.Person;
+import webapp.DAO.AbstractDAO;
+import webapp.resource.Movie;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 
-package it.unipd.dei.webapp.database;
+package webapp.DAO;
 
-import it.unipd.dei.webapp.resource.Rating;
+import webapp.resource.Rating;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
