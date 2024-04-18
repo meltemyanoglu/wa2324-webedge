@@ -62,7 +62,7 @@ VALUES
     (100024, 'Charlize', 'Theron', 'Female', 'Benoni, Transvaal Province, South Africa', '1975-08-07', bytea('D:\image24.jpg'), 'Actor'),
     (100025, 'Tim', 'Burton', 'Male', 'Burbank, California, USA', '1958-08-25', bytea('D:\image25.jpg'), 'Director'),
     (100026, 'Nicole', 'Kidman', 'Female', 'Honolulu, Hawaii, USA', '1967-06-20', bytea('D:\image26.jpg'), 'Actor'),
-    (100027, 'Ridley', 'Scott', 'Male', 'South Shields, County Durham, England', '1937-11-30', bytea('D:\image27.jpg'), 'Director'),
+    (100027, 'Ridley', 'Scott', 'Male', 'South Shields, County Durham, England', '1937-11-30', bytea('D:\image27.jpg'), 'Director'), -- Gladiator, Blade Runner
     (100028, 'Julia', 'Roberts', 'Female', 'Smyrna, Georgia, USA', '1967-10-28', bytea('D:\image28.jpg'), 'Actor'),
     (100029, 'Francis', 'Ford Coppola', 'Male', 'Detroit, Michigan, USA', '1939-04-07', bytea('D:\image29.jpg'), 'Director'),
     (100030, 'Anne', 'Hathaway', 'Female', 'Brooklyn, New York City, New York, USA', '1982-11-12', bytea('D:\image30.jpg'), 'Actor');
@@ -75,7 +75,18 @@ VALUES
     (100037, 'Steven', 'Spielberg', 'Male', 'Cincinnati, Ohio, USA', '1946-12-18', bytea('D:\image37.jpg'), 'Producer'),
     (100038, 'Scott', 'Rudin', 'Male', 'Baldwin, New York, USA', '1958-07-14', bytea('D:\image38.jpg'), 'Producer'),
     (100039, 'Denise', 'Di Novi', 'Female', 'Los Angeles, California, USA', '1956-05-21', bytea('D:\image39.jpg'), 'Producer'),
-    (100040, 'Brian', 'Grazer', 'Male', 'Los Angeles, California, USA', '1951-07-12', bytea('D:\image40.jpg'), 'Producer');
+    (100040, 'Brian', 'Grazer', 'Male', 'Los Angeles, California, USA', '1951-07-12', bytea('D:\image40.jpg'), 'Producer')
+    (100041, 'Hayao', 'Miyazaki', 'Male', 'Tokyo, Japan', '1941-01-01', bytea('D:\image41.jpg'), 'Director'),  -- Studio Ghibli co-founder
+    (100042, 'Bong', 'Joon-ho', 'Male', 'Daegu, South Korea', '1969-09-13', bytea('D:\image42.jpg'), 'Director'),  -- Parasite
+    (100043, 'Sidney', 'Lumet', 'Male', 'Philadelphia, Pennsylvania, USA', '1924-06-25', bytea('D:\image43.jpg'), 'Director'),  -- 12 Angry Men
+    (100044, 'John', 'Hughes', 'Male', 'Northbrook, Illinois, USA', '1950-02-18', bytea('D:\image44.jpg'), 'Director'),  -- The Breakfast Club
+    (100045, 'David', 'Fincher', 'Male', 'Denver, Colorado, USA', '1962-08-29', bytea('D:\image45.jpg'), 'Director'),  -- Fight Club, Se7en
+    (100046, 'Frank', 'Darabont', 'Male', 'New Jersey, USA', '1959-01-28', bytea('D:\image46.jpg'), 'Director'),  -- The Shawshank Redemption, The Green Mile
+    (100047, 'Stanley', 'Kubrick', 'Male', 'New York City, New York, USA', '1928-07-26', bytea('D:\image47.jpg'), 'Director'),  -- The Shining, 2001: A Space Odyssey 
+    (100049, 'Clint', 'Eastwood', 'Male', 'San Francisco, California, USA', '1930-05-31', bytea('D:\image49.jpg'), 'Actor, Director'),
+    (100050, 'Morgan', 'Freeman', 'Male', 'Memphis, Tennessee, USA', '1937-06-01', bytea('D:\image50.jpg'), 'Actor'),
+    (100051, 'Tom', 'Cruise', 'Male', 'Syracuse, New York, USA', '1962-07-03', bytea('D:\image51.jpg'), 'Actor');
+
 
     -- Add more persons as needed;
 
@@ -111,10 +122,46 @@ VALUES
     (200027, 'American History X', 'Tony Kaye', '1998-10-30', 'Drama'),
     (200028, 'The Godfather: Part III', 'Francis Ford Coppola', '1990-12-25', 'Crime, Drama'),
     (200029, 'The Sixth Sense', 'M. Night Shyamalan', '1999-08-06', 'Drama, Mystery, Thriller'),
-    (200030, 'The Truman Show', 'Peter Weir', '1998-06-05', 'Comedy, Drama, Sci-Fi');
-
+    (200030, 'The Truman Show', 'Peter Weir', '1998-06-05', 'Comedy, Drama, Sci-Fi'),
+    (200031, 'Whiplash', 'Damien Chazelle', '2014-10-10', 'Drama, Music'),
+    (200032, '12 Angry Men', 'Sidney Lumet', '1957-04-11', 'Drama'),
+    (200033, 'The Big Lebowski', 'Joel Coen, Ethan Coen', '1998-03-06', 'Comedy, Crime'),
+    (200034, 'Blade Runner', 'Ridley Scott', '1982-06-25', 'Neo-Noir, Sci-Fi'),
+    (200035, 'Spirited Away', 'Hayao Miyazaki', '2001-07-20', 'Animation, Adventure, Family'),
+    (200036, 'Parasite', 'Bong Joon-ho', '2019-05-30', 'Black Comedy, Crime, Thriller'),
+    (200037, 'Good Will Hunting', 'Gus Van Sant', '1997-12-10', 'Drama'),
+    (200038, 'The Princess Bride', 'Rob Reiner', '1987-09-25', 'Adventure, Comedy, Fantasy'),
+    (200039, 'The Shining', 'Stanley Kubrick', '1980-05-23', 'Horror, Mystery, Psychological'),
+    (200040, 'Raiders of the Lost Ark', 'Steven Spielberg', '1981-06-12', 'Action, Adventure'),
+    (200041, 'The Grand Budapest Hotel', 'Wes Anderson', '2014-02-21', 'Comedy, Crime'),
+    (200031, 'Whiplash', 'Damien Chazelle', '2014-10-10', 'Drama, Music'),
+    (200032, '12 Angry Men', 'Sidney Lumet', '1957-04-11', 'Drama'),
+    (200033, 'The Big Lebowski', 'Joel Coen, Ethan Coen', '1998-03-06', 'Comedy, Crime'),
+    (200034, 'Blade Runner', 'Ridley Scott', '1982-06-25', 'Neo-Noir, Sci-Fi'),
+    (200035, 'Spirited Away', 'Hayao Miyazaki', '2001-07-20', 'Animation, Adventure, Family'),
+    (200036, 'Parasite', 'Bong Joon-ho', '2019-05-30', 'Black Comedy, Crime, Thriller'),
+    (200037, 'Good Will Hunting', 'Gus Van Sant', '1997-12-10', 'Drama'),
+    (200038, 'The Princess Bride', 'Rob Reiner', '1987-09-25', 'Adventure, Comedy, Fantasy'),
+    (200039, 'The Shining', 'Stanley Kubrick', '1980-05-23', 'Horror, Mystery, Psychological'),
+    (200040, 'Raiders of the Lost Ark', 'Steven Spielberg', '1981-06-12', 'Action, Adventure'),
+    (200041, 'The Grand Budapest Hotel', 'Wes Anderson', '2014-02-21', 'Comedy, Crime'),
+    (200042, 'Kill Bill: Vol. 1', 'Quentin Tarantino', '2003-10-10', 'Action, Crime'),
+    (200043, 'Casablanca', 'Michael Curtiz', '1942-01-23', 'Drama, Romance, War'),
+    (200044, '2001: A Space Odyssey', 'Stanley Kubrick', '1968-04-02', 'Sci-Fi'),
+    (200045, 'The Breakfast Club', 'John Hughes', '1985-02-15', 'Comedy, Drama'),
+    (200046, 'The Thing', 'John Carpenter', '1982-06-25', 'Horror, Sci-Fi'),
+    (200047, 'Back to the Future', 'Robert Zemeckis', '1985-07-03', 'Adventure, Comedy, Sci-Fi'),
+    (200048, 'The Big Lebowski', 'Joel Coen, Ethan Coen', '1998-03-06', 'Comedy, Crime'),  -- Duplicate entry for demonstration purposes
+    (200049, 'The Big Lebowski (Special Edition)', 'Joel Coen, Ethan Coen', '1998-03-06', 'Comedy, Crime'),  -- Variation to show handling duplicates
+    (200050, 'Inception (Directors Cut)', 'Christopher Nolan', '2010-07-16', 'Action, Sci-Fi, Thriller'),  -- Variation to show handling duplicates
+    (200051, 'The Good, the Bad and the Ugly', 'Sergio Leone', '1966-12-16', 'Western'),
+    (200052, 'Seven Samurai', 'Akira Kurosawa', '1954-04-26', 'Drama, Historical, War');
+    
+   
 
 -- Populate Award table
+INSERT INTO Award (AwardId, category, year, genre) 
+VALUES 
     (300001, 200001, 100002, 'Leonardo DiCaprio', '2011-01-01', 'Best Actor', 'Action, Sci-Fi, Thriller'),
     (300002, 200002, 100003, 'Meryl Streep', '1998-01-01', 'Best Actress', 'Drama, Romance'),
     (300003, 200001, NULL, 'Inception', '2011-01-01', 'Best Picture', 'Action, Sci-Fi, Thriller'),
@@ -165,6 +212,8 @@ VALUES
     (300048, 200002, 100023, 'James Cameron', '1998-01-01', 'Best Director', 'Drama, Romance'),
     (300049, 200027, 100024, 'Charlize Theron', '1999-01-01', 'Best Actress', 'Drama'),
     (300050, 200010, 100025, 'Tim Burton', '2000-01-01', 'Best Director', 'Action, Sci-Fi');
+   
+
 
 
 -- Populate Rates table (assuming some user rates some movies)
@@ -233,7 +282,7 @@ VALUES
 -- Populate Participates table (assigning persons to movies)
 INSERT INTO Participates (movieID, personID) 
 VALUES 
-    (200021, 100015), -- Steven Spielberg directed Gladiator
+    (200021, 100027), -- Ridley Scott directed Gladiator
     (200021, 100007), -- Brad Pitt acted in Gladiator
     (200022, 100004), -- Francis Ford Coppola directed The Godfather: Part II
     (200022, 100019), -- Robert De Niro acted in The Godfather: Part II
