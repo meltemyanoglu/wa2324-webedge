@@ -7,7 +7,7 @@ import java.util.Date;
 
 public class Award {
     private int AwardId;
-    private String Category;;
+    private String Category;
     private Date Year;
     private String genre;
  

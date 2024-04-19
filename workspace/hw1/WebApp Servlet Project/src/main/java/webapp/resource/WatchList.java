@@ -1,0 +1,65 @@
+package webapp.resource;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class WatchList {
+    private int id;
+    private String name;
+    private List<Movie> movies;
+
+    public WatchList(String name) {
+        this.name = name;
+        this.movies = new ArrayList<>();
+    }
+
+    // Getter and setter methods
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public List<Movie> getMovies() {
+        return movies;
+    }
+
+    public void setMovies(List<Movie> movies) {
+        this.movies = movies;
+    }
+
+    // Method to add a movie to the watchlist
+    public void addMovie(Movie movie) {
+        movies.add(movie);
+    }
+
+    // Method to remove a movie from the watchlist
+    public void removeMovie(Movie movie) {
+        movies.remove(movie);
+    }
+
+    // Method to get the size of the watchlist
+    public int size() {
+        return movies.size();
+    }
+
+    // Method to check if the watchlist is empty
+    public boolean isEmpty() {
+        return movies.isEmpty();
+    }
+
+    // Method to clear all movies from the watchlist
+    public void clear() {
+        movies.clear();
+    }
+}
