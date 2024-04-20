@@ -22,8 +22,8 @@ import java.sql.SQLException;
  *
  */
 
-@WebServlet(name="usercreateservlet", urlPatterns="/createuser")
-public class CreateUserServlet extends AbstractDatabaseServlet {
+@WebServlet(name="registeruserservlet", urlPatterns="/registeruser")
+public class RegisterUserServlet extends AbstractDatabaseServlet {
 	
 	private static String bytesToHex(byte[] hash) {
 	    StringBuilder hexString = new StringBuilder(2 * hash.length);
@@ -69,24 +69,18 @@ public class CreateUserServlet extends AbstractDatabaseServlet {
 			// creates a new object for accessing the database and stores the employee
 			new CreateUserDAO(getConnection(), u).access();
 
-			LOGGER.info("User %d successfully created in the database.", email);
+			LOGGER.info("User %d successfully registered in the database.", email);
 
-		} catch (NumberFormatException ex) {
-			
-			m = "Cannot create the employee. Invalid input parameters: badge, age, and salary must be integer." + "E100" + ex.getMessage();
-
-			LOGGER.error("Cannot create the employee. Invalid input parameters: badge, age, and salary must be integer.", ex);
-			
 		} catch (SQLException ex) {
 			if ("23505".equals(ex.getSQLState())) {
-				m = String.format("Cannot create the employee: employee %d already exists.", email, "E300", ex.getMessage());
+				m = String.format("Cannot register the user: user %d already exists.", email, "E300", ex.getMessage());
 
-				LOGGER.error(new StringFormattedMessage("Cannot create the employee: employee %d already exists.", email), ex);
+				LOGGER.error(new StringFormattedMessage("Cannot register the user: user %d already exists.", email), ex);
 				
 			} else {
-				m = ("Cannot create the employee: unexpected error while accessing the database." + "E200" + ex.getMessage());
+				m = ("Cannot register the user: unexpected error while accessing the database." + "E200" + ex.getMessage());
 
-				LOGGER.error("Cannot create the employee: unexpected error while accessing the database.", ex);
+				LOGGER.error("Cannot register the user: unexpected error while accessing the database.", ex);
 			}
 		
 		} catch (NoSuchAlgorithmException e) {
@@ -106,11 +100,11 @@ public class CreateUserServlet extends AbstractDatabaseServlet {
 			out.printf("<html lang=\"en\">%n");
 			out.printf("<head>%n");
 			out.printf("<meta charset=\"utf-8\">%n");
-			out.printf("<title>Create Employee</title>%n");
+			out.printf("<title>Register User</title>%n");
 			out.printf("</head>%n");
 
 			out.printf("<body>%n");
-			out.printf("<h1>Create Employee</h1>%n");
+			out.printf("<h1>Register User</h1>%n");
 			out.printf("<hr/>%n");
 
 			if (!(m == null)) {
@@ -138,10 +132,10 @@ public class CreateUserServlet extends AbstractDatabaseServlet {
 			// close the output stream
 			out.close();
 		} catch (IOException ex) {
-			LOGGER.error(new StringFormattedMessage("Unable to send response when creating employee %d.", email), ex);
+			LOGGER.error(new StringFormattedMessage("Unable to send response when registering user %d.", email), ex);
 			throw ex;
 		} finally {
-			LOGGER.info(new StringFormattedMessage("User %d created succesfully in the database.", username));
+			LOGGER.info(new StringFormattedMessage("User %d registered succesfully in the database.", email));
 		}
 		
 	}
