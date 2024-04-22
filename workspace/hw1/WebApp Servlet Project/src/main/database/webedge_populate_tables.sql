@@ -33,61 +33,59 @@ VALUES
     ('averyhill@yahoo.com', 'Avery', 'Hill', 'averyh', 'Av3ry!@#');
 
 
--- Populate Person table
-INSERT INTO Person (personID, name, surname, gender, birthplace, birthdate, photo, role) 
-VALUES 
-    (100001, 'Steven', 'Spielberg', 'Male', 'Cincinnati, Ohio, USA', '1946-12-18', bytea('D:\image1.jpg'), 'Director'),
-    (100002, 'Leonardo', 'DiCaprio', 'Male', 'Los Angeles, California, USA', '1974-11-11', bytea('D:\image2.jpg'), 'Actor'),
-    (100003, 'Meryl', 'Streep', 'Female', 'Summit, New Jersey, USA', '1949-06-22', bytea('D:\image3.jpg'), 'Actor'),
-    (100004, 'Tom', 'Hanks', 'Male', 'Concord, California, USA', '1956-07-09', bytea('D:\image4.jpg'), 'Actor'),
-    (100005, 'Christopher', 'Nolan', 'Male', 'London, England', '1970-07-30', bytea('D:\image5.jpg'), 'Director'),
-    (100006, 'Emma', 'Watson', 'Female', 'Paris, France', '1990-04-15', bytea('D:\image6.jpg'), 'Actor'),
-    (100007, 'Brad', 'Pitt', 'Male', 'Shawnee, Oklahoma, USA', '1963-12-18', bytea('D:\image7.jpg'), 'Actor'),
-    (100008, 'Angelina', 'Jolie', 'Female', 'Los Angeles, California, USA', '1975-06-04', bytea('D:\image8.jpg'), 'Actor'),
-    (100009, 'Quentin', 'Tarantino', 'Male', 'Knoxville, Tennessee, USA', '1963-03-27', bytea('D:\image9.jpg'), 'Director'),
-    (100010, 'Natalie', 'Portman', 'Female', 'Jerusalem, Israel', '1981-06-09', bytea('D:\image10.jpg'), 'Actor'),
-    (100011, 'Johnny', 'Depp', 'Male', 'Owensboro, Kentucky, USA', '1963-06-09', bytea('D:\image11.jpg'), 'Actor'),
-    (100012, 'Martin', 'Scorsese', 'Male', 'Queens, New York City, New York, USA', '1942-11-17', bytea('D:\image12.jpg'), 'Director'),
-    (100013, 'Scarlett', 'Johansson', 'Female', 'New York City, New York, USA', '1984-11-22', bytea('D:\image13.jpg'), 'Actor'),
-    (100014, 'Bradley', 'Cooper', 'Male', 'Philadelphia, Pennsylvania, USA', '1975-01-05', bytea('D:\image14.jpg'), 'Actor'),
-    (100015, 'Alfred', 'Hitchcock', 'Male', 'Leytonstone, London, England', '1899-08-13', bytea('D:\image15.jpg'), 'Director'),
-    (100016, 'Jennifer', 'Lawrence', 'Female', 'Indian Hills, Kentucky, USA', '1990-08-15', bytea('D:\image16.jpg'), 'Actor'),
-    (100017, 'Woody', 'Allen', 'Male', 'The Bronx, New York City, New York, USA', '1935-12-01', bytea('D:\image17.jpg'), 'Director'),
-    (100018, 'Emma', 'Stone', 'Female', 'Scottsdale, Arizona, USA', '1988-11-06', bytea('D:\image18.jpg'), 'Actor'),
-    (100019, 'Robert', 'De Niro', 'Male', 'New York City, New York, USA', '1943-08-17', bytea('D:\image19.jpg'), 'Actor'),
-    (100020, 'Steven', 'Soderbergh', 'Male', 'Atlanta, Georgia, USA', '1963-01-14', bytea('D:\image20.jpg'), 'Director'),
-    (100021, 'Cate', 'Blanchett', 'Female', 'Melbourne, Victoria, Australia', '1969-05-14', bytea('D:\image21.jpg'), 'Actor'),
-    (100022, 'George', 'Clooney', 'Male', 'Lexington, Kentucky, USA', '1961-05-06', bytea('D:\image22.jpg'), 'Actor'),
-    (100023, 'James', 'Cameron', 'Male', 'Kapuskasing, Ontario, Canada', '1954-08-16', bytea('D:\image23.jpg'), 'Director'),
-    (100024, 'Charlize', 'Theron', 'Female', 'Benoni, Transvaal Province, South Africa', '1975-08-07', bytea('D:\image24.jpg'), 'Actor'),
-    (100025, 'Tim', 'Burton', 'Male', 'Burbank, California, USA', '1958-08-25', bytea('D:\image25.jpg'), 'Director'),
-    (100026, 'Nicole', 'Kidman', 'Female', 'Honolulu, Hawaii, USA', '1967-06-20', bytea('D:\image26.jpg'), 'Actor'),
-    (100027, 'Ridley', 'Scott', 'Male', 'South Shields, County Durham, England', '1937-11-30', bytea('D:\image27.jpg'), 'Director'), -- Gladiator, Blade Runner
-    (100028, 'Julia', 'Roberts', 'Female', 'Smyrna, Georgia, USA', '1967-10-28', bytea('D:\image28.jpg'), 'Actor'),
-    (100029, 'Francis', 'Ford Coppola', 'Male', 'Detroit, Michigan, USA', '1939-04-07', bytea('D:\image29.jpg'), 'Director'),
-    (100030, 'Anne', 'Hathaway', 'Female', 'Brooklyn, New York City, New York, USA', '1982-11-12', bytea('D:\image30.jpg'), 'Actor');
-    (100031, 'Aaron', 'Sorkin', 'Male', 'New York City, New York, USA', '1961-06-09', bytea('D:\image31.jpg'), 'Writer'),
-    (100032, 'Emma', 'Thompson', 'Female', 'Paddington, London, England', '1959-04-15', bytea('D:\image32.jpg'), 'Writer'),
-    (100033, 'Christopher', 'Nolan', 'Male', 'London, England', '1970-07-30', bytea('D:\image33.jpg'), 'Writer'),
-    (100034, 'Greta', 'Gerwig', 'Female', 'Sacramento, California, USA', '1983-08-04', bytea('D:\image34.jpg'), 'Writer'),
-    (100035, 'Quentin', 'Tarantino', 'Male', 'Knoxville, Tennessee, USA', '1963-03-27', bytea('D:\image35.jpg'), 'Writer'),
-    (100036, 'Kathleen', 'Kennedy', 'Female', 'Berkeley, California, USA', '1953-06-05', bytea('D:\image36.jpg'), 'Producer'),
-    (100037, 'Steven', 'Spielberg', 'Male', 'Cincinnati, Ohio, USA', '1946-12-18', bytea('D:\image37.jpg'), 'Producer'),
-    (100038, 'Scott', 'Rudin', 'Male', 'Baldwin, New York, USA', '1958-07-14', bytea('D:\image38.jpg'), 'Producer'),
-    (100039, 'Denise', 'Di Novi', 'Female', 'Los Angeles, California, USA', '1956-05-21', bytea('D:\image39.jpg'), 'Producer'),
-    (100040, 'Brian', 'Grazer', 'Male', 'Los Angeles, California, USA', '1951-07-12', bytea('D:\image40.jpg'), 'Producer')
-    (100041, 'Hayao', 'Miyazaki', 'Male', 'Tokyo, Japan', '1941-01-01', bytea('D:\image41.jpg'), 'Director'),  -- Studio Ghibli co-founder
-    (100042, 'Bong', 'Joon-ho', 'Male', 'Daegu, South Korea', '1969-09-13', bytea('D:\image42.jpg'), 'Director'),  -- Parasite
-    (100043, 'Sidney', 'Lumet', 'Male', 'Philadelphia, Pennsylvania, USA', '1924-06-25', bytea('D:\image43.jpg'), 'Director'),  -- 12 Angry Men
-    (100044, 'John', 'Hughes', 'Male', 'Northbrook, Illinois, USA', '1950-02-18', bytea('D:\image44.jpg'), 'Director'),  -- The Breakfast Club
-    (100045, 'David', 'Fincher', 'Male', 'Denver, Colorado, USA', '1962-08-29', bytea('D:\image45.jpg'), 'Director'),  -- Fight Club, Se7en
-    (100046, 'Frank', 'Darabont', 'Male', 'New Jersey, USA', '1959-01-28', bytea('D:\image46.jpg'), 'Director'),  -- The Shawshank Redemption, The Green Mile
-    (100047, 'Stanley', 'Kubrick', 'Male', 'New York City, New York, USA', '1928-07-26', bytea('D:\image47.jpg'), 'Director'),  -- The Shining, 2001: A Space Odyssey 
-    (100049, 'Clint', 'Eastwood', 'Male', 'San Francisco, California, USA', '1930-05-31', bytea('D:\image49.jpg'), 'Actor, Director'),
-    (100050, 'Morgan', 'Freeman', 'Male', 'Memphis, Tennessee, USA', '1937-06-01', bytea('D:\image50.jpg'), 'Actor'),
-    (100051, 'Tom', 'Cruise', 'Male', 'Syracuse, New York, USA', '1962-07-03', bytea('D:\image51.jpg'), 'Actor');
-
-
+INSERT INTO Person (personID, name, surname, gender, birthplace, birthdate, photo, role)
+VALUES
+    (100001, 'Steven', 'Spielberg', 'Male', 'Cincinnati, Ohio, USA', '1946-12-18', bytea('D:\\image1.jpg'), 'Director'),
+    (100002, 'Leonardo', 'DiCaprio', 'Male', 'Los Angeles, California, USA', '1974-11-11', bytea('D:\\image2.jpg'), 'Actor'),
+    (100003, 'Meryl', 'Streep', 'Female', 'Summit, New Jersey, USA', '1949-06-22', bytea('D:\\image3.jpg'), 'Actor'),
+    (100004, 'Tom', 'Hanks', 'Male', 'Concord, California, USA', '1956-07-09', bytea('D:\\image4.jpg'), 'Actor'),
+    (100005, 'Christopher', 'Nolan', 'Male', 'London, England', '1970-07-30', bytea('D:\\image5.jpg'), 'Director'),
+    (100006, 'Emma', 'Watson', 'Female', 'Paris, France', '1990-04-15', bytea('D:\\image6.jpg'), 'Actor'),
+    (100007, 'Brad', 'Pitt', 'Male', 'Shawnee, Oklahoma, USA', '1963-12-18', bytea('D:\\image7.jpg'), 'Actor'),
+    (100008, 'Angelina', 'Jolie', 'Female', 'Los Angeles, California, USA', '1975-06-04', bytea('D:\\image8.jpg'), 'Actor'),
+    (100009, 'Quentin', 'Tarantino', 'Male', 'Knoxville, Tennessee, USA', '1963-03-27', bytea('D:\\image9.jpg'), 'Director'),
+    (100010, 'Natalie', 'Portman', 'Female', 'Jerusalem, Israel', '1981-06-09', bytea('D:\\image10.jpg'), 'Actor'),
+    (100011, 'Johnny', 'Depp', 'Male', 'Owensboro, Kentucky, USA', '1963-06-09', bytea('D:\\image11.jpg'), 'Actor'),
+    (100012, 'Martin', 'Scorsese', 'Male', 'Queens, New York City, New York, USA', '1942-11-17', bytea('D:\\image12.jpg'), 'Director'),
+    (100013, 'Scarlett', 'Johansson', 'Female', 'New York City, New York, USA', '1984-11-22', bytea('D:\\image13.jpg'), 'Actor'),
+    (100014, 'Bradley', 'Cooper', 'Male', 'Philadelphia, Pennsylvania, USA', '1975-01-05', bytea('D:\\image14.jpg'), 'Actor'),
+    (100015, 'Alfred', 'Hitchcock', 'Male', 'Leytonstone, London, England', '1899-08-13', bytea('D:\\image15.jpg'), 'Director'),
+    (100016, 'Jennifer', 'Lawrence', 'Female', 'Indian Hills, Kentucky, USA', '1990-08-15', bytea('D:\\image16.jpg'), 'Actor'),
+    (100017, 'Woody', 'Allen', 'Male', 'The Bronx, New York City, New York, USA', '1935-12-01', bytea('D:\\image17.jpg'), 'Director'),
+    (100018, 'Emma', 'Stone', 'Female', 'Scottsdale, Arizona, USA', '1988-11-06', bytea('D:\\image18.jpg'), 'Actor'),
+    (100019, 'Robert', 'De Niro', 'Male', 'New York City, New York, USA', '1943-08-17', bytea('D:\\image19.jpg'), 'Actor'),
+    (100020, 'Steven', 'Soderbergh', 'Male', 'Atlanta, Georgia, USA', '1963-01-14', bytea('D:\\image20.jpg'), 'Director'),
+    (100021, 'Cate', 'Blanchett', 'Female', 'Melbourne, Victoria, Australia', '1969-05-14', bytea('D:\\image21.jpg'), 'Actor'),
+    (100022, 'George', 'Clooney', 'Male', 'Lexington, Kentucky, USA', '1961-05-06', bytea('D:\\image22.jpg'), 'Actor'),
+    (100023, 'James', 'Cameron', 'Male', 'Kapuskasing, Ontario, Canada', '1954-08-16', bytea('D:\\image23.jpg'), 'Director'),
+    (100024, 'Charlize', 'Theron', 'Female', 'Benoni, Transvaal Province, South Africa', '1975-08-07', bytea('D:\\image24.jpg'), 'Actor'),
+    (100025, 'Tim', 'Burton', 'Male', 'Burbank, California, USA', '1958-08-25', bytea('D:\\image25.jpg'), 'Director'),
+    (100026, 'Nicole', 'Kidman', 'Female', 'Honolulu, Hawaii, USA', '1967-06-20', bytea('D:\\image26.jpg'), 'Actor'),
+    (100027, 'Ridley', 'Scott', 'Male', 'South Shields, County Durham, England', '1937-11-30', bytea('D:\\image27.jpg'), 'Director'), -- Gladiator, Blade Runner
+    (100028, 'Julia', 'Roberts', 'Female', 'Smyrna, Georgia, USA', '1967-10-28', bytea('D:\\image28.jpg'), 'Actor'),
+    (100029, 'Francis', 'Ford Coppola', 'Male', 'Detroit, Michigan, USA', '1939-04-07', bytea('D:\\image29.jpg'), 'Director'),
+    (100030, 'Anne', 'Hathaway', 'Female', 'Brooklyn, New York City, New York, USA', '1982-11-12', bytea('D:\\image30.jpg'), 'Actor'),
+    (100031, 'Aaron', 'Sorkin', 'Male', 'New York City, New York, USA', '1961-06-09', bytea('D:\\image31.jpg'), 'Writer'),
+    (100032, 'Emma', 'Thompson', 'Female', 'Paddington, London, England', '1959-04-15', bytea('D:\\image32.jpg'), 'Writer'),
+    (100033, 'Christopher', 'Nolan', 'Male', 'London, England', '1970-07-30', bytea('D:\\image33.jpg'), 'Writer'),
+    (100034, 'Greta', 'Gerwig', 'Female', 'Sacramento, California, USA', '1983-08-04', bytea('D:\\image34.jpg'), 'Writer'),
+    (100035, 'Quentin', 'Tarantino', 'Male', 'Knoxville, Tennessee, USA', '1963-03-27', bytea('D:\\image35.jpg'), 'Writer'),
+    (100036, 'Kathleen', 'Kennedy', 'Female', 'Berkeley, California, USA', '1953-06-05', bytea('D:\\image36.jpg'), 'Producer'),
+    (100037, 'Steven', 'Spielberg', 'Male', 'Cincinnati, Ohio, USA', '1946-12-18', bytea('D:\\image37.jpg'), 'Producer'),
+    (100038, 'Scott', 'Rudin', 'Male', 'Baldwin, New York, USA', '1958-07-14', bytea('D:\\image38.jpg'), 'Producer'),
+    (100039, 'Denise', 'Di Novi', 'Female', 'Los Angeles, California, USA', '1956-05-21', bytea('D:\\image39.jpg'), 'Producer'),
+    (100040, 'Brian', 'Grazer', 'Male', 'Los Angeles, California, USA', '1951-07-12', bytea('D:\\image40.jpg'), 'Producer'),
+    (100041, 'Hayao', 'Miyazaki', 'Male', 'Tokyo, Japan', '1941-01-01', bytea('D:\\image41.jpg'), 'Director'), 
+    (100042, 'Bong', 'Joon-ho', 'Male', 'Daegu, South Korea', '1969-09-13', bytea('D:\\image42.jpg'), 'Director'),  -- Parasite
+    (100043, 'Sidney', 'Lumet', 'Male', 'Philadelphia, Pennsylvania, USA', '1924-06-25', bytea('D:\\image43.jpg'), 'Director'),  -- 12 Angry Men
+    (100044, 'John', 'Hughes', 'Male', 'Northbrook, Illinois, USA', '1950-02-18', bytea('D:\\image44.jpg'), 'Director'),  -- The Breakfast Club
+    (100045, 'David', 'Fincher', 'Male', 'Denver, Colorado, USA', '1962-08-29', bytea('D:\\image45.jpg'), 'Director'),  -- Fight Club, Se7en
+    (100046, 'Frank', 'Darabont', 'Male', 'New Jersey, USA', '1959-01-28', bytea('D:\\image46.jpg'), 'Director'),  -- The Shawshank Redemption, The Green Mile
+    (100047, 'Stanley', 'Kubrick', 'Male', 'New York City, New York, USA', '1928-07-26', bytea('D:\\image47.jpg'), 'Director'),  -- The Shining, 2001: A Space Odyssey
+    (100049, 'Clint', 'Eastwood', 'Male', 'San Francisco, California, USA', '1930-05-31', bytea('D:\\image49.jpg'), 'Director'),
+    (100050, 'Morgan', 'Freeman', 'Male', 'Memphis, Tennessee, USA', '1937-06-01', bytea('D:\\image50.jpg'), 'Actor'),
+    (100051, 'Tom', 'Cruise', 'Male', 'Syracuse, New York, USA', '1962-07-03', bytea('D:\\image51.jpg'), 'Actor');
+    
 -- Populate Movie table
 INSERT INTO Movie (movieID, title, director, releasedate, genre) 
 VALUES 
@@ -156,60 +154,58 @@ VALUES
     (200052, 'Seven Samurai', 'Akira Kurosawa', '1954-04-26', 'Drama, Historical, War');
     
    
--- Populate Award table
-INSERT INTO Award (awardID, movieID, personID, winnername, year, category) 
-VALUES 
-    (300001, 200001, 100002, 'Leonardo DiCaprio', '2011-01-01', 'Best Actor'),
-    (300002, 200002, 100003, 'Meryl Streep', '1998-01-01', 'Best Actress'),
-    (300003, 200001, NULL, 'Inception', '2011-01-01', 'Best Picture'),
-    (300004, 200002, NULL, 'Titanic', '1998-01-01', 'Best Picture'),
-    (300005, 200003, NULL, 'The Shawshank Redemption', '1995-01-01', 'Best Picture'),
-    (300006, 200004, NULL, 'The Godfather', '1973-01-01', 'Best Picture'),
-    (300007, 200005, NULL, 'The Dark Knight', '2009-01-01', 'Best Picture'),
-    (300008, 200006, NULL, 'Pulp Fiction', '1995-01-01', 'Best Picture'),
-    (300009, 200007, NULL, 'Forrest Gump', '1995-01-01', 'Best Picture'),
-    (300010, 200008, NULL, 'The Lord of the Rings: The Return of the King', '2004-01-01', 'Best Picture'),
-    (300011, 200009, NULL, 'Fight Club', '2000-01-01', 'Best Picture'),
-    (300012, 200010, NULL, 'The Matrix', '2000-01-01', 'Best Visual Effects'),
-    (300013, 200011, NULL, 'Goodfellas', '1991-01-01', 'Best Picture'),
-    (300014, 200012, NULL, 'The Lord of the Rings: The Fellowship of the Ring', '2002-01-01', 'Best Picture'),
-    (300015, 200013, NULL, 'The Silence of the Lambs', '1992-01-01', 'Best Picture'),
-    (300016, 200014, NULL, 'The Departed', '2007-01-01', 'Best Picture'),
-    (300017, 200015, NULL, 'Schindler''s List', '1994-01-01', 'Best Picture'),
-    (300018, 200016, NULL, 'Inglourious Basterds', '2010-01-01', 'Best Picture'),
-    (300019, 200017, NULL, 'The Lord of the Rings: The Two Towers', '2003-01-01', 'Best Picture'),
-    (300020, 200018, NULL, 'The Green Mile', '2000-01-01', 'Best Picture'),
-    (300021, 200019, NULL, 'The Dark Knight Rises', '2013-01-01', 'Best Picture'),
-    (300022, 200020, NULL, 'Se7en', '1996-01-01', 'Best Picture'),
-    (300023, 200021, NULL, 'Gladiator', '2001-01-01', 'Best Picture'),
-    (300024, 200022, NULL, 'The Godfather: Part II', '1975-01-01', 'Best Picture'),
-    (300025, 200023, NULL, 'Saving Private Ryan', '1999-01-01', 'Best Picture'),
-    (300026, 200024, NULL, 'The Prestige', '2007-01-01', 'Best Picture'),
-    (300027, 200025, NULL, 'The Shawshank Redemption', '1995-01-01', 'Best Picture'),
-    (300028, 200026, NULL, 'The Usual Suspects', '1996-01-01', 'Best Picture'),
-    (300029, 200001, NULL, 'Inception', '2011-01-01', 'Best Visual Effects'),
-    (300030, 200010, NULL, 'The Matrix', '2000-01-01', 'Best Visual Effects'),
-    (300031, 200007, 100004, 'Tom Hanks', '1995-01-01', 'Best Actor'),
-    (300032, 200021, 100007, 'Brad Pitt', '2001-01-01', 'Best Supporting Actor'),
-    (300033, 200015, 100001, 'Steven Spielberg', '1994-01-01', 'Best Director'),
-    (300034, 200020, 100008, 'Angelina Jolie', '1996-01-01', 'Best Actress'),
-    (300035, 200006, 100009, 'Quentin Tarantino', '1995-01-01', 'Best Director'),
-    (300036, 200019, 100006, 'Emma Watson', '2014-01-01', 'Best Supporting Actress'),
-    (300037, 200015, 100015, 'Alfred Hitchcock', '1994-01-01', 'Best Director'),
-    (300038, 200008, 100010, 'Natalie Portman', '2004-01-01', 'Best Actress'),
-    (300039, 200011, 100011, 'Johnny Depp', '1992-01-01', 'Best Actor'),
-    (300040, 200014, 100012, 'Martin Scorsese', '2007-01-01', 'Best Director'),
-    (300041, 200001, 100013, 'Scarlett Johansson', '2011-01-01', 'Best Actress'),
-    (300042, 200020, 100014, 'Bradley Cooper', '1996-01-01', 'Best Actor'),
-    (300043, 200026, 100016, 'Jennifer Lawrence', '1997-01-01', 'Best Actress'),
-    (300044, 200024, 100018, 'Emma Stone', '2007-01-01', 'Best Actress'),
-    (300045, 200004, 100019, 'Robert De Niro', '1973-01-01', 'Best Actor'),
-    (300046, 200022, 100021, 'Cate Blanchett', '1975-01-01', 'Best Actress'),
-    (300047, 200027, 100022, 'George Clooney', '1999-01-01', 'Best Actor'),
-    (300048, 200002, 100023, 'James Cameron', '1998-01-01', 'Best Director'),
-    (300049, 200027, 100024, 'Charlize Theron', '1999-01-01', 'Best Actress'),
-    (300050, 200010, 100025, 'Tim Burton', '2000-01-01', 'Best Director');
-
+INSERT INTO Award (awardID, movieID, personID, winnername, year, category, genre)
+VALUES
+    (300001, 200001, 100002, 'Leonardo DiCaprio', '2011-01-01', 'Best Actor', 'Action, Sci-Fi, Thriller'),
+    (300002, 200002, 100003, 'Meryl Streep', '1998-01-01', 'Best Actress', 'Drama, Romance'),
+    (300003, 200001, 100004, 'Inception', '2011-01-01', 'Best Picture', 'Action, Sci-Fi, Thriller'),
+    (300004, 200002, 100005, 'Titanic', '1998-01-01', 'Best Picture', 'Drama, Romance'),
+    (300005, 200003, 100006, 'The Shawshank Redemption', '1995-01-01', 'Best Picture', 'Drama'),
+    (300006, 200004, 100007, 'The Godfather', '1973-01-01', 'Best Picture', 'Crime, Drama'),
+    (300007, 200005, 100008, 'The Dark Knight', '2009-01-01', 'Best Picture', 'Action, Crime, Drama'),
+    (300008, 200006, 100009, 'Pulp Fiction', '1995-01-01', 'Best Picture', 'Crime, Drama'),
+    (300009, 200007, 100010, 'Forrest Gump', '1995-01-01', 'Best Picture', 'Drama, Romance'),
+    (300010, 200008, 100011, 'The Lord of the Rings: The Return of the King', '2004-01-01', 'Best Picture', 'Adventure, Drama, Fantasy'),
+    (300011, 200009, 100012, 'Fight Club', '2000-01-01', 'Best Picture', 'Drama'),
+    (300012, 200010, 100013, 'The Matrix', '2000-01-01', 'Best Visual Effects', 'Action, Sci-Fi'),
+    (300013, 200011, 100014, 'Goodfellas', '1991-01-01', 'Best Picture', 'Biography, Crime, Drama'),
+    (300014, 200012, 100015, 'The Lord of the Rings: The Fellowship of the Ring', '2002-01-01', 'Best Picture', 'Adventure, Drama, Fantasy'),
+    (300015, 200013, 100016, 'The Silence of the Lambs', '1992-01-01', 'Best Picture', 'Crime, Drama, Thriller'),
+    (300016, 200014, 100017, 'The Departed', '2007-01-01', 'Best Picture', 'Crime, Drama, Thriller'),
+    (300017, 200015, 100018, 'Schindler''s List', '1994-01-01', 'Best Picture', 'Biography, Drama, History'),
+    (300018, 200016, 100019, 'Inglourious Basterds', '2010-01-01', 'Best Picture', 'Adventure, Drama, War'),
+    (300019, 200017, 100020, 'The Lord of the Rings: The Two Towers', '2003-01-01', 'Best Picture', 'Adventure, Drama, Fantasy'),
+    (300020, 200018, 100021, 'The Green Mile', '2000-01-01', 'Best Picture', 'Crime, Drama, Fantasy'),
+    (300021, 200019, 100022, 'The Dark Knight Rises', '2013-01-01', 'Best Picture', 'Action, Thriller'),
+    (300022, 200020, 100023, 'Se7en', '1996-01-01', 'Best Picture', 'Crime, Drama, Mystery'),
+    (300023, 200021, 100003, 'Gladiator', '2001-01-01', 'Best Picture', 'Action, Adventure, Drama'),
+    (300024, 200022, 100003, 'The Godfather: Part II', '1975-01-01', 'Best Picture', 'Crime, Drama'),
+    (300025, 200023, 100003, 'Saving Private Ryan', '1999-01-01', 'Best Picture', 'Drama, War'),
+    (300026, 200024, 100003, 'The Prestige', '2007-01-01', 'Best Picture', 'Drama, Mystery, Sci-Fi'),
+    (300027, 200025, 100003, 'The Shawshank Redemption', '1995-01-01', 'Best Picture', 'Drama'),
+    (300028, 200026, 100003, 'The Usual Suspects', '1996-01-01', 'Best Picture', 'Crime, Mystery, Thriller'),
+    (300029, 200001, 100003, 'Inception', '2011-01-01', 'Best Visual Effects', 'Action, Sci-Fi, Thriller'),
+    (300030, 200010, 100003, 'The Matrix', '2000-01-01', 'Best Visual Effects', 'Action, Sci-Fi'),
+    (300031, 200007, 100004, 'Tom Hanks', '1995-01-01', 'Best Actor', 'Drama, Romance'),
+    (300032, 200021, 100007, 'Brad Pitt', '2001-01-01', 'Best Supporting Actor', 'Action, Adventure, Drama'),
+    (300033, 200015, 100001, 'Steven Spielberg', '1994-01-01', 'Best Director', 'Biography, Drama, History'),
+    (300034, 200020, 100008, 'Angelina Jolie', '1996-01-01', 'Best Actress', 'Crime, Drama, Mystery'),
+    (300035, 200006, 100009, 'Quentin Tarantino', '1995-01-01', 'Best Director', 'Crime, Drama'),
+    (300036, 200019, 100006, 'Emma Watson', '2014-01-01', 'Best Supporting Actress', 'Action, Thriller'),
+    (300037, 200015, 100015, 'Alfred Hitchcock', '1994-01-01', 'Best Director', 'Biography, Drama, History'),
+    (300038, 200008, 100010, 'Natalie Portman', '2004-01-01', 'Best Actress', 'Adventure, Drama, Fantasy'),
+    (300039, 200011, 100011, 'Johnny Depp', '1992-01-01', 'Best Actor', 'Biography, Crime, Drama'),
+    (300040, 200014, 100012, 'Martin Scorsese', '2007-01-01', 'Best Director', 'Crime, Drama, Thriller'),
+    (300041, 200001, 100013, 'Scarlett Johansson', '2011-01-01', 'Best Actress', 'Action, Sci-Fi, Thriller'),
+    (300042, 200020, 100014, 'Bradley Cooper', '1996-01-01', 'Best Actor', 'Crime, Drama, Mystery'),
+    (300043, 200026, 100016, 'Jennifer Lawrence', '1997-01-01', 'Best Actress', 'Crime, Drama, Mystery'),
+    (300044, 200024, 100018, 'Emma Stone', '2007-01-01', 'Best Actress', 'Drama, Mystery, Sci-Fi'),
+    (300045, 200004, 100019, 'Robert De Niro', '1973-01-01', 'Best Actor', 'Crime, Drama'),
+    (300046, 200022, 100021, 'Cate Blanchett', '1975-01-01', 'Best Actress', 'Crime, Drama'),
+    (300047, 200027, 100022, 'George Clooney', '1999-01-01', 'Best Actor', 'Drama'),
+    (300048, 200002, 100023, 'James Cameron', '1998-01-01', 'Best Director', 'Drama, Romance'),
+    (300049, 200027, 100024, 'Charlize Theron', '1999-01-01', 'Best Actress', 'Drama'),
+    (300050, 200010, 100025, 'Tim Burton', '2000-01-01', 'Best Director', 'Action, Sci-Fi');
 	
    
 -- Populate Rates table (assuming some user rates some movies)
@@ -356,25 +352,25 @@ VALUES
 	
 
 -- Populate Participates table (assigning persons to movies)
-INSERT INTO Participates (movieID, personID) 
-VALUES 
-    (200021, 100027), -- Ridley Scott directed Gladiator
-    (200021, 100007), -- Brad Pitt acted in Gladiator
-    (200022, 100004), -- Francis Ford Coppola directed The Godfather: Part II
-    (200022, 100019), -- Robert De Niro acted in The Godfather: Part II
-    (200023, 100015), -- Steven Spielberg directed Saving Private Ryan
-    (200023, 100004), -- Tom Hanks acted in Saving Private Ryan
-    (200024, 100005), -- Christopher Nolan directed The Prestige
-    (200024, 100002), -- Leonardo DiCaprio acted in The Prestige
-    (200025, 100007), -- Robert Zemeckis directed The Shawshank Redemption
-    (200025, 100004), -- Tom Hanks acted in The Shawshank Redemption
-    (200026, 100027), -- Bryan Singer directed The Usual Suspects
-    (200026, 100011), -- Johnny Depp acted in The Usual Suspects
-    (200027, 100028), -- Tony Kaye directed American History X
-    (200027, 100024), -- Charlize Theron acted in American History X
-    (200028, 100027), -- Francis Ford Coppola directed The Godfather: Part III
-    (200028, 100019), -- Robert De Niro acted in The Godfather: Part III
-    (200029, 100029), -- M. Night Shyamalan directed The Sixth Sense
-    (200029, 100026), -- Nicole Kidman acted in The Sixth Sense
-    (200030, 100030), -- Peter Weir directed The Truman Show
-    (200030, 100028); -- Julia Roberts acted in The Truman Show
+INSERT INTO Participates (movieID, personID, role)
+VALUES
+    (200021, 100027, 'Director'), -- Ridley Scott directed Gladiator
+    (200021, 100007, 'Actor'), -- Brad Pitt acted in Gladiator
+    (200022, 100004, 'Director'), -- Francis Ford Coppola directed The Godfather: Part II
+    (200022, 100019, 'Actor'), -- Robert De Niro acted in The Godfather: Part II
+    (200023, 100015, 'Director'), -- Steven Spielberg directed Saving Private Ryan
+    (200023, 100004, 'Actor'), -- Tom Hanks acted in Saving Private Ryan
+    (200024, 100005, 'Director'), -- Christopher Nolan directed The Prestige
+    (200024, 100002, 'Actor'), -- Leonardo DiCaprio acted in The Prestige
+    (200025, 100007, 'Director'), -- Robert Zemeckis directed The Shawshank Redemption
+    (200025, 100004, 'Actor'), -- Tom Hanks acted in The Shawshank Redemption
+    (200026, 100027, 'Director'), -- Bryan Singer directed The Usual Suspects
+    (200026, 100011, 'Actor'), -- Johnny Depp acted in The Usual Suspects
+    (200027, 100028, 'Director'), -- Tony Kaye directed American History X
+    (200027, 100024, 'Actor'), -- Charlize Theron acted in American History X
+    (200028, 100027, 'Director'), -- Francis Ford Coppola directed The Godfather: Part III
+    (200028, 100019, 'Actor'), -- Robert De Niro acted in The Godfather: Part III
+    (200029, 100029, 'Director'), -- M. Night Shyamalan directed The Sixth Sense
+    (200029, 100026, 'Actor'), -- Nicole Kidman acted in The Sixth Sense
+    (200030, 100030, 'Director'), -- Peter Weir directed The Truman Show
+    (200030, 100028, 'Actor'); -- Julia Roberts acted in The Truman Show
