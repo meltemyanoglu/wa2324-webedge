@@ -63,7 +63,7 @@ public class RegisterUserServlet extends AbstractDatabaseServlet {
 			final byte[] hashbytes = digest.digest(password.getBytes(StandardCharsets.UTF_8));
 			String hashedPassword = bytesToHex(hashbytes);
 
-			// creates a new employee from the request parameters
+			// creates a new user from the request parameters
 			u = new User(email, name, surname, username, hashedPassword);
 
 			// creates a new object for accessing the database and stores the employee
