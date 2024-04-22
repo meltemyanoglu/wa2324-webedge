@@ -35,16 +35,16 @@ public class Person {
     private final String photoMediaType;
     
     public Person(final String name, final String surname, final String gender,
-            final Role role, final String birthplace, final Date birthdate,
-            final byte[] photo, final String photoMediaType) {
+            final String birthplace, final Date birthdate,
+            final byte[] photo, final String photoMediaType, final Role role) {
         this.name = name;
         this.surname = surname;
         this.gender = gender;
-        this.role = role;
         this.birthplace = birthplace;
         this.birthdate = birthdate;
         this.photo = photo;
         this.photoMediaType = photoMediaType;
+        this.role = role;
     }
     
     public final String getName(){

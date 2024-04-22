@@ -53,10 +53,10 @@ public class RegisterUserServlet extends AbstractDatabaseServlet {
 		
 		try {
 			// retrieves the request parameters
-			username = req.getParameter("username");
+			email = req.getParameter("email");
 			name = req.getParameter("name");
 			surname = req.getParameter("surname");
-			email = req.getParameter("email");
+			username = req.getParameter("username");
 			password = req.getParameter("password");
 			
 			final MessageDigest digest = MessageDigest.getInstance("SHA3-256");
@@ -64,7 +64,7 @@ public class RegisterUserServlet extends AbstractDatabaseServlet {
 			String hashedPassword = bytesToHex(hashbytes);
 
 			// creates a new employee from the request parameters
-			u = new User(username, name, surname, email, hashedPassword);
+			u = new User(email, name, surname, username, hashedPassword);
 
 			// creates a new object for accessing the database and stores the employee
 			new CreateUserDAO(getConnection(), u).access();

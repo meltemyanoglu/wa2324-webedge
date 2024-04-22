@@ -14,7 +14,7 @@ import java.sql.SQLException;
  */
 public class CreateUserDAO extends AbstractDAO {
 
-    private static final String STATEMENT = "INSERT INTO movie.User (username, name, surname, email, password) VALUES (?, ?, ?, ?, ?)";
+    private static final String STATEMENT = "INSERT INTO movie.User (email, name, surname, username, password) VALUES (?, ?, ?, ?, ?)";
     
     private final User user;
 
@@ -37,15 +37,15 @@ public class CreateUserDAO extends AbstractDAO {
 
         try {
             pstmt = con.prepareStatement(STATEMENT);
-            pstmt.setString(1, user.getUsername());
+            pstmt.setString(1, user.getEmail());
             pstmt.setString(2, user.getName());
             pstmt.setString(3, user.getSurname());
-            pstmt.setString(4, user.getEmail());
+            pstmt.setString(4, user.getUsername());
             pstmt.setString(5, user.getPassword());
 
             pstmt.execute();
 
-            LOGGER.info("User %d successfully stored in the database.", user.getUsername(), user.getPassword());
+            LOGGER.info("User %d successfully stored in the database.", user.getEmail(), user.getPassword());
         } finally {
             if (pstmt != null) {
                 pstmt.close();

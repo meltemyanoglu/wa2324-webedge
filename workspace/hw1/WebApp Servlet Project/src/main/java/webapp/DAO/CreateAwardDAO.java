@@ -15,7 +15,7 @@ import java.sql.SQLException;
 public class CreateAwardDAO extends AbstractDAO {
     
     private static final String STATEMENT = 
-    "INSERT INTO movie.Award (AwardID, category, year, genre) VALUES (?, ?, ?, ?)";
+    "INSERT INTO movie.Award (AwardID, winnername, year, category, genre) VALUES (?, ?, ?, ?, ?)";
     
     private final Award award;
 
@@ -23,8 +23,8 @@ public class CreateAwardDAO extends AbstractDAO {
 		super(con);
 		
 		if (award==null) {
-            LOGGER.error("The user cannot be null.");
-            throw new NullPointerException("The user cannot be null.");
+            LOGGER.error("The award cannot be null.");
+            throw new NullPointerException("The award cannot be null.");
 		}
 		
 		this.award = award;
@@ -38,10 +38,10 @@ public class CreateAwardDAO extends AbstractDAO {
         try {
             pstmt = con.prepareStatement(STATEMENT);
             pstmt.setInt(1, award.getAwardId());
-            pstmt.setString(2, award.getCategory());
+            pstmt.setString(2, award.getWinnername());
             pstmt.setDate(3, (Date) award.getYear());
-            pstmt.setString(4, award.getGenre());
-    
+            pstmt.setString(4, award.getCategory());
+            pstmt.setString(5, award.getGenre());
 
             pstmt.execute();
 

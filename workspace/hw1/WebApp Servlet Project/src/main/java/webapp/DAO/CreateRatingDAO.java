@@ -34,7 +34,7 @@ public final class CreateRatingDAO extends AbstractDAO {
     /**
      * The SQL statement to be executed
      */
-    private static final String STATEMENT = "INSERT INTO movie.Rating (movieId, username, rating, review, data) VALUES (?, ?, ?, ?, ?)";
+    private static final String STATEMENT = "INSERT INTO movie.Rates (movieId, useremail, score, review) VALUES (?, ?, ?, ?)";
 
     /**
      /**
@@ -70,9 +70,8 @@ public final class CreateRatingDAO extends AbstractDAO {
             pstmt = con.prepareStatement(STATEMENT);
             pstmt.setInt(1, rating.getMovieId());
             pstmt.setString(2, rating.getUsername());
-            pstmt.setInt(3, rating.getRating());
+            pstmt.setInt(3, rating.getScore());
             pstmt.setString(4, rating.getReview());
-            pstmt.setInt(5, rating.getData());
 
             pstmt.execute();
 

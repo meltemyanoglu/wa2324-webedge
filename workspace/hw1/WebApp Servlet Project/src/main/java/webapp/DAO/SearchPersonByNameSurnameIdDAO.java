@@ -19,7 +19,7 @@ import java.sql.ResultSet;
 public class SearchPersonByNameSurnameIdDAO extends AbstractDAO<Person> {
     
     private static final String STATEMENT = 
-                "SELECT name, surname, gender, role, birthplace, birthdate, photo, photoMediaType "
+                "SELECT name, surname, gender, birthplace, birthdate, photo, photoMediaType, role "
             + "FROM movie.Person WHERE id = ? AND name = ? AND surname = ?";
     
     private final int id;
@@ -29,9 +29,9 @@ public class SearchPersonByNameSurnameIdDAO extends AbstractDAO<Person> {
     public SearchPersonByNameSurnameIdDAO(final Connection con, final int id,
             final String name, final String surname) {
 		super(con);
-		this.id = id;
-                this.name = name;
-                this.surname = surname;
+			this.id = id;
+            this.name = name;
+            this.surname = surname;
 	}
     
     @Override
@@ -46,19 +46,19 @@ public class SearchPersonByNameSurnameIdDAO extends AbstractDAO<Person> {
 		try {
 			pstmt = con.prepareStatement(STATEMENT);
 			pstmt.setInt(1, id);
-                        pstmt.setString(2, name);
-                        pstmt.setString(3, surname);
+            pstmt.setString(2, name);
+            pstmt.setString(3, surname);
 
 			rs = pstmt.executeQuery();
 
 			person = new Person(rs.getString("name"), 
                                 rs.getString("surname"), 
                                 rs.getString("gender"), 
-                                Role.valueOf(rs.getString("role")), 
                                 rs.getString("birthplace"), 
                                 rs.getDate("birthdate"), 
                                 rs.getBytes("photo"), 
-                                rs.getString("photoMediaType"));
+                                rs.getString("photoMediaType"),
+								Role.valueOf(rs.getString("role")));
 
 			LOGGER.info("Person with parameters: %d successfully listed.", id, name, surname);
 		} finally {

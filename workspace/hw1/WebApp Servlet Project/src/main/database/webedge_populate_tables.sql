@@ -34,7 +34,7 @@ VALUES
 
 
 -- Populate Person table
-INSERT INTO Person (id, name, surname, gender, birthplace, birthdate, photo, role) 
+INSERT INTO Person (personID, name, surname, gender, birthplace, birthdate, photo, role) 
 VALUES 
     (100001, 'Steven', 'Spielberg', 'Male', 'Cincinnati, Ohio, USA', '1946-12-18', bytea('D:\image1.jpg'), 'Director'),
     (100002, 'Leonardo', 'DiCaprio', 'Male', 'Los Angeles, California, USA', '1974-11-11', bytea('D:\image2.jpg'), 'Actor'),
@@ -88,10 +88,8 @@ VALUES
     (100051, 'Tom', 'Cruise', 'Male', 'Syracuse, New York, USA', '1962-07-03', bytea('D:\image51.jpg'), 'Actor');
 
 
-    -- Add more persons as needed;
-
 -- Populate Movie table
-INSERT INTO Movie (id, title, director, releasedate, genre) 
+INSERT INTO Movie (movieID, title, director, releasedate, genre) 
 VALUES 
     (200001, 'Inception', 'Christopher Nolan', '2010-07-16', 'Action, Sci-Fi, Thriller'),
     (200002, 'Titanic', 'James Cameron', '1997-12-19', 'Drama, Romance'),
@@ -158,9 +156,8 @@ VALUES
     (200052, 'Seven Samurai', 'Akira Kurosawa', '1954-04-26', 'Drama, Historical, War');
     
    
-
 -- Populate Award table
-INSERT INTO Award (AwardId, category, year, genre) 
+INSERT INTO Award (awardID, movieID, personID, winnername, year, category, genre) 
 VALUES 
     (300001, 200001, 100002, 'Leonardo DiCaprio', '2011-01-01', 'Best Actor', 'Action, Sci-Fi, Thriller'),
     (300002, 200002, 100003, 'Meryl Streep', '1998-01-01', 'Best Actress', 'Drama, Romance'),
@@ -212,72 +209,150 @@ VALUES
     (300048, 200002, 100023, 'James Cameron', '1998-01-01', 'Best Director', 'Drama, Romance'),
     (300049, 200027, 100024, 'Charlize Theron', '1999-01-01', 'Best Actress', 'Drama'),
     (300050, 200010, 100025, 'Tim Burton', '2000-01-01', 'Best Director', 'Action, Sci-Fi');
+	
    
-
-
-
 -- Populate Rates table (assuming some user rates some movies)
 INSERT INTO Rates (movieID, useremail, score, review) 
 VALUES 
     (200001, 'johndoe@gmail.com', 5, 'Mind-blowing!'),
     (200001, 'janesmith@hotmail.com', 4, 'Stunning!'),
-    (200003, 'michaeljohnson@yahoo.com', 5),
+    (200003, 'michaeljohnson@yahoo.com', 5, NULL),
     (200003, 'alicejohnson@gmail.com', 5, 'Brilliant!'),
     (200004, 'bobsmith@hotmail.com', 4, 'Awesome!'),
-    (200004, 'emilydavis@yahoo.com', 5),
+    (200004, 'emilydavis@yahoo.com', 5, NULL),
     (200005, 'oliviaanderson@gmail.com', 5, 'Iconic!'),
     (200005, 'williamtaylor@hotmail.com', 4, 'Wonderful!'),
     (200007, 'sophiathomas@yahoo.com', 5, 'Epic!'),
     (200007, 'benjaminhernandez@gmail.com', 4, 'Fantastic!'),
-    (200018, 'avamoore@hotmail.com', 1),
+    (200018, 'avamoore@hotmail.com', 1, NULL),
     (200018, 'masongarcia@yahoo.com', 4, 'Impressive!'),
     (200009, 'charlotteyoung@gmail.com', 5, 'Spectacular!'),
-    (200009, 'johndoe@gmail.com', 2),
+    (200009, 'johndoe@gmail.com', 2, NULL),
     (200010, 'janesmith@hotmail.com', 5, 'Excellent!'),
     (200001, 'michaeljohnson@yahoo.com', 4, 'Phenomenal!'),
-    (200011, 'alicejohnson@gmail.com', 5),
+    (200011, 'alicejohnson@gmail.com', 5, NULL),
     (200011, 'bobsmith@hotmail.com', 4, 'Gripping!'),
     (200012, 'emilydavis@yahoo.com', 5, 'Terrific!'),
-    (200012, 'oliviaanderson@gmail.com', 4),
+    (200012, 'oliviaanderson@gmail.com', 4, NULL),
     (200013, 'williamtaylor@hotmail.com', 5, 'Awe-inspiring!'),
     (200013, 'sophiathomas@yahoo.com', 4, 'Brilliant!'),
-    (200015, 'benjaminhernandez@gmail.com', 5),
+    (200015, 'benjaminhernandez@gmail.com', 5, NULL),
     (200015, 'avamoore@hotmail.com', 4, 'Iconic!'),
     (200003, 'masongarcia@yahoo.com', 5, 'Awesome!'),
     (200003, 'charlotteyoung@gmail.com', 4, 'Brilliant!'),
-    (200018, 'johndoe@gmail.com', 5),
+    (200018, 'johndoe@gmail.com', 5, NULL),
     (200018, 'janesmith@hotmail.com', 4, 'Wonderful!'),
     (200021, 'michaeljohnson@yahoo.com', 5, 'Epic!'),
-    (200021, 'alicejohnson@gmail.com', 2),
+    (200021, 'alicejohnson@gmail.com', 2, NULL),
     (200024, 'bobsmith@hotmail.com', 5, 'Impressive!'),
     (200024, 'emilydavis@yahoo.com', 4, 'Spectacular!'),
-    (200026, 'oliviaanderson@gmail.com', 5),
+    (200026, 'oliviaanderson@gmail.com', 5, NULL),
     (200026, 'williamtaylor@hotmail.com', 4, 'Phenomenal!'),
     (200009, 'sophiathomas@yahoo.com', 5, 'Superb!'),
     (200001, 'benjaminhernandez@gmail.com', 4, 'Gripping!');
-
-
+	
 
 -- Populate Watchlist table
-INSERT INTO Watchlist (id, dataadded) 
+INSERT INTO Watchlist (watchlistID, useremail, movielist) 
 VALUES 
-    (400001, '2024-04-18'),
-    (400002, '2024-04-17'),
-    -- Add more watchlist entries as needed;
+    (400001, 'johndoe@gmail.com', '{200001, 200002, 200003}'),
+    (400002, 'janesmith@hotmail.com', '{200004, 200005}'),
+    (400003, 'michaeljohnson@yahoo.com', '{200006, 200007}'),
+    (400004, 'alicejohnson@gmail.com', '{200008, 200009, 200010}'),
+    (400005, 'bobsmith@hotmail.com', '{200011}'),
+    (400006, 'emilydavis@yahoo.com', '{200012, 200013, 200014}'),
+    (400007, 'davidbrown@gmail.com', '{200015}'),
+    (400008, 'emmawilson@hotmail.com', '{200016, 200017}'),
+    (400009, 'jamesmartinez@yahoo.com', '{200018, 200019}'),
+    (400010, 'oliviaanderson@gmail.com', '{200020, 200021, 200022}'),
+    (400011, 'williamtaylor@hotmail.com', '{200023, 200024}'),
+    (400012, 'sophiathomas@yahoo.com', '{200025}'),
+    (400013, 'benjaminhernandez@gmail.com', '{200026, 200027, 200028}'),
+    (400014, 'avamoore@hotmail.com', '{200029}'),
+    (400015, 'masongarcia@yahoo.com', '{200030, 200031}'),
+    (400016, 'charlotteyoung@gmail.com', '{200032, 200033}'),
+    (400017, 'ethanking@hotmail.com', '{200034, 200035, 200036}'),
+    (400018, 'ameliascott@yahoo.com', '{200037}'),
+    (400019, 'alexanderrivera@gmail.com', '{200038, 200039}'),
+    (400020, 'harpergreen@hotmail.com', '{200040, 200041}'),
+    (400021, 'michaell@yahoo.com', '{200042, 200043, 200044}'),
+    (400022, 'evelynadams@gmail.com', '{200045}'),
+    (400023, 'danielbaker@hotmail.com', '{200046, 200047}'),
+    (400024, 'abigailgonzalez@yahoo.com', '{200048, 200049}'),
+    (400025, 'matthewnelson@gmail.com', '{200050, 200051}'),
+    (400026, 'samanthacarter@hotmail.com', '{200052}'),
+    (400027, 'davidmitchell@yahoo.com', '{200001, 200002, 200003}'),
+    (400028, 'lillianperez@gmail.com', '{200004, 200005}'),
+    (400029, 'lucasroberts@hotmail.com', '{200006, 200007}'),
+    (400030, 'averyhill@yahoo.com', '{200008, 200009, 200010}'),
+    (400031, 'johndoe@gmail.com', '{200011}'),
+    (400032, 'janesmith@hotmail.com', '{200012, 200013, 200014}'),
+    (400033, 'michaeljohnson@yahoo.com', '{200015}'),
+    (400034, 'alicejohnson@gmail.com', '{200016, 200017}'),
+    (400035, 'bobsmith@hotmail.com', '{200018, 200019}'),
+    (400036, 'emilydavis@yahoo.com', '{200020, 200021, 200022}'),
+    (400037, 'davidbrown@gmail.com', '{200023, 200024}'),
+    (400038, 'emmawilson@hotmail.com', '{200025}'),
+    (400039, 'jamesmartinez@yahoo.com', '{200026, 200027, 200028}'),
+    (400040, 'oliviaanderson@gmail.com', '{200029}');
+
 
 -- Populate Belongs table (assigning movies to watchlists)
-INSERT INTO Belongs (movieID, watchlistID) 
-VALUES 
-    (1, 1),
-    (2, 2),
-    -- Add more associations as needed;
-
--- Populate Generates table (assigning watchlists to users)
-INSERT INTO Generates (userID, watchlistID) 
-VALUES 
-    (1, 1),
-    (2, 2),
-    -- Add more associations as needed;
+INSERT INTO Belongs (watchlistID, movieID) 
+VALUES
+    (400001, 200001),
+    (400001, 200002),
+    (400001, 200003),
+    (400002, 200004),
+    (400002, 200005),
+    (400003, 200006),
+    (400003, 200007),
+    (400004, 200008),
+    (400004, 200009),
+    (400004, 200010),
+    (400005, 200011),
+    (400006, 200012),
+    (400006, 200013),
+    (400006, 200014),
+    (400007, 200015),
+    (400008, 200016),
+    (400008, 200017),
+    (400009, 200018),
+    (400009, 200019),
+    (400010, 200020),
+    (400010, 200021),
+    (400010, 200022),
+    (400011, 200023),
+    (400011, 200024),
+    (400012, 200025),
+    (400013, 200026),
+    (400013, 200027),
+    (400013, 200028),
+    (400014, 200029),
+    (400015, 200030),
+    (400015, 200031),
+    (400016, 200032),
+    (400016, 200033),
+    (400017, 200034),
+    (400017, 200035),
+    (400017, 200036),
+    (400018, 200037),
+    (400019, 200038),
+    (400019, 200039),
+    (400020, 200040),
+    (400020, 200041),
+    (400021, 200042),
+    (400021, 200043),
+    (400021, 200044),
+    (400022, 200045),
+    (400023, 200046),
+    (400023, 200047),
+    (400024, 200048),
+    (400024, 200049),
+    (400025, 200050),
+    (400025, 200051),
+    (400026, 200052);
+	
 
 -- Populate Participates table (assigning persons to movies)
 INSERT INTO Participates (movieID, personID) 
@@ -302,5 +377,3 @@ VALUES
     (200029, 100026), -- Nicole Kidman acted in The Sixth Sense
     (200030, 100030), -- Peter Weir directed The Truman Show
     (200030, 100028); -- Julia Roberts acted in The Truman Show
-
-

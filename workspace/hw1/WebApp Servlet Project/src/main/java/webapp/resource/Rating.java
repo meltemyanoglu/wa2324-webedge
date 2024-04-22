@@ -38,7 +38,7 @@ public class Rating {
     /**
      * The rating given by the user.
      */
-    private final int rating;
+    private final int score;
 
     /**
      * The review given by the user.
@@ -59,10 +59,10 @@ public class Rating {
      * @param review the review given by the user.
      * @param data the date of the review and rating.
      */
-    public Rating(final String username, final int movieId, final int rating, final String review, final int data) {
+    public Rating(final String username, final int movieId, final int score, final String review, final int data) {
         this.username = username;
         this.movieId = movieId;
-        this.rating = rating;
+        this.score = score;
         this.review = review;
         this.data = data;
     }
@@ -90,8 +90,8 @@ public class Rating {
      *
      * @return the rating given by the user.
      */
-    public final int getRating() {
-        return rating;
+    public final int getScore() {
+        return score;
     }
 
     /**

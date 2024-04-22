@@ -9,34 +9,34 @@ package webapp.resource;
 
 public class User {
 	
-	// The username (identifier) of the user
-	public final String username; 
+	// The username of the user
+	private String username; 
 	
 	// The name of the user
-	public final String name;
+	private String name;
 	
 	// The surname of the user
-	public final String surname;
+	private String surname;
 	
 	// The e-mail address of the user
-	public final String email;
+	private String email;
 	
 	// The password of the user
-	public final String password;
+	private String password;
 	
-	public User (final String username, String name, String surname, final String email, final String password) {
-		this.username = username;
-		this.name = name;
-		this.surname = surname;
-		this.email = email;
-		this.password = password;
-	}
-
+		
 	/**
 	 * @return the username
 	 */
 	public String getUsername() {
 		return username;
+	}
+
+	/**
+	 * @param username the username to set
+	 */
+	public void setUsername(String username) {
+		this.username = username;
 	}
 
 	/**
@@ -47,10 +47,24 @@ public class User {
 	}
 
 	/**
+	 * @param name the name to set
+	 */
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	/**
 	 * @return the surname
 	 */
 	public String getSurname() {
 		return surname;
+	}
+
+	/**
+	 * @param surname the surname to set
+	 */
+	public void setSurname(String surname) {
+		this.surname = surname;
 	}
 
 	/**
@@ -61,10 +75,32 @@ public class User {
 	}
 
 	/**
+	 * @param email the email to set
+	 */
+	public void setEmail(String email) {
+		this.email = email;
+	}
+
+	/**
 	 * @return the password
 	 */
 	public String getPassword() {
 		return password;
+	}
+
+	/**
+	 * @param password the password to set
+	 */
+	public void setPassword(String password) {
+		this.password = password;
+	}
+
+	public User (String email, String name, String surname, String username, String password) {
+		this.username = username;
+		this.name = name;
+		this.surname = surname;
+		this.email = email;
+		this.password = password;
 	}
 	
 }
