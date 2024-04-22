@@ -6,41 +6,41 @@ CREATE DATABASE Webedge ENCODING 'UTF-8';
 
 \connect Webedge
 
--- Create new domains 
-CREATE DOMAIN passwd AS VARCHAR(254) 
- CONSTRAINT properpassword CHECK (((VALUE)::text~* '[A-Za-z0-9._%!]{8,}'::text)); 
- 
-CREATE DOMAIN emailaddress AS VARCHAR(254) 
- CONSTRAINT properemail CHECK (((VALUE)::text~* '^[A-Za-z0-9._%]+@[A-Za-z0-9.]+[.][A-Za-z]+$'::text)); 
+-- Create new domains
+CREATE DOMAIN passwd AS VARCHAR(254)
+ CONSTRAINT properpassword CHECK (((VALUE)::text~* '[A-Za-z0-9._%!]{8,}'::text));
 
-CREATE TYPE role AS ENUM ( 
-    'Actor', 
-    'Director', 
-    'Writer', 
+CREATE DOMAIN emailaddress AS VARCHAR(254)
+ CONSTRAINT properemail CHECK (((VALUE)::text~* '^[A-Za-z0-9._%]+@[A-Za-z0-9.]+[.][A-Za-z]+$'::text));
+
+CREATE TYPE role AS ENUM (
+    'Actor',
+    'Director',
+    'Writer',
     'Producer'
 );
 
-CREATE TYPE gender AS ENUM ( 
-    'Male', 
-    'Female', 
-    'Other', 
+CREATE TYPE gender AS ENUM (
+    'Male',
+    'Female',
+    'Other',
     'I prefer not to say'
 );
 
-CREATE TABLE User (
-	email EMAILADDRESS PRIMARY KEY,
-	name CHARACTER VARYING (250),
-	surname CHARACTER VARYING (250),
-	username CHARACTER VARYING (250) NOT NULL,
-	password CHARACTER VARYING (250) NOT NULL,
+CREATE TABLE "User" (
+    email VARCHAR(250) PRIMARY KEY,
+    name VARCHAR(250),
+    surname VARCHAR(250),
+    username VARCHAR(250) NOT NULL,
+    password VARCHAR(250) NOT NULL
 );
 
-COMMENT ON TABLE User IS 'Represents a user.';
-COMMENT ON COLUMN User.email IS 'Unique identifier for the user.';
-COMMENT ON COLUMN User.name IS 'Name of the user.';
-COMMENT ON COLUMN User.surname IS 'Surname of the user.';
-COMMENT ON COLUMN User.username IS 'Username of the user.';
-COMMENT ON COLUMN User.password IS 'Password of the user.';
+COMMENT ON TABLE "User" IS 'Represents a user.';
+COMMENT ON COLUMN "User".email IS 'Unique identifier for the user.';
+COMMENT ON COLUMN "User".name IS 'Name of the user.';
+COMMENT ON COLUMN "User".surname IS 'Surname of the user.';
+COMMENT ON COLUMN "User".username IS 'Username of the user.';
+COMMENT ON COLUMN "User".password IS 'Password of the user.';
 
 
 CREATE TABLE Person (
@@ -50,12 +50,12 @@ CREATE TABLE Person (
 	gender GENDER NOT NULL,
 	birthplace CHARACTER VARYING (250) NOT NULL,
 	birthdate DATE NOT NULL,
-	photo bytea, 
+	photo bytea,
 	role ROLE NOT NULL
 );
 
 COMMENT ON TABLE Person IS 'Represents a celebrity.';
-COMMENT ON COLUMN Person.id IS 'Unique identifier for the person.';
+COMMENT ON COLUMN Person.personId IS 'Unique identifier for the person.';
 COMMENT ON COLUMN Person.name IS 'Name of the person.';
 COMMENT ON COLUMN Person.surname IS 'Surname of the person.';
 COMMENT ON COLUMN Person.gender IS 'Gender of the person.';
@@ -65,43 +65,45 @@ COMMENT ON COLUMN Person.photo IS 'Photo of the person.';
 COMMENT ON COLUMN Person.role IS 'Role of the person.';
 
 CREATE TABLE Movie (
-	movieID serial PRIMARY KEY, 
-	title CHARACTER VARYING (250) NOT NULL,
-	director CHARACTER VARYING (250) NOT NULL, 
-	releasedate DATE NOT NULL,
-	genre CHARACTER VARYING (250) NOT NULL,
+    movieID serial PRIMARY KEY,
+    title CHARACTER VARYING(250) NOT NULL,
+    director CHARACTER VARYING(250) NOT NULL,
+    releasedate DATE NOT NULL,
+    genre CHARACTER VARYING(250) NOT NULL
 );
 
+
 CREATE TABLE Award (
-	awardID serial PRIMARY KEY, 
+	awardID serial PRIMARY KEY,
 	movieID serial NOT NULL,
-	personID serial, 
+	personID serial,
 	winnername CHARACTER VARYING (250) NOT NULL,
 	year DATE NOT NULL,
 	category CHARACTER VARYING (250) NOT NULL,
+	genre CHARACTER VARYING (250) NOT NULL,
 	FOREIGN KEY ( movieID ) REFERENCES Movie (movieID),
 	FOREIGN KEY ( personID ) REFERENCES Person (personID)
 );
 
 CREATE TABLE Rates (
-	movieID SERIAL,
-	useremail SERIAL,
-	score INTEGER NOT NULL,
-	review CHARACTER VARYING,
-	FOREIGN KEY ( movieID ) REFERENCES Movie (movieID),
-	FOREIGN KEY ( useremail ) REFERENCES User (email),
-	PRIMARY KEY ( movieID, useremail )	
+    movieID SERIAL,
+    useremail VARCHAR(250), -- Use the same data type as in the "User" table
+    score INTEGER NOT NULL,
+    review VARCHAR, -- You may want to consider the length of the review
+    FOREIGN KEY (movieID) REFERENCES Movie (movieID),
+    FOREIGN KEY (useremail) REFERENCES "User" (email), -- Corrected foreign key reference
+    PRIMARY KEY (movieID, useremail)
 );
 
 CREATE TABLE Watchlist (
-	watchListID serial PRIMARY KEY, 
-	useremail SERIAL NOT NULL,
-	movielist INTEGER [],
-	FOREIGN KEY ( useremail ) REFERENCES User (email)
+    watchListID SERIAL PRIMARY KEY,
+    watchlist_useremail VARCHAR(250) NOT NULL, -- Change data type to VARCHAR(250)
+    movielist INTEGER[],
+    FOREIGN KEY (watchlist_useremail) REFERENCES "User" (email)
 );
 
 CREATE TABLE Belongs (
-	watchlistID serial, 
+	watchlistID serial,
 	movieID serial,
 	FOREIGN KEY ( watchlistID ) REFERENCES Watchlist (watchlistID),
 	FOREIGN KEY ( movieID ) REFERENCES Movie (movieID),
@@ -116,5 +118,4 @@ CREATE TABLE Participates (
 	FOREIGN KEY ( personID ) REFERENCES Person (personID),
 	PRIMARY KEY ( movieID, personID )
 );
-
 
