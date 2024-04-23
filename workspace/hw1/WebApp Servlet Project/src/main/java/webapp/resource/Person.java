@@ -17,7 +17,7 @@ public class Person {
     private final String surname;
     
     //The gender of the person.
-    private final String gender;
+    private final String shortBio;
     
     //The role of the person.
     private final Role role;
@@ -34,17 +34,28 @@ public class Person {
     //The mediatype of the photo.
     private final String photoMediaType;
     
-    public Person(final String name, final String surname, final String gender,
+    private Integer id;
+    
+    public Person(final String name, final String surname, final String shortBio,
             final String birthplace, final Date birthdate,
             final byte[] photo, final String photoMediaType, final Role role) {
         this.name = name;
         this.surname = surname;
-        this.gender = gender;
+        this.shortBio = shortBio;
         this.birthplace = birthplace;
         this.birthdate = birthdate;
         this.photo = photo;
         this.photoMediaType = photoMediaType;
         this.role = role;
+    }
+    
+    public final Integer getId(){
+        return id;
+    }
+    
+    public final Integer setId(Integer id){
+        this.id = id;
+        return id;
     }
     
     public final String getName(){
@@ -57,8 +68,8 @@ public class Person {
     }
     
     //The gender of the person.
-    public final String getGender(){
-        return gender;
+    public final String getShortBio(){
+        return shortBio;
     }
     
     //The role of the person.

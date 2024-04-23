@@ -41,7 +41,7 @@ public class CreatePersonDAO extends AbstractDAO {
             pstmt = con.prepareStatement(STATEMENT);
             pstmt.setString(1, person.getName());
             pstmt.setString(2, person.getSurname());
-            pstmt.setString(3, person.getGender());
+            pstmt.setString(3, person.getShortBio());
             pstmt.setString(4, person.getBirthplace());
             pstmt.setDate(5, person.getBirthdate());
             pstmt.setBytes(6, person.getPhoto());

@@ -33,58 +33,58 @@ VALUES
     ('averyhill@yahoo.com', 'Avery', 'Hill', 'averyh', 'Av3ry!@#');
 
 
-INSERT INTO Person (personID, name, surname, gender, birthplace, birthdate, photo, role)
+INSERT INTO Person (personID, name, surname, shortBio, birthplace, birthdate, photo, role)
 VALUES
-    (100001, 'Steven', 'Spielberg', 'Male', 'Cincinnati, Ohio, USA', '1946-12-18', bytea('D:\\image1.jpg'), 'Director'),
-    (100002, 'Leonardo', 'DiCaprio', 'Male', 'Los Angeles, California, USA', '1974-11-11', bytea('D:\\image2.jpg'), 'Actor'),
-    (100003, 'Meryl', 'Streep', 'Female', 'Summit, New Jersey, USA', '1949-06-22', bytea('D:\\image3.jpg'), 'Actor'),
-    (100004, 'Tom', 'Hanks', 'Male', 'Concord, California, USA', '1956-07-09', bytea('D:\\image4.jpg'), 'Actor'),
-    (100005, 'Christopher', 'Nolan', 'Male', 'London, England', '1970-07-30', bytea('D:\\image5.jpg'), 'Director'),
-    (100006, 'Emma', 'Watson', 'Female', 'Paris, France', '1990-04-15', bytea('D:\\image6.jpg'), 'Actor'),
-    (100007, 'Brad', 'Pitt', 'Male', 'Shawnee, Oklahoma, USA', '1963-12-18', bytea('D:\\image7.jpg'), 'Actor'),
-    (100008, 'Angelina', 'Jolie', 'Female', 'Los Angeles, California, USA', '1975-06-04', bytea('D:\\image8.jpg'), 'Actor'),
-    (100009, 'Quentin', 'Tarantino', 'Male', 'Knoxville, Tennessee, USA', '1963-03-27', bytea('D:\\image9.jpg'), 'Director'),
-    (100010, 'Natalie', 'Portman', 'Female', 'Jerusalem, Israel', '1981-06-09', bytea('D:\\image10.jpg'), 'Actor'),
-    (100011, 'Johnny', 'Depp', 'Male', 'Owensboro, Kentucky, USA', '1963-06-09', bytea('D:\\image11.jpg'), 'Actor'),
-    (100012, 'Martin', 'Scorsese', 'Male', 'Queens, New York City, New York, USA', '1942-11-17', bytea('D:\\image12.jpg'), 'Director'),
-    (100013, 'Scarlett', 'Johansson', 'Female', 'New York City, New York, USA', '1984-11-22', bytea('D:\\image13.jpg'), 'Actor'),
-    (100014, 'Bradley', 'Cooper', 'Male', 'Philadelphia, Pennsylvania, USA', '1975-01-05', bytea('D:\\image14.jpg'), 'Actor'),
-    (100015, 'Alfred', 'Hitchcock', 'Male', 'Leytonstone, London, England', '1899-08-13', bytea('D:\\image15.jpg'), 'Director'),
-    (100016, 'Jennifer', 'Lawrence', 'Female', 'Indian Hills, Kentucky, USA', '1990-08-15', bytea('D:\\image16.jpg'), 'Actor'),
-    (100017, 'Woody', 'Allen', 'Male', 'The Bronx, New York City, New York, USA', '1935-12-01', bytea('D:\\image17.jpg'), 'Director'),
-    (100018, 'Emma', 'Stone', 'Female', 'Scottsdale, Arizona, USA', '1988-11-06', bytea('D:\\image18.jpg'), 'Actor'),
-    (100019, 'Robert', 'De Niro', 'Male', 'New York City, New York, USA', '1943-08-17', bytea('D:\\image19.jpg'), 'Actor'),
-    (100020, 'Steven', 'Soderbergh', 'Male', 'Atlanta, Georgia, USA', '1963-01-14', bytea('D:\\image20.jpg'), 'Director'),
-    (100021, 'Cate', 'Blanchett', 'Female', 'Melbourne, Victoria, Australia', '1969-05-14', bytea('D:\\image21.jpg'), 'Actor'),
-    (100022, 'George', 'Clooney', 'Male', 'Lexington, Kentucky, USA', '1961-05-06', bytea('D:\\image22.jpg'), 'Actor'),
-    (100023, 'James', 'Cameron', 'Male', 'Kapuskasing, Ontario, Canada', '1954-08-16', bytea('D:\\image23.jpg'), 'Director'),
-    (100024, 'Charlize', 'Theron', 'Female', 'Benoni, Transvaal Province, South Africa', '1975-08-07', bytea('D:\\image24.jpg'), 'Actor'),
-    (100025, 'Tim', 'Burton', 'Male', 'Burbank, California, USA', '1958-08-25', bytea('D:\\image25.jpg'), 'Director'),
-    (100026, 'Nicole', 'Kidman', 'Female', 'Honolulu, Hawaii, USA', '1967-06-20', bytea('D:\\image26.jpg'), 'Actor'),
-    (100027, 'Ridley', 'Scott', 'Male', 'South Shields, County Durham, England', '1937-11-30', bytea('D:\\image27.jpg'), 'Director'), -- Gladiator, Blade Runner
-    (100028, 'Julia', 'Roberts', 'Female', 'Smyrna, Georgia, USA', '1967-10-28', bytea('D:\\image28.jpg'), 'Actor'),
-    (100029, 'Francis', 'Ford Coppola', 'Male', 'Detroit, Michigan, USA', '1939-04-07', bytea('D:\\image29.jpg'), 'Director'),
-    (100030, 'Anne', 'Hathaway', 'Female', 'Brooklyn, New York City, New York, USA', '1982-11-12', bytea('D:\\image30.jpg'), 'Actor'),
-    (100031, 'Aaron', 'Sorkin', 'Male', 'New York City, New York, USA', '1961-06-09', bytea('D:\\image31.jpg'), 'Writer'),
-    (100032, 'Emma', 'Thompson', 'Female', 'Paddington, London, England', '1959-04-15', bytea('D:\\image32.jpg'), 'Writer'),
-    (100033, 'Christopher', 'Nolan', 'Male', 'London, England', '1970-07-30', bytea('D:\\image33.jpg'), 'Writer'),
-    (100034, 'Greta', 'Gerwig', 'Female', 'Sacramento, California, USA', '1983-08-04', bytea('D:\\image34.jpg'), 'Writer'),
-    (100035, 'Quentin', 'Tarantino', 'Male', 'Knoxville, Tennessee, USA', '1963-03-27', bytea('D:\\image35.jpg'), 'Writer'),
-    (100036, 'Kathleen', 'Kennedy', 'Female', 'Berkeley, California, USA', '1953-06-05', bytea('D:\\image36.jpg'), 'Producer'),
-    (100037, 'Steven', 'Spielberg', 'Male', 'Cincinnati, Ohio, USA', '1946-12-18', bytea('D:\\image37.jpg'), 'Producer'),
-    (100038, 'Scott', 'Rudin', 'Male', 'Baldwin, New York, USA', '1958-07-14', bytea('D:\\image38.jpg'), 'Producer'),
-    (100039, 'Denise', 'Di Novi', 'Female', 'Los Angeles, California, USA', '1956-05-21', bytea('D:\\image39.jpg'), 'Producer'),
-    (100040, 'Brian', 'Grazer', 'Male', 'Los Angeles, California, USA', '1951-07-12', bytea('D:\\image40.jpg'), 'Producer'),
-    (100041, 'Hayao', 'Miyazaki', 'Male', 'Tokyo, Japan', '1941-01-01', bytea('D:\\image41.jpg'), 'Director'), 
-    (100042, 'Bong', 'Joon-ho', 'Male', 'Daegu, South Korea', '1969-09-13', bytea('D:\\image42.jpg'), 'Director'),  -- Parasite
-    (100043, 'Sidney', 'Lumet', 'Male', 'Philadelphia, Pennsylvania, USA', '1924-06-25', bytea('D:\\image43.jpg'), 'Director'),  -- 12 Angry Men
-    (100044, 'John', 'Hughes', 'Male', 'Northbrook, Illinois, USA', '1950-02-18', bytea('D:\\image44.jpg'), 'Director'),  -- The Breakfast Club
-    (100045, 'David', 'Fincher', 'Male', 'Denver, Colorado, USA', '1962-08-29', bytea('D:\\image45.jpg'), 'Director'),  -- Fight Club, Se7en
-    (100046, 'Frank', 'Darabont', 'Male', 'New Jersey, USA', '1959-01-28', bytea('D:\\image46.jpg'), 'Director'),  -- The Shawshank Redemption, The Green Mile
-    (100047, 'Stanley', 'Kubrick', 'Male', 'New York City, New York, USA', '1928-07-26', bytea('D:\\image47.jpg'), 'Director'),  -- The Shining, 2001: A Space Odyssey
-    (100049, 'Clint', 'Eastwood', 'Male', 'San Francisco, California, USA', '1930-05-31', bytea('D:\\image49.jpg'), 'Director'),
-    (100050, 'Morgan', 'Freeman', 'Male', 'Memphis, Tennessee, USA', '1937-06-01', bytea('D:\\image50.jpg'), 'Actor'),
-    (100051, 'Tom', 'Cruise', 'Male', 'Syracuse, New York, USA', '1962-07-03', bytea('D:\\image51.jpg'), 'Actor');
+    (100001, 'Steven', 'Spielberg', 'One of the most influential personalities in the history of cinema, Steven Spielberg is Hollywoods best known director and one of the wealthiest filmmakers in the world. ', 'Cincinnati, Ohio, USA', '1946-12-18', bytea('D:\\image1.jpg'), 'Director'),
+    (100002, 'Leonardo', 'DiCaprio', 'Few actors in the world have had a career quite as diverse as Leonardo DiCaprios. DiCaprio has gone from relatively humble beginnings, as a supporting cast member of the sitcom', 'Los Angeles, California, USA', '1974-11-11', bytea('D:\\image2.jpg'), 'Actor'),
+    (100003, 'Meryl', 'Streep', 'Considered by many critics to be the greatest living actress, Meryl Streep has been nominated for the Academy Award an astonishing 21 times, and has won it three times.', 'Summit, New Jersey, USA', '1949-06-22', bytea('D:\\image3.jpg'), 'Actor'),
+    (100004, 'Tom', 'Hanks', 'Thomas Jeffrey Hanks was born in Concord, California, to Janet Marylyn (Frager), a hospital worker, and Amos Mefford Hanks, an itinerant cook. ', 'Concord, California, USA', '1956-07-09', bytea('D:\\image4.jpg'), 'Actor'),
+    (100005, 'Christopher', 'Nolan', 'Best known for his cerebral, often nonlinear, storytelling, acclaimed Academy Award winner writer/director/producer Sir Christopher Nolan CBE was born in London, England. ', 'London, England', '1970-07-30', bytea('D:\\image5.jpg'), 'Director'),
+    (100006, 'Emma', 'Watson', 'Emma Charlotte Duerre Watson was born in Paris, France, to British parents, Jacqueline Luesby and Chris Watson, both lawyers.', 'Paris, France', '1990-04-15', bytea('D:\\image6.jpg'), 'Actor'),
+    (100007, 'Brad', 'Pitt', 'William Bradley "Brad" Pitt was born on December 18, 1963 in Shawnee, Oklahoma and raised in Springfield, Missouri to Jane Etta Pitt (née Hillhouse), a school counselor & William Alvin "Bill" Pitt, a truck company manager. ', 'Shawnee, Oklahoma, USA', '1963-12-18', bytea('D:\\image7.jpg'), 'Actor'),
+    (100008, 'Angelina', 'Jolie', 'Angelina Jolie is an Academy Award-winning actress who rose to fame after her role in Girl, Interrupted (1999), playing the title role in the "Lara Croft" blockbuster movies, as well as Mr. & Mrs. Smith (2005), Wanted (2008), Salt (2010) and Maleficent (2014). ', 'Los Angeles, California, USA', '1975-06-04', bytea('D:\\image8.jpg'), 'Actor'),
+    (100009, 'Quentin', 'Tarantino', 'Quentin Jerome Tarantino was born in Knoxville, Tennessee. His father, Tony Tarantino, is an Italian-American actor and musician from New York, and his mother, Connie (McHugh), is a nurse from Tennessee.', 'Knoxville, Tennessee, USA', '1963-03-27', bytea('D:\\image9.jpg'), 'Director'),
+    (100010, 'Natalie', 'Portman', 'Natalie Portman is the first person born in the 1980s to have won the Academy Award for Best Actress (for Black Swan (2010)).', 'Jerusalem, Israel', '1981-06-09', bytea('D:\\image10.jpg'), 'Actor'),
+    (100011, 'Johnny', 'Depp', 'John Christopher "Johnny" Depp II was born on June 9, 1963 in Owensboro, Kentucky, to Betty Sue Palmer (née Wells), a waitress, and John Christopher Depp, a civil engineer.', 'Owensboro, Kentucky, USA', '1963-06-09', bytea('D:\\image11.jpg'), 'Actor'),
+    (100012, 'Martin', 'Scorsese', 'Martin Charles Scorsese was born on November 17, 1942 in Queens, New York City, to Catherine Scorsese (née Cappa) and Charles Scorsese, who both worked in Manhattans garment district, and whose families both came from Palermo, Sicily.', 'Queens, New York City, New York, USA', '1942-11-17', bytea('D:\\image12.jpg'), 'Director'),
+    (100013, 'Scarlett', 'Johansson', 'Scarlett Ingrid Johansson was born on November 22, 1984 in Manhattan, New York City, New York. Her mother, Melanie Sloan is from a Jewish family from the Bronx and her father, Karsten Johansson is a Danish-born architect from Copenhagen. ', 'New York City, New York, USA', '1984-11-22', bytea('D:\\image13.jpg'), 'Actor'),
+    (100014, 'Bradley', 'Cooper', 'Bradley Charles Cooper was born on January 5, 1975 in Philadelphia, Pennsylvania. His mother, Gloria (Campano), is of Italian descent, and worked for a local NBC station. His father, Charles John Cooper, who was of Irish descent, was a stockbroker.', 'Philadelphia, Pennsylvania, USA', '1975-01-05', bytea('D:\\image14.jpg'), 'Actor'),
+    (100015, 'Alfred', 'Hitchcock', 'Alfred Joseph Hitchcock was born in Leytonstone, Essex, England. He was the son of Emma Jane (Whelan; 1863 - 1942) and East End greengrocer William Hitchcock (1862 - 1914). ', 'Leytonstone, London, England', '1899-08-13', bytea('D:\\image15.jpg'), 'Director'),
+    (100016, 'Jennifer', 'Lawrence', 'As the highest-paid actress in the world in 2015 and 2016, and with her films grossing over $5.5 billion worldwide, Jennifer Lawrence is often cited as the most successful actress of her generation. ', 'Indian Hills, Kentucky, USA', '1990-08-15', bytea('D:\\image16.jpg'), 'Actor'),
+    (100017, 'Woody', 'Allen', 'Woody Allen was born on November 30, 1935, as Allen Konigsberg, in The Bronx, NY, the son of Martin Konigsberg and Nettie Konigsberg.', 'The Bronx, New York City, New York, USA', '1935-12-01', bytea('D:\\image17.jpg'), 'Director'),
+    (100018, 'Emma', 'Stone', 'Emily Jean "Emma" Stone was born on November 6, 1988 in Scottsdale, Arizona to Krista Jean Stone (née Yeager), a homemaker & Jeffrey Charles "Jeff" Stone, a contracting company founder and CEO.', 'Scottsdale, Arizona, USA', '1988-11-06', bytea('D:\\image18.jpg'), 'Actor'),
+    (100019, 'Robert', 'De Niro', 'One of the greatest actors of all time, Robert De Niro was born on August 17, 1943 in Manhattan, New York City, to artists Virginia (Admiral) and Robert De Niro Sr. ', 'New York City, New York, USA', '1943-08-17', bytea('D:\\image19.jpg'), 'Actor'),
+    (100020, 'Steven', 'Soderbergh', 'Steven Andrew Soderbergh was born on January 14, 1963 in Atlanta, Georgia, USA, the second of six children of Mary Ann (Bernard) and Peter Soderbergh.', 'Atlanta, Georgia, USA', '1963-01-14', bytea('D:\\image20.jpg'), 'Director'),
+    (100021, 'Cate', 'Blanchett', 'Cate Blanchett was born on May 14, 1969 in Melbourne, Victoria, Australia, to June (Gamble), an Australian teacher and property developer, and Robert DeWitt Blanchett, Jr., an American advertising executive, originally from Texas. ', 'Melbourne, Victoria, Australia', '1969-05-14', bytea('D:\\image21.jpg'), 'Actor'),
+    (100022, 'George', 'Clooney', 'George Timothy Clooney was born on May 6, 1961, in Lexington, Kentucky, to Nina Bruce (née Warren), a former beauty pageant queen, and Nick Clooney, a former anchorman and television host (who was also the brother of singer Rosemary Clooney).', 'Lexington, Kentucky, USA', '1961-05-06', bytea('D:\\image22.jpg'), 'Actor'),
+    (100023, 'James', 'Cameron', 'James Francis Cameron was born on August 16, 1954 in Kapuskasing, Ontario, Canada. He moved to the United States in 1971.', 'Kapuskasing, Ontario, Canada', '1954-08-16', bytea('D:\\image23.jpg'), 'Director'),
+    (100024, 'Charlize', 'Theron', ' Oscar-winning South African actress known for her versatile roles, from intense dramas to action-packed blockbusters.', 'Benoni, Transvaal Province, South Africa', '1975-08-07', bytea('D:\\image24.jpg'), 'Actor'),
+    (100025, 'Tim', 'Burton', ' Iconic filmmaker celebrated for his dark and whimsical style, creating memorable worlds in movies like "Edward Scissorhands" and "The Nightmare Before Christmas."', 'Burbank, California, USA', '1958-08-25', bytea('D:\\image25.jpg'), 'Director'),
+    (100026, 'Nicole', 'Kidman', 'Academy Award-winning Australian actress recognized for her captivating performances in films ranging from dramas like "Moulin Rouge!" to psychological thrillers like "The Others."', 'Honolulu, Hawaii, USA', '1967-06-20', bytea('D:\\image26.jpg'), 'Actor'),
+    (100027, 'Ridley', 'Scott', 'Visionary director renowned for his groundbreaking work in science fiction with films like "Blade Runner" and "Alien," as well as epic historical dramas like "Gladiator."', 'South Shields, County Durham, England', '1937-11-30', bytea('D:\\image27.jpg'), 'Director'), -- Gladiator, Blade Runner
+    (100028, 'Julia', 'Roberts', 'Americas sweetheart and Academy Award-winning actress known for her roles in romantic comedies like "Pretty Woman" and critically acclaimed dramas such as "Erin Brockovich."', 'Smyrna, Georgia, USA', '1967-10-28', bytea('D:\\image28.jpg'), 'Actor'),
+    (100029, 'Francis', 'Ford Coppola', 'Legendary filmmaker behind masterpieces like "The Godfather" trilogy and "Apocalypse Now," influencing generations with his storytelling prowess.', 'Detroit, Michigan, USA', '1939-04-07', bytea('D:\\image29.jpg'), 'Director'),
+    (100030, 'Anne', 'Hathaway', 'Versatile actress recognized for her range in roles, from her breakthrough performance in "The Princess Diaries" to her Oscar-winning portrayal in "Les Misérables."', 'Brooklyn, New York City, New York, USA', '1982-11-12', bytea('D:\\image30.jpg'), 'Actor'),
+    (100031, 'Aaron', 'Sorkin', 'Emmy and Oscar-winning screenwriter known for his sharp dialogue and politically charged dramas, including "The West Wing" and "The Social Network."', 'New York City, New York, USA', '1961-06-09', bytea('D:\\image31.jpg'), 'Writer'),
+    (100032, 'Emma', 'Thompson', 'Academy Award-winning British actress celebrated for her wit and versatility in roles ranging from period dramas like "Sense and Sensibility" to contemporary comedies like "Love Actually."', 'Paddington, London, England', '1959-04-15', bytea('D:\\image32.jpg'), 'Writer'),
+    (100033, 'Christopher', 'Nolan', 'Best known for his cerebral, often nonlinear, storytelling, acclaimed Academy Award winner writer/director/producer Sir Christopher Nolan CBE was born in London, England.', 'London, England', '1970-07-30', bytea('D:\\image33.jpg'), 'Writer'),
+    (100034, 'Greta', 'Gerwig', 'Acclaimed filmmaker known for her distinctive voice in movies like "Lady Bird" and "Little Women," capturing the complexities of female experiences with nuance and authenticity.', 'Sacramento, California, USA', '1983-08-04', bytea('D:\\image34.jpg'), 'Writer'),
+    (100035, 'Quentin', 'Tarantino', 'Quentin Jerome Tarantino was born in Knoxville, Tennessee. His father, Tony Tarantino, is an Italian-American actor and musician from New York, and his mother, Connie (McHugh), is a nurse from Tennessee.', 'Knoxville, Tennessee, USA', '1963-03-27', bytea('D:\\image35.jpg'), 'Writer'),
+    (100036, 'Kathleen', 'Kennedy', 'Esteemed film producer and current president of Lucasfilm, overseeing the revitalization of the "Star Wars" franchise and championing diverse storytelling in Hollywood.', 'Berkeley, California, USA', '1953-06-05', bytea('D:\\image36.jpg'), 'Producer'),
+    (100037, 'Steven', 'Spielberg', 'One of the most influential personalities in the history of cinema, Steven Spielberg is Hollywoods best known director and one of the wealthiest filmmakers in the world.', 'Cincinnati, Ohio, USA', '1946-12-18', bytea('D:\\image37.jpg'), 'Producer'),
+    (100038, 'Scott', 'Rudin', 'Prolific producer known for his involvement in award-winning films and Broadway shows.', 'Baldwin, New York, USA', '1958-07-14', bytea('D:\\image38.jpg'), 'Producer'),
+    (100039, 'Denise', 'Di Novi', 'Respected film producer behind a diverse range of projects, from romantic dramas like "Crazy, Stupid, Love" to psychological thrillers like "The Devils Advocate."', 'Los Angeles, California, USA', '1956-05-21', bytea('D:\\image39.jpg'), 'Producer'),
+    (100040, 'Brian', 'Grazer', 'Academy Award-winning producer recognized for his collaboration with director Ron Howard on films like "A Beautiful Mind," showcasing his knack for bringing compelling stories to the screen', 'Los Angeles, California, USA', '1951-07-12', bytea('D:\\image40.jpg'), 'Producer'),
+    (100041, 'Hayao', 'Miyazaki', 'Renowned Japanese animator and co-founder of Studio Ghibli, revered for his imaginative storytelling and visually stunning animated films such as "Spirited Away" and "My Neighbor Totoro."', 'Tokyo, Japan', '1941-01-01', bytea('D:\\image41.jpg'), 'Director'), 
+    (100042, 'Bong', 'Joon-ho', 'Award-winning South Korean filmmaker known for his genre-defying films like "Parasite," exploring social issues with dark humor and sharp commentary.', 'Daegu, South Korea', '1969-09-13', bytea('D:\\image42.jpg'), 'Director'),  -- Parasite
+    (100043, 'Sidney', 'Lumet', 'Esteemed director celebrated for his gritty portrayals of urban life and complex character studies in films like "12 Angry Men" and "Dog Day Afternoon."', 'Philadelphia, Pennsylvania, USA', '1924-06-25', bytea('D:\\image43.jpg'), 'Director'),  -- 12 Angry Men
+    (100044, 'John', 'Hughes', 'Iconic filmmaker and screenwriter whose teen comedies of the 1980s, including "The Breakfast Club" and "Ferris Buellers Day Off," continue to resonate with audiences.', 'Northbrook, Illinois, USA', '1950-02-18', bytea('D:\\image44.jpg'), 'Director'),  -- The Breakfast Club
+    (100045, 'David', 'Fincher', 'Visionary director recognized for his meticulous craftsmanship and dark, atmospheric storytelling in films like "Fight Club," "Se7en," and "The Social Network."', 'Denver, Colorado, USA', '1962-08-29', bytea('D:\\image45.jpg'), 'Director'),  -- Fight Club, Se7en
+    (100046, 'Frank', 'Darabont', 'Acclaimed filmmaker known for his powerful adaptations of Stephen Kings works, including "The Shawshank Redemption" and "The Green Mile."', 'New Jersey, USA', '1959-01-28', bytea('D:\\image46.jpg'), 'Director'),  -- The Shawshank Redemption, The Green Mile
+    (100047, 'Stanley', 'Kubrick', 'Visionary director behind some of cinemas most influential and enigmatic films, including "2001: A Space Odyssey," "A Clockwork Orange," and "The Shining."', 'New York City, New York, USA', '1928-07-26', bytea('D:\\image47.jpg'), 'Director'),  -- The Shining, 2001: A Space Odyssey
+    (100049, 'Clint', 'Eastwood', 'Legendary actor and director known for his iconic roles in Westerns and gritty dramas, as well as his masterful work behind the camera with films like "Unforgiven" and "Million Dollar Baby."', 'San Francisco, California, USA', '1930-05-31', bytea('D:\\image49.jpg'), 'Director'),
+    (100050, 'Morgan', 'Freeman', 'Academy Award-winning actor celebrated for his commanding presence and powerful performances in films like "The Shawshank Redemption" and "Driving Miss Daisy."', 'Memphis, Tennessee, USA', '1937-06-01', bytea('D:\\image50.jpg'), 'Actor'),
+    (100051, 'Tom', 'Cruise', 'A-list actor and producer known for his charismatic performances and high-octane action films like the "Mission: Impossible" series, as well as dramatic roles in movies like "Jerry Maguire" and "Top Gun."', 'Syracuse, New York, USA', '1962-07-03', bytea('D:\\image51.jpg'), 'Actor');
     
 -- Populate Movie table
 INSERT INTO Movie (movieID, title, director, releasedate, genre) 
