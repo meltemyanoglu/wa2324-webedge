@@ -16,7 +16,7 @@
 
 package webapp.DAO;
 
-import webapp.resource.Rating;
+import webapp.resource.Rates;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -24,41 +24,40 @@ import java.sql.SQLException;
 
 /**
  * Creates a new rate into the database.
- * @author Nicola Ferro (ferro@dei.unipd.it)
  * @author Kejsi Bimaj
  * @version 1.00
  * @since 1.00
  */
-public final class CreateRatingDAO extends AbstractDAO {
+public final class CreateRatesDAO extends AbstractDAO {
 
     /**
      * The SQL statement to be executed
      */
-    private static final String STATEMENT = "INSERT INTO movie.Rates (movieId, useremail, score, review) VALUES (?, ?, ?, ?)";
+    private static final String STATEMENT = "INSERT INTO movie.Rating (useremail, movieId, score, review) VALUES (?, ?, ?, ?)";
 
     /**
      /**
      * The employee to be stored into the database
      */
-    private final Rating rating;
+    private final Rates rates;
 
     /**
      * Creates a new object for storing an employee into the database.
      *
      * @param con
      *            the connection to the database.
-     * @param rating
+     * @param rates
      *            the employee to be stored into the database.
      */
-    public CreateRatingDAO(final Connection con, final Rating rating) {
+    public CreateRatesDAO(final Connection con, final Rates rates) {
         super(con);
 
-        if (rating == null) {
+        if (rates == null) {
             LOGGER.error("The rating cannot be null.");
             throw new NullPointerException("The rating cannot be null.");
         }
 
-        this.rating = rating;
+        this.rates = rates;
     }
 
     @Override
@@ -68,14 +67,13 @@ public final class CreateRatingDAO extends AbstractDAO {
 
         try {
             pstmt = con.prepareStatement(STATEMENT);
-            pstmt.setInt(1, rating.getMovieId());
-            pstmt.setString(2, rating.getUsername());
-            pstmt.setInt(3, rating.getScore());
-            pstmt.setString(4, rating.getReview());
-
+            pstmt.setString(1, rates.getUseremail());
+            pstmt.setInt(2, rates.getMovieId());
+            pstmt.setInt(3, rates.getScore());
+            pstmt.setString(4, rates.getReview());
             pstmt.execute();
 
-            LOGGER.info("Rating %d successfully stored in the database.", rating.getMovieId(), rating.getUsername());
+            LOGGER.info("Rating %d successfully stored in the database.", rates.getMovieId(), rates.getUseremail());
         } finally {
             if (pstmt != null) {
                 pstmt.close();
