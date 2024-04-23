@@ -7,8 +7,19 @@
     <servlet-class>javax.faces.webapp.FacesServlet</servlet-class>
     <load-on-startup>1</load-on-startup>
   </servlet>
+  
+  <servlet>
+    <servlet-name>Get Person</servlet-name>
+    <servlet-class>webapp.servlet.GetPersonServlet</servlet-class>
+  </servlet>
+  
   <servlet-mapping>
     <servlet-name>Faces Servlet</servlet-name>
     <url-pattern>/faces/*</url-pattern>
+  </servlet-mapping>
+  
+  <servlet-mapping>
+    <servlet-name>Get Person</servlet-name>
+    <url-pattern>/get-person</url-pattern>
   </servlet-mapping>
 </web-app>

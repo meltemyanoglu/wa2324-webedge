@@ -16,20 +16,20 @@ import java.sql.ResultSet;
  *
  * @author Vladislav Tikhonov
  */
-public class SearchPersonByNameSurnameIdDAO extends AbstractDAO<Person> {
+public class GetPersonByNameSurnameIdDAO extends AbstractDAO<Person> {
     
     private static final String STATEMENT = 
-                "SELECT name, surname, gender, birthplace, birthdate, photo, photoMediaType, role "
-            + "FROM movie.Person WHERE id = ? AND name = ? AND surname = ?";
+                "SELECT name, surname, shortBio, birthplace, birthdate, photo, photoMediaType, role "
+            + "FROM Person WHERE personid = ? AND name = ? AND surname = ?";
     
     private final int id;
     private final String name;
     private final String surname;
     
-    public SearchPersonByNameSurnameIdDAO(final Connection con, final int id,
+    public GetPersonByNameSurnameIdDAO(final Connection con, final int id,
             final String name, final String surname) {
 		super(con);
-			this.id = id;
+	    this.id = id;
             this.name = name;
             this.surname = surname;
 	}
@@ -41,24 +41,28 @@ public class SearchPersonByNameSurnameIdDAO extends AbstractDAO<Person> {
 		ResultSet rs = null;
 
 		// the results of the search
-		final Person person;
+		Person person = null;
 
 		try {
 			pstmt = con.prepareStatement(STATEMENT);
 			pstmt.setInt(1, id);
-            pstmt.setString(2, name);
-            pstmt.setString(3, surname);
+                        pstmt.setString(2, name);
+                        pstmt.setString(3, surname);
 
 			rs = pstmt.executeQuery();
+                        
+                        if (rs.next()){
 
-			person = new Person(rs.getString("name"), 
+                            person = new Person(rs.getString("name"), 
                                 rs.getString("surname"), 
-                                rs.getString("gender"), 
+                                rs.getString("shortBio"), 
                                 rs.getString("birthplace"), 
                                 rs.getDate("birthdate"), 
                                 rs.getBytes("photo"), 
                                 rs.getString("photoMediaType"),
-								Role.valueOf(rs.getString("role")));
+				Role.valueOf(rs.getString("role")));
+                            person.setId(id);
+                        }
 
 			LOGGER.info("Person with parameters: %d successfully listed.", id, name, surname);
 		} finally {
