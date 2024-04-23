@@ -1,0 +1,11 @@
+.group_desc{
+    margin-top: 15px;
+    margin-bottom: 15px;
+    font-size: 0.8rem;
+}
+.inline{
+    display: inline-block;
+}
+.inp{
+    width: 50px;
+}
