@@ -18,23 +18,20 @@ package webapp.resource;
 
 /**
  * Represents the data about a rating.
- *@author Nicola Ferro (ferro@dei.unipd.it)
  * @author Kejsi Bimaj
  * @version 1.00
  * @since 1.00
  */
-public class Rating {
-
-    /**
-     * The username of the user who gave the rating.
-     */
-    private final String username;
+public class Rates {
 
     /**
      * The ID of the movie being rated.
      */
     private final int movieId;
-
+    /**
+     * The username of the user who gave the rating.
+     */
+    private final String useremail;
     /**
      * The rating given by the user.
      */
@@ -45,26 +42,20 @@ public class Rating {
      */
     private final String review;
 
-    /**
-     * The date of the review and rating.
-     */
-    private final int data;
 
     /**
      * Creates a new rating.
      *
-     * @param username the username of the user.
      * @param movieId the ID of the movie.
-     * @param rating the rating given by the user.
+     * @param useremail the useremail of the user.
+     * @param score the rating given by the user.
      * @param review the review given by the user.
-     * @param data the date of the review and rating.
      */
-    public Rating(final String username, final int movieId, final int score, final String review, final int data) {
-        this.username = username;
+    public Rates(final int movieId, final String useremail, final int score, final String review) {
         this.movieId = movieId;
+        this.useremail = useremail;
         this.score = score;
         this.review = review;
-        this.data = data;
     }
 
     /**
@@ -72,8 +63,8 @@ public class Rating {
      *
      * @return the username of the user.
      */
-    public final String getUsername() {
-        return username;
+    public final String getUseremail() {
+        return useremail;
     }
 
     /**
@@ -101,14 +92,5 @@ public class Rating {
      */
     public final String getReview() {
         return review;
-    }
-
-    /**
-     * Returns the date of the review and rating.
-     *
-     * @return the date of the review and rating.
-     */
-    public final int getData() {
-        return data;
     }
 }
