@@ -11,11 +11,11 @@ public class Award {
     private Date Year;
     private String winnername;
  
-    public Award(int awardId, String category, Date year, String genre, String winnername) {
+    public Award(int awardId, String category, Date year, String genre) {
         AwardId = awardId;
         Category = category;
         Year = year;
-        this.winnername = winnername;
+        winnername = winnername;
     }
 
 

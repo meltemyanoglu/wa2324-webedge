@@ -92,14 +92,15 @@ public final class CreateWatchlistServlet extends AbstractDatabaseServlet {
         out.printf("<html lang=\"en\">%n");
         out.printf("<head>%n");
         out.printf("<meta charset=\"utf-8\">%n");
-        out.printf("<title>Submit Rate</title>%n");
+        out.printf("<title>Submit Watchlist</title>%n");
         out.printf("</head>%n");
         out.printf("<body>%n");
-        out.printf("<h1>Submit Rate</h1>%n");
+        out.printf("<h1>Submit Watchlist</h1>%n");
         out.printf("<hr/>%n");
         out.printf("<p>%s</p>%n", message);
         out.printf("</body>%n");
         out.printf("</html>%n");
+        
 
         // flush the output stream buffer
         out.flush();
