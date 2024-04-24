@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package webapp.servlet;
-import webapp.DAO.GetPersonByNameSurnameIdDAO;
+import webapp.DAO.GetPersonByIdDAO;
 import webapp.DAO.GetMoviesByPersonIdDAO;
 import webapp.resource.Person;
 import webapp.resource.Movie;
@@ -31,8 +31,6 @@ public class GetPersonServlet extends AbstractDatabaseServlet {
 
 
 		// request parameter
-		String name = null;
-                String surname = null;
                 int id = -1;
 
 		// model
@@ -46,12 +44,10 @@ public class GetPersonServlet extends AbstractDatabaseServlet {
 		try {
 
 			// retrieves the request parameter
-			name = req.getParameter("name");
-                        surname = req.getParameter("surname");
                         id = Integer.parseInt(req.getParameter("id"));
 
 			// creates a new object for accessing the database and searching the employees
-			el = new GetPersonByNameSurnameIdDAO(getConnection(), id, name, surname).access().getOutputParam();
+			el = new GetPersonByIdDAO(getConnection(), id).access().getOutputParam();
 
 			LOGGER.info("Person was successfully searched by id %d.", id);
 
@@ -104,11 +100,13 @@ public class GetPersonServlet extends AbstractDatabaseServlet {
 				out.printf("<h3><li>%s %s</li></h3>%n", el.getName(), el.getSurname());
                                 out.printf("<li>Date of Birth: %s, Place of Birth: %s</li>%n", el.getBirthdate(), el.getBirthplace());
 				out.printf("<li>%s</li>%n", el.getRole());
-                                if (el.getPhoto() == null){
+                                if (el.getPhotolink() == null){
                                     out.printf("<img src=\"default.webp\" alt=\"Default picture\" width=\"250\" height=\"250\">");
+                                } else {
+                                    out.printf("<img src=\"%s\" alt=\"Default picture\" width=\"250\" height=\"250\">", el.getPhotolink());
                                 }
                                 out.printf("<li>%s</li>%n", el.getShortBio());
-                                if (!moviesFlag){
+                                if (!moviesFlag && mv != null){
                                     out.printf("<h3><li>Credits</li></h3>%n");
                                     for (Movie m : mv) {
 					out.printf("<tr>%n");

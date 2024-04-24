@@ -14,7 +14,7 @@ import java.sql.SQLException;
  */
 public class CreateMovieDAO extends AbstractDAO {
 
-    private static final String STATEMENT = "INSERT INTO movie (title, director, release_date, genre) VALUES (?, ?, ?, ?)";
+    private static final String STATEMENT = "INSERT INTO movie (title, director, releasedate, genre) VALUES (?, ?, ?, ?)";
 
     private final Movie movie;
 
@@ -49,7 +49,5 @@ public class CreateMovieDAO extends AbstractDAO {
             }
         }
     }
-
-
 }
 
