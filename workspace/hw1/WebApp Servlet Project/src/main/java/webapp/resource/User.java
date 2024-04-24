@@ -102,5 +102,10 @@ public class User {
 		this.email = email;
 		this.password = password;
 	}
+
+	public User(String email2, String password2) {
+		this.email = email2;
+		this.password = password2;
+	}
 	
 }
