@@ -47,21 +47,21 @@ CREATE TABLE Person (
 	personID serial PRIMARY KEY,
 	name CHARACTER VARYING (250) NOT NULL,
 	surname CHARACTER VARYING (250) NOT NULL,
-	gender GENDER NOT NULL,
+	shortBio CHARACTER VARYING (500) NOT NULL,
 	birthplace CHARACTER VARYING (250) NOT NULL,
 	birthdate DATE NOT NULL,
-	photo bytea,
-	role ROLE NOT NULL
+	photolink CHARACTER VARYING (250),
+	role CHARACTER VARYING (250) NOT NULL
 );
 
 COMMENT ON TABLE Person IS 'Represents a celebrity.';
 COMMENT ON COLUMN Person.personId IS 'Unique identifier for the person.';
 COMMENT ON COLUMN Person.name IS 'Name of the person.';
 COMMENT ON COLUMN Person.surname IS 'Surname of the person.';
-COMMENT ON COLUMN Person.gender IS 'Gender of the person.';
+COMMENT ON COLUMN Person.shortBio IS 'Short bio of the person.';
 COMMENT ON COLUMN Person.birthplace IS 'Birth place of the person.';
 COMMENT ON COLUMN Person.birthdate IS 'Birth date of the person.';
-COMMENT ON COLUMN Person.photo IS 'Photo of the person.';
+COMMENT ON COLUMN Person.photolink IS 'Link to the photo of the person.';
 COMMENT ON COLUMN Person.role IS 'Role of the person.';
 
 CREATE TABLE Movie (
