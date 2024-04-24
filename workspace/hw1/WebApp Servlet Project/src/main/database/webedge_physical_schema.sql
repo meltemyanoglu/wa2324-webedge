@@ -13,21 +13,7 @@ CREATE DOMAIN passwd AS VARCHAR(254)
 CREATE DOMAIN emailaddress AS VARCHAR(254)
  CONSTRAINT properemail CHECK (((VALUE)::text~* '^[A-Za-z0-9._%]+@[A-Za-z0-9.]+[.][A-Za-z]+$'::text));
 
-CREATE TYPE role AS ENUM (
-    'Actor',
-    'Director',
-    'Writer',
-    'Producer'
-);
-
-CREATE TYPE gender AS ENUM (
-    'Male',
-    'Female',
-    'Other',
-    'I prefer not to say'
-);
-
-CREATE TABLE "User" (
+CREATE TABLE Users (
     email VARCHAR(250) PRIMARY KEY,
     name VARCHAR(250),
     surname VARCHAR(250),
@@ -35,12 +21,12 @@ CREATE TABLE "User" (
     password VARCHAR(250) NOT NULL
 );
 
-COMMENT ON TABLE "User" IS 'Represents a user.';
-COMMENT ON COLUMN "User".email IS 'Unique identifier for the user.';
-COMMENT ON COLUMN "User".name IS 'Name of the user.';
-COMMENT ON COLUMN "User".surname IS 'Surname of the user.';
-COMMENT ON COLUMN "User".username IS 'Username of the user.';
-COMMENT ON COLUMN "User".password IS 'Password of the user.';
+COMMENT ON TABLE Users IS 'Represents a user.';
+COMMENT ON COLUMN Users.email IS 'Unique identifier for the user.';
+COMMENT ON COLUMN Users.name IS 'Name of the user.';
+COMMENT ON COLUMN Users.surname IS 'Surname of the user.';
+COMMENT ON COLUMN Users.username IS 'Username of the user.';
+COMMENT ON COLUMN Users.password IS 'Password of the user.';
 
 
 CREATE TABLE Person (
@@ -58,7 +44,7 @@ COMMENT ON TABLE Person IS 'Represents a celebrity.';
 COMMENT ON COLUMN Person.personId IS 'Unique identifier for the person.';
 COMMENT ON COLUMN Person.name IS 'Name of the person.';
 COMMENT ON COLUMN Person.surname IS 'Surname of the person.';
-COMMENT ON COLUMN Person.shortBio IS 'Short bio of the person.';
+COMMENT ON COLUMN Person.shortBio IS 'Short biography of the person.';
 COMMENT ON COLUMN Person.birthplace IS 'Birth place of the person.';
 COMMENT ON COLUMN Person.birthdate IS 'Birth date of the person.';
 COMMENT ON COLUMN Person.photolink IS 'Link to the photo of the person.';
@@ -69,14 +55,14 @@ CREATE TABLE Movie (
     title CHARACTER VARYING(250) NOT NULL,
     director CHARACTER VARYING(250) NOT NULL,
     releasedate DATE NOT NULL,
-    genre CHARACTER VARYING(250) NOT NULL
+    genre CHARACTER VARYING(250) NOT NULL, 
+	trailerURL VARCHAR(255) NOT NULL
 );
-
 
 CREATE TABLE Award (
 	awardID serial PRIMARY KEY,
 	movieID serial NOT NULL,
-	personID serial,
+	personID INTEGER,
 	winnername CHARACTER VARYING (250) NOT NULL,
 	year DATE NOT NULL,
 	category CHARACTER VARYING (250) NOT NULL,
@@ -87,19 +73,19 @@ CREATE TABLE Award (
 
 CREATE TABLE Rates (
     movieID SERIAL,
-    useremail VARCHAR(250), -- Use the same data type as in the "User" table
+    useremail VARCHAR(250), -- Use the same data type as in the Users table
     score INTEGER NOT NULL,
     review VARCHAR, -- You may want to consider the length of the review
     FOREIGN KEY (movieID) REFERENCES Movie (movieID),
-    FOREIGN KEY (useremail) REFERENCES "User" (email), -- Corrected foreign key reference
+    FOREIGN KEY (useremail) REFERENCES Users (email), -- Corrected foreign key reference
     PRIMARY KEY (movieID, useremail)
 );
 
 CREATE TABLE Watchlist (
     watchListID SERIAL PRIMARY KEY,
-    watchlist_useremail VARCHAR(250) NOT NULL, -- Change data type to VARCHAR(250)
+    useremail VARCHAR(250) NOT NULL, -- Change data type to VARCHAR(250)
     movielist INTEGER[],
-    FOREIGN KEY (watchlist_useremail) REFERENCES "User" (email)
+    FOREIGN KEY (useremail) REFERENCES Users (email)
 );
 
 CREATE TABLE Belongs (
@@ -113,7 +99,7 @@ CREATE TABLE Belongs (
 CREATE TABLE Participates (
 	movieID serial,
 	personID serial,
-	role Role NOT NULL,
+	role VARCHAR(50) NOT NULL,
 	FOREIGN KEY ( movieID ) REFERENCES Movie (movieID),
 	FOREIGN KEY ( personID ) REFERENCES Person (personID),
 	PRIMARY KEY ( movieID, personID )
