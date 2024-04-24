@@ -51,4 +51,7 @@ public class CreateAwardDAO extends AbstractDAO {
         }
 
     }
+
+    public void addAward() {
+    }
 }

@@ -1,5 +1,98 @@
 package webapp.servlet;
 
-public class AddAwardServlet {
-    
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.sql.SQLException;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import webapp.DAO.CreateAwardDAO;
+import webapp.resource.Award;
+
+
+@WebServlet(name = "addAwardServlet", urlPatterns = "/addaward")
+public class AddAwardServlet extends AbstractDatabaseServlet {
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
+        //request parameter
+        int awardId = 0;
+        String category = null;
+        String winnerName = null;
+
+        //model
+        Award award = null;
+        String message = null;
+
+        try {
+            // Retrieve award details from request parameters
+            awardId = Integer.parseInt(req.getParameter("awardId"));
+            category = req.getParameter("category");
+            winnerName = req.getParameter("winnerName"); // Use winnerName for clarity
+
+            // Validate required parameters (optional but recommended)
+            if (awardId <= 0 || category == null || category.isEmpty() || winnerName == null || winnerName.isEmpty()) {
+                throw new ServletException("Missing required award details!");
+            }
+
+            // Create Award object and populate with retrieved data
+            award = new Award(awardId, category, null, winnerName);
+
+            // Create DAO and add award using connection pool
+            new CreateAwardDAO(getConnection(), award).access().getOutputParam();
+            message = "Award successfully added!";
+
+            res.setStatus(HttpServletResponse.SC_CREATED); // Created status code
+
+        } catch (NumberFormatException ex) {
+            message = "Invalid award ID format.";
+            res.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+
+            LOGGER.error("Invalid award ID format:", ex);
+        } catch (SQLException ex) {
+            message = "Failed to add award - database error.";
+            res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+
+            LOGGER.error("Failed to add award:", ex);
+        } catch (ServletException ex) {
+            // Handle any other servlet exceptions
+            message = ex.getMessage();
+            res.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+
+            LOGGER.error("Error adding award:", ex);
+        } finally {
+            // Sending response
+            sendResponse(res, message);
+        }
+    }
+
+    private void sendResponse(HttpServletResponse res, String message) throws IOException {
+        // set the MIME media type of the response
+        res.setContentType("text/html; charset=utf-8");
+
+        // get a stream to write the response
+        PrintWriter out = res.getWriter();
+
+        // write the HTML page
+        out.printf("<!DOCTYPE html>%n");
+        out.printf("<html lang=\"en\">%n");
+        out.printf("<head>%n");
+        out.printf("<meta charset=\"utf-8\">%n");
+        out.printf("<title>Add Award</title>%n");
+        out.printf("</head>%n");
+        out.printf("<body>%n");
+        out.printf("<h1>Add Award</h1>%n");
+        out.printf("<hr/>%n");
+        out.printf("<p>%s</p>%n", message);
+        out.printf("</body>%n");
+        out.printf("</html>%n");
+
+        // flush the output stream buffer
+        out.flush();
+
+        // close the output stream
+        out.close();
+    }
 }
