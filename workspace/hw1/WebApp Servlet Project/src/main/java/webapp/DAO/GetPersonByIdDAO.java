@@ -16,22 +16,16 @@ import java.sql.ResultSet;
  *
  * @author Vladislav Tikhonov
  */
-public class GetPersonByNameSurnameIdDAO extends AbstractDAO<Person> {
+public class GetPersonByIdDAO extends AbstractDAO<Person> {
     
     private static final String STATEMENT = 
-                "SELECT name, surname, shortBio, birthplace, birthdate, photo, photoMediaType, role "
-            + "FROM Person WHERE personid = ? AND name = ? AND surname = ?";
-    
+                "SELECT name, surname, shortBio, birthplace, birthdate, photolink, role "
+            + "FROM Person WHERE personid = ?";
     private final int id;
-    private final String name;
-    private final String surname;
     
-    public GetPersonByNameSurnameIdDAO(final Connection con, final int id,
-            final String name, final String surname) {
+    public GetPersonByIdDAO(final Connection con, final int id) {
 		super(con);
 	    this.id = id;
-            this.name = name;
-            this.surname = surname;
 	}
     
     @Override
@@ -46,8 +40,6 @@ public class GetPersonByNameSurnameIdDAO extends AbstractDAO<Person> {
 		try {
 			pstmt = con.prepareStatement(STATEMENT);
 			pstmt.setInt(1, id);
-                        pstmt.setString(2, name);
-                        pstmt.setString(3, surname);
 
 			rs = pstmt.executeQuery();
                         
@@ -58,13 +50,12 @@ public class GetPersonByNameSurnameIdDAO extends AbstractDAO<Person> {
                                 rs.getString("shortBio"), 
                                 rs.getString("birthplace"), 
                                 rs.getDate("birthdate"), 
-                                rs.getBytes("photo"), 
-                                rs.getString("photoMediaType"),
-				Role.valueOf(rs.getString("role")));
+                                rs.getString("photolink"), 
+				rs.getString("role"));
                             person.setId(id);
                         }
 
-			LOGGER.info("Person with parameters: %d successfully listed.", id, name, surname);
+			LOGGER.info("Person with id: %d successfully listed.", id);
 		} finally {
 			if (rs != null) {
 				rs.close();
