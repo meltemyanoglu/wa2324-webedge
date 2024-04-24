@@ -13,6 +13,9 @@ public class WatchList {
         this.movies = new ArrayList<>();
     }
 
+    public WatchList(int id2, String name2, List<Movie> movies2) {
+    }
+
     // Getter and setter methods
     public int getId() {
         return id;
