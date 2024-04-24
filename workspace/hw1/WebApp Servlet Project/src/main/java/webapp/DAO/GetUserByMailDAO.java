@@ -1,0 +1,65 @@
+package webapp.DAO;
+
+import webapp.resource.User;
+import java.io.IOException;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import org.apache.logging.log4j.message.StringFormattedMessage;
+
+public class GetUserByMailDAO extends AbstractDAO<User> {
+	
+	private static final String STATEMENT = 
+            "SELECT email, name, surname, username, password"
+          + "FROM movie.Users WHERE email = ?";
+
+	private final Connection con;
+	User user;
+	
+	public GetUserByMailDAO (final Connection con, final User u) {
+		super(con);
+	    this.user = u;
+		this.con = con;
+	}
+	
+	@Override
+	public final void doAccess() throws SQLException {
+	
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+			
+		// the results of the search
+		User user = null;
+			
+		try {
+			pstmt = con.prepareStatement(STATEMENT);
+	        pstmt.setString(1, user.getEmail());
+	
+			rs = pstmt.executeQuery();
+			
+			if(rs.next()) {
+				user = new User(rs.getString("email"), 
+                        		rs.getString("name"), 
+                        		rs.getString("surname"), 
+                        		rs.getString("username"), 
+                        		rs.getString("password"));
+			}
+			
+		}  finally {
+			if (rs != null) {
+				rs.close();
+			}
+	
+			if (pstmt != null) {
+				pstmt.close();
+			}
+			con.close();
+		}
+	
+		this.outputParam = user;
+		// return user;
+	}
+
+}
