@@ -20,7 +20,7 @@ public class Person {
     private final String shortBio;
     
     //The role of the person.
-    private final Role role;
+    private final String role;
     
     //The birthplace of the person.
     private final String birthplace;
@@ -29,23 +29,19 @@ public class Person {
     private final Date birthdate;
     
     //The photo of the person.
-    private final byte[] photo;
-    
-    //The mediatype of the photo.
-    private final String photoMediaType;
+    private final String photolink;
     
     private Integer id;
     
     public Person(final String name, final String surname, final String shortBio,
             final String birthplace, final Date birthdate,
-            final byte[] photo, final String photoMediaType, final Role role) {
+            final String photolink, final String role) {
         this.name = name;
         this.surname = surname;
         this.shortBio = shortBio;
         this.birthplace = birthplace;
         this.birthdate = birthdate;
-        this.photo = photo;
-        this.photoMediaType = photoMediaType;
+        this.photolink = photolink;
         this.role = role;
     }
     
@@ -73,12 +69,8 @@ public class Person {
     }
     
     //The role of the person.
-    public final Role getRole(){
+    public final String getRole(){
         return role;
-    }
-    
-    public final String getRoleString(){
-        return role.name();
     }
     
     //The birthplace of the person.
@@ -91,21 +83,7 @@ public class Person {
         return birthdate;
     }
     
-    public final byte[] getPhoto() {
-        return photo;
+    public final String getPhotolink() {
+        return photolink;
     }
-
-    public final String getPhotoMediaType() {
-        return photoMediaType;
-    }
-    
-    public final boolean hasPhoto() {
-        return photo != null && photo.length > 0 && photoMediaType != null && !photoMediaType.isBlank();
-    }
-    
-    public final int getPhotoSize() {
-        return photo != null ? photo.length : Integer.MIN_VALUE;
-    }
-    
-    
 }
