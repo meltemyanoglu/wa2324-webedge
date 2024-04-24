@@ -15,15 +15,15 @@ public class UserLoginDAO extends AbstractDAO<User> {
 	
 	private static final String STATEMENT = 
             "SELECT email, name, surname, username, password"
-          + "FROM movie.User WHERE email = ? AND password = ?";
+          + "FROM movie.Users WHERE email = ? AND password = ?";
 
-	private final String email;
-	private final String password;
+	private final Connection con;
+	User user;
 	
-	public UserLoginDAO (final Connection con, final String email, final String password) {
+	public UserLoginDAO (final Connection con, final User u) {
 		super(con);
-	    this.email = email;
-	    this.password = password;
+	    this.user = u;
+		this.con = con;
 	}
 	
 	@Override
@@ -31,36 +31,27 @@ public class UserLoginDAO extends AbstractDAO<User> {
 	
 		PreparedStatement pstmt = null;
 		ResultSet rs = null;
-	
+			
 		// the results of the search
 		User user = null;
-		String m = null;
-	
+			
 		try {
 			pstmt = con.prepareStatement(STATEMENT);
-	        pstmt.setString(1, email);
-	        pstmt.setString(2, password);
+	        pstmt.setString(1, user.getEmail());
+	        pstmt.setString(2, user.getPassword());
 	
 			rs = pstmt.executeQuery();
-	
-			user = new User(rs.getString("email"), 
-	                        rs.getString("name"), 
-	                        rs.getString("surname"), 
-	                        rs.getString("username"), 
-	                        rs.getString("password"));
-	
-			LOGGER.info("User %d successfully logged in.", email, password);
-		} catch (SQLException ex) {
-			if ("23505".equals(ex.getSQLState())) {
-				m = String.format("Cannot logged in: user %d does not registered.", email, "E300", ex.getMessage());
+			
+			if(rs.next()) {
+				user = new User(rs.getString("email"), 
+                        		rs.getString("name"), 
+                        		rs.getString("surname"), 
+                        		rs.getString("username"), 
+                        		rs.getString("password"));
 
-				LOGGER.error(new StringFormattedMessage("Cannot logged in: user %d does not registered.", email), ex);
-			} else {
-				m = ("Cannot logged in: unexpected error while accessing the database." + "E200" + ex.getMessage());
-
-				LOGGER.error("Cannot logged in: unexpected error while accessing the database.", ex);
 			}
-		} finally {
+			
+		}  finally {
 			if (rs != null) {
 				rs.close();
 			}
@@ -68,9 +59,11 @@ public class UserLoginDAO extends AbstractDAO<User> {
 			if (pstmt != null) {
 				pstmt.close();
 			}
+			con.close();
 		}
 	
 		this.outputParam = user;
+		// return user;
 	}
 	
 }

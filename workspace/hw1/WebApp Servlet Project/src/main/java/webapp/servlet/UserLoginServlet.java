@@ -2,9 +2,16 @@ package webapp.servlet;
 
 import webapp.DAO.UserLoginDAO;
 import webapp.resource.User;
+import webapp.resource.Message;
+import webapp.utils.ErrorCode;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpSession;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import javax.naming.NamingException;
+
 import org.apache.logging.log4j.message.StringFormattedMessage;
 
 import java.io.IOException;
@@ -14,6 +21,9 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.sql.SQLException;
 import java.util.List;
+import java.util.*;
+
+import org.json.JSONObject;
 
 /**
  * @author Umut Berk Cakmakci
@@ -35,41 +45,81 @@ public class UserLoginServlet extends AbstractDatabaseServlet {
 	    return hexString.toString();
 	}
 	
-	public void doPost(HttpServletRequest req, HttpServletResponse res) throws IOException {
+	
+	
+	public void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
 
 		// request parameters
 		String email = null;
 		String password = null;
 
 		// model
-		List<User> u = null;
-		String m = null;
+		ErrorCode ec = null;
+		Message m = null;
+		boolean loggable = true;
+		
+		User u = null;
+		User loggeduser = null;
 		
 		try {
 			// retrieves the request parameters
 			email = req.getParameter("email");
 			password = req.getParameter("password");
 			
+			u = new User(email, password);
+			
+			
 			final MessageDigest digest = MessageDigest.getInstance("SHA3-256");
 			final byte[] hashbytes = digest.digest(password.getBytes(StandardCharsets.UTF_8));
 			String hashedPassword = bytesToHex(hashbytes);
 
 			// creates a new object for accessing the database and searching the user
-			u = (List<User>) new UserLoginDAO(getConnection(), email, password).access().getOutputParam();
+			
+			if (email == null || email.equals("")) {
+                //the email is empty
+                loggable = false;
+                ec = ErrorCode.EMAIL_MISSING;
+                m = new Message(true, "missing email");
 
-			LOGGER.info("User %d successfully searched by email and password.", email);
+            } else if (password == null || password.equals("")) {
+                //the password is empty
+                loggable = false;
+                ec = ErrorCode.EMAIL_MISSING;
+                m = new Message(true, "missing password");
 
+            } else{
+                //try to authenticate the user
+                //check if email exists and the password matches
+                loggeduser = new UserLoginDAO(getConnection(), u).access().getOutputParam();
+                if (loggeduser == null) {
+                    loggable = false;
+                    //if not, tell it to the user
+                    ec = ErrorCode.WRONG_CREDENTIALS;
+                    m = new Message(true, "credentials are wrong");
+                }
+            }
+
+			if (loggable){
+                // activate a session to keep the user data
+                HttpSession session = req.getSession();
+
+                // insert in the session the email an the role
+                session.setAttribute("email", loggeduser.getEmail());
+                session.setAttribute("username", loggeduser.getUsername());
+
+                // login credentials were correct: we redirect the user to the homepage
+                // now the session is active and its data can used to change the homepage
+                // res.sendRedirect(req.getContextPath()+"/jsp/homepage.jsp");
+            } else {
+                res.setStatus(ec.getHTTPCode());
+                req.setAttribute("message", m);
+                // req.getRequestDispatcher("/jsp/login.jsp").forward(req, res);
+            }
+			
 		} catch (SQLException ex) {
-			if ("23505".equals(ex.getSQLState())) {
-				m = String.format("Cannot find the user: user %d doesn't exist.", email, "E300", ex.getMessage());
-
-				LOGGER.error(new StringFormattedMessage("Cannot find the user: user %d doesn't exist.", email), ex);
-				
-			} else {
-				m = ("Cannot find the user: unexpected error while accessing the database." + "E200" + ex.getMessage());
+				m = new Message ("Cannot find the user: unexpected error while accessing the database. " + "E200: " + ex.getMessage());
 
 				LOGGER.error("Cannot find the user: unexpected error while accessing the database.", ex);
-			}
 		
 		} catch (NoSuchAlgorithmException e) {
 			// TODO Auto-generated catch block
@@ -96,20 +146,21 @@ public class UserLoginServlet extends AbstractDatabaseServlet {
 			out.printf("<h1>User Login</h1>%n");
 			out.printf("<hr/>%n");
 
-			if (!(m == null)) {
+			if (m.isError()) {
 				out.printf("<ul>%n");
-				out.printf("<li>message: %s</li>%n", m);
+				out.printf("<li>message: %s</li>%n", m.getErrorCode());
+				out.printf("<li>message: %s</li>%n", m.getMessage());
+				out.printf("<li>details: %s</li>%n", m.getErrorDetails());
 				out.printf("</ul>%n");
 			} else {
-				for (User u1 : u) {
-					out.printf("<p>%s</p>%n", m);
+					out.printf("<p>%s</p>%n", m.getMessage());
 					out.printf("<ul>%n");
-					out.printf("<li>username: %s</li>%n", u1.getUsername());
-					out.printf("<li>name: %s</li>%n", u1.getName());
-					out.printf("<li>surname: %s</li>%n", u1.getSurname());
-					out.printf("<li>e-mail: %s</li>%n", u1.getEmail());
+					out.printf("<li>username: %s</li>%n", u.getUsername());
+					out.printf("<li>name: %s</li>%n", u.getName());
+					out.printf("<li>surname: %s</li>%n", u.getSurname());
+					out.printf("<li>e-mail: %s</li>%n", u.getEmail());
 					out.printf("</tr>%n");
-				}
+				
 			}
 
 			out.printf("</body>%n");
@@ -125,7 +176,7 @@ public class UserLoginServlet extends AbstractDatabaseServlet {
 			LOGGER.error(new StringFormattedMessage("Unable to send response when finding user %d.", email), ex);
 			throw ex;
 		} finally {
-			LOGGER.info(new StringFormattedMessage("User %d succesfully logged in.", email));
+			
 		}		
 		
 	}	
