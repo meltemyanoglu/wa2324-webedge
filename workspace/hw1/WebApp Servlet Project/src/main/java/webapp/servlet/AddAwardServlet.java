@@ -2,6 +2,7 @@ package webapp.servlet;
 
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.sql.Date;
 import java.sql.SQLException;
 
 import jakarta.servlet.ServletException;
@@ -19,9 +20,13 @@ public class AddAwardServlet extends AbstractDatabaseServlet {
     protected void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         //request parameter
         int awardId = 0;
+        int movieId = 0;
+        int personId = 0;
         String category = null;
+        Date year = null;
         String winnerName = null;
         String genre = null;
+        
 
         //model
         Award award = null;
@@ -30,7 +35,10 @@ public class AddAwardServlet extends AbstractDatabaseServlet {
         try {
             // Retrieve award details from request parameters
             awardId = Integer.parseInt(req.getParameter("awardId"));
+            movieId = Integer.parseInt(req.getParameter("movieId"));
+            personId = Integer.parseInt(req.getParameter("personId"));
             category = req.getParameter("category");
+            year = Date.valueOf(req.getParameter("year"));
             winnerName = req.getParameter("winnerName"); // Use winnerName for clarity
             genre = req.getParameter("genre"); 
 
@@ -55,7 +63,7 @@ public class AddAwardServlet extends AbstractDatabaseServlet {
 
 
             // Create Award object and populate with retrieved data
-            award = new Award(awardId, category, null, winnerName, genre);
+            award = new Award(awardId, movieId, personId, winnerName, null, category, genre);
 
             // Create DAO and add award using connection pool
             new CreateAwardDAO(getConnection(), award).access().getOutputParam();
