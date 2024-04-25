@@ -9,6 +9,11 @@ import jakarta.servlet.http.HttpServletResponse;
 import webapp.DAO.CreateRatesDAO;
 import webapp.resource.Rates;
 
+/**
+ *
+ * @author Kejsi Bimaj
+ */
+
 
 
 
