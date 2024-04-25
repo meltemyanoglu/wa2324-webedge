@@ -9,6 +9,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
+ *
+ * @author Kejsi Bimaj
+ */
+
+/**
  * Retrieves rates by movie ID from the database.
  */
 public class GetRatesByMovieIdDAO extends AbstractDAO<List<Rates>> {
