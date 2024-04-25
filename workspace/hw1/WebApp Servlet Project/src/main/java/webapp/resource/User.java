@@ -1,5 +1,8 @@
 package webapp.resource;
 
+import java.util.List;
+import java.util.ArrayList;
+
 /*
  *  This java class represents the data about a user.
  *  
@@ -23,6 +26,8 @@ public class User {
 	
 	// The password of the user
 	private String password;
+	
+    private List<String> watchlist;
 	
 		
 	/**
@@ -94,6 +99,19 @@ public class User {
 	public void setPassword(String password) {
 		this.password = password;
 	}
+	
+	public void UserWatchlist(String email) {
+        this.email = email;
+        this.watchlist = new ArrayList<>();
+    }
+
+    public List<String> getWatchlist() {
+        return watchlist;
+    }
+
+    public void addToWatchlist(String movie) {
+        watchlist.add(movie);
+    }
 
 	public User (String email, String name, String surname, String username, String password) {
 		this.username = username;

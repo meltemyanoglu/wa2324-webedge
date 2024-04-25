@@ -15,7 +15,7 @@ import java.sql.SQLException;
  */
 public class CreateUserDAO extends AbstractDAO<User> {
 
-    private static final String STATEMENT = "INSERT INTO movie.Users (email, name, surname, username, password) VALUES (?, ?, ?, ?, ?) RETURNING *";
+    private static final String STATEMENT = "INSERT INTO movie.Users (email, name, surname, username, password) VALUES (?, ?, ?, ?, ?) RETURNING *;";
     
     private final User user;
 

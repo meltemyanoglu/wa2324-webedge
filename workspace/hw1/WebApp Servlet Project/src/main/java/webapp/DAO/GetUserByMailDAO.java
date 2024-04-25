@@ -13,7 +13,7 @@ public class GetUserByMailDAO extends AbstractDAO<User> {
 	
 	private static final String STATEMENT = 
             "SELECT email, name, surname, username, password"
-          + "FROM movie.Users WHERE email = ?";
+          + "FROM movie.Users WHERE email = ?;";
 
 	private final Connection con;
 	User user;

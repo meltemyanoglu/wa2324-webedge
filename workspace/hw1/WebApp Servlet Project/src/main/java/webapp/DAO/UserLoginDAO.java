@@ -15,7 +15,7 @@ public class UserLoginDAO extends AbstractDAO<User> {
 	
 	private static final String STATEMENT = 
             "SELECT email, name, surname, username, password"
-          + "FROM movie.Users WHERE email = ? AND password = ?";
+          + "FROM movie.Users WHERE email = ? AND password = ?;";
 
 	private final Connection con;
 	User user;
