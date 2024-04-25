@@ -21,6 +21,7 @@ public class AddAwardServlet extends AbstractDatabaseServlet {
         int awardId = 0;
         String category = null;
         String winnerName = null;
+        String genre = null;
 
         //model
         Award award = null;
@@ -31,14 +32,15 @@ public class AddAwardServlet extends AbstractDatabaseServlet {
             awardId = Integer.parseInt(req.getParameter("awardId"));
             category = req.getParameter("category");
             winnerName = req.getParameter("winnerName"); // Use winnerName for clarity
+            genre = req.getParameter("genre"); // Use winnerName for clarity;
 
             // Validate required parameters (optional but recommended)
-            if (awardId <= 0 || category == null || category.isEmpty() || winnerName == null || winnerName.isEmpty()) {
+            if (awardId <= 0 || category == null || category.isEmpty() || winnerName == null || winnerName.isEmpty()|| genre == null || genre.isEmpty()) {
                 throw new ServletException("Missing required award details!");
             }
 
             // Create Award object and populate with retrieved data
-            award = new Award(awardId, category, null, winnerName);
+            award = new Award(awardId, category, null, winnerName, genre);
 
             // Create DAO and add award using connection pool
             new CreateAwardDAO(getConnection(), award).access().getOutputParam();
