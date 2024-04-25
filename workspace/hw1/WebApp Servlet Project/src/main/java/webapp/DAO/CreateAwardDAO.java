@@ -15,7 +15,7 @@ import java.sql.SQLException;
 public class CreateAwardDAO extends AbstractDAO {
     
     private static final String STATEMENT = 
-    "INSERT INTO movie.Award (AwardID, winnername, year, category) VALUES (?, ?, ?, ?)";
+    "INSERT INTO movie.Award (awardID, winnername, year, category) VALUES (?, ?, ?, ?)";
     
     private final Award award;
 
