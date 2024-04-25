@@ -61,7 +61,7 @@ public class AddAwardServlet extends AbstractDatabaseServlet {
 
             genre = req.getParameter("genre"); // Assuming genre is optional
 
-
+            award = parseRequest(req);
             // Create Award object and populate with retrieved data
             award = new Award(awardId, movieId, personId, winnerName, null, category, genre);
 
@@ -91,6 +91,10 @@ public class AddAwardServlet extends AbstractDatabaseServlet {
             // Sending response
             sendResponse(res, message);
         }
+    }
+
+    private Award parseRequest(HttpServletRequest req) {
+        return null;
     }
 
     private void sendResponse(HttpServletResponse res, String message) throws IOException {
