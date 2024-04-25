@@ -31,6 +31,15 @@
     <servlet-name>registeruserservlet</servlet-name>
     <url-pattern>/registeruser</url-pattern>
   </servlet-mapping>
+  
+      <servlet>
+    <servlet-name>addAwardServlet</servlet-name>
+    <servlet-class>webapp.servlet.AddAwardServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>addAwardServlet</servlet-name>
+    <url-pattern>/addaward</url-pattern>
+  </servlet-mapping>
 
   <servlet>
     <servlet-name>createratesservlet</servlet-name>
