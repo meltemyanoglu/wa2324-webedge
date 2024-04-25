@@ -32,12 +32,27 @@ public class AddAwardServlet extends AbstractDatabaseServlet {
             awardId = Integer.parseInt(req.getParameter("awardId"));
             category = req.getParameter("category");
             winnerName = req.getParameter("winnerName"); // Use winnerName for clarity
-            genre = req.getParameter("genre"); // Use winnerName for clarity;
+            genre = req.getParameter("genre"); 
 
-            // Validate required parameters (optional but recommended)
-            if (awardId <= 0 || category == null || category.isEmpty() || winnerName == null || winnerName.isEmpty()|| genre == null || genre.isEmpty()) {
-                throw new ServletException("Missing required award details!");
+            String awardIdStr = req.getParameter("awardId");
+            if (awardIdStr != null && !awardIdStr.isEmpty()) {
+                awardId = Integer.parseInt(awardIdStr);
+            } else {
+                throw new ServletException("Missing or invalid award ID!");
             }
+
+            category = req.getParameter("category");
+            if (category == null || category.isEmpty()) {
+                throw new ServletException("Missing required category!");
+            }
+
+            winnerName = req.getParameter("winnerName");
+            if (winnerName == null || winnerName.isEmpty()) {
+                throw new ServletException("Missing required winner name!");
+            }
+
+            genre = req.getParameter("genre"); // Assuming genre is optional
+
 
             // Create Award object and populate with retrieved data
             award = new Award(awardId, category, null, winnerName, genre);
