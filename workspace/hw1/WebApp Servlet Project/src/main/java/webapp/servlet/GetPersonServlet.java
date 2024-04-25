@@ -19,6 +19,9 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.sql.SQLException;
 import java.util.List;
+import webapp.resource.Award;
+import org.javatuples.Pair;
+import webapp.DAO.GetAwardsAndMovieNameByPersonIdDAO;
 
 /**
  *
@@ -35,10 +38,12 @@ public class GetPersonServlet extends AbstractDatabaseServlet {
 
 		// model
 		Person el = null;
+                List<Pair<Award, String>> aw = null;
                 List<Movie> mv = null;
                 
                 boolean errorFlag = false;
                 boolean moviesFlag = false;
+                boolean awardsFlag = false;
                 String msg = "";
 
 		try {
@@ -59,6 +64,16 @@ public class GetPersonServlet extends AbstractDatabaseServlet {
                         errorFlag = true;
 			LOGGER.error("Cannot search for person: unexpected error while accessing the database.", ex);
 		}
+                
+                 if (!errorFlag){
+                    try{
+                        aw = new GetAwardsAndMovieNameByPersonIdDAO(getConnection(), el.getId()).access().getOutputParam();
+                    } catch (SQLException ex) {
+                        awardsFlag = true;
+                        errorFlag = true;
+			LOGGER.error("Cannot search for person: unexpected error while accessing the database.", ex);
+		}
+                 }
                 
                 if (!errorFlag){
                     try{
@@ -106,6 +121,17 @@ public class GetPersonServlet extends AbstractDatabaseServlet {
                                     out.printf("<img src=\"%s\" alt=\"Default picture\" width=\"250\" height=\"250\">", el.getPhotolink());
                                 }
                                 out.printf("<li>%s</li>%n", el.getShortBio());
+                                if (!awardsFlag && aw != null){
+                                    out.printf("<h3><li>Awards</li></h3>%n");
+                                    for (Pair<Award, String> a : aw) {
+                                        Award awar = a.getValue0();
+                                        String movieName = a.getValue1();
+					out.printf("<tr>%n");
+					out.printf("<td>%s</td> | <td>%s</td> | <td>%s</td>  | <td>%s</td>", movieName,
+							awar.getGenre(), awar.getYear(), awar.getCategory());
+					out.printf("</tr>%n");
+				}
+                                }
                                 if (!moviesFlag && mv != null){
                                     out.printf("<h3><li>Credits</li></h3>%n");
                                     for (Movie m : mv) {
