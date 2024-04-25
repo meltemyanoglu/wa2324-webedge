@@ -15,14 +15,12 @@ import webapp.resource.Movie;
 import webapp.resource.WatchList;
 import java.util.List;
 
-//import webapp.model.Movie; // Replace with your package path for Movie
-//import webapp.model.WatchList; // Replace with your package path for WatchList
-
 /**
  * Creates a watchlist to the database.
  * 
  * @author Meltem Yanoglu
  */
+
 @WebServlet("/createwatchlistservlet") 
 public final class CreateWatchlistServlet extends AbstractDatabaseServlet {
 
