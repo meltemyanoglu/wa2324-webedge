@@ -35,7 +35,7 @@ VALUES
 
 INSERT INTO Person (personID, name, surname, shortBio, birthplace, birthdate, photolink, role)
 VALUES
-    (100001, 'Steven', 'Spielberg', 'One of the most influential personalities in the history of cinema, Steven Spielberg is Hollywoods best known director and one of the wealthiest filmmakers in the world. ', 'Cincinnati, Ohio, USA', '1946-12-18', https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/MKr25425_Steven_Spielberg_%28Berlinale_2023%29.jpg/1024px-MKr25425_Steven_Spielberg_%28Berlinale_2023%29.jpg, 'Director, Producer'),
+    (100001, 'Steven', 'Spielberg', 'One of the most influential personalities in the history of cinema, Steven Spielberg is Hollywoods best known director and one of the wealthiest filmmakers in the world. ', 'Cincinnati, Ohio, USA', '1946-12-18', 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/MKr25425_Steven_Spielberg_%28Berlinale_2023%29.jpg/1024px-MKr25425_Steven_Spielberg_%28Berlinale_2023%29.jpg', 'Director, Producer'),
     (100002, 'Leonardo', 'DiCaprio', 'Few actors in the world have had a career quite as diverse as Leonardo DiCaprios. DiCaprio has gone from relatively humble beginnings, as a supporting cast member of the sitcom', 'Los Angeles, California, USA', '1974-11-11', NULL, 'Actor'),
     (100003, 'Meryl', 'Streep', 'Considered by many critics to be the greatest living actress, Meryl Streep has been nominated for the Academy Award an astonishing 21 times, and has won it three times.', 'Summit, New Jersey, USA', '1949-06-22', NULL, 'Actor'),
     (100004, 'Tom', 'Hanks', 'Thomas Jeffrey Hanks was born in Concord, California, to Janet Marylyn (Frager), a hospital worker, and Amos Mefford Hanks, an itinerant cook. ', 'Concord, California, USA', '1956-07-09', NULL, 'Actor'),
