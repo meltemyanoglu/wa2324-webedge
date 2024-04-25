@@ -10,12 +10,14 @@ public class Award {
     private String Category;
     private Date Year;
     private String winnername;
+    private String genre;
  
-    public Award(int awardId, String category, Date year, String genre) {
+    public Award(int awardId, String category, Date year, String winnername, String genre) {
         AwardId = awardId;
         Category = category;
         Year = year;
         winnername = winnername;
+        genre = genre;
     }
 
 
@@ -44,13 +46,23 @@ public class Award {
         Year = year;
     }
 
-	public String getWinnername() {
-		return winnername;
-	}
+    public String getWinnername() {
+	return winnername;
+    }
 
-	public void setWinnername(String winnername) {
-		this.winnername = winnername;
-	}
+    public void setWinnername(String winnername) {
+	this.winnername = winnername;
+    }
+    
+    public String getgenre() {
+	return genre;
+    }
+
+    public void setGenre(String genre) {
+	this.genre = genre;
+    }
+    
+    
 
 
 
