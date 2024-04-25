@@ -9,6 +9,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
+ *
+ * @author Kejsi Bimaj
+ */
+
+/**
  * Retrieves rates by user email from the database.
  */
 public class GetRatesByUserEmailDAO extends AbstractDAO<List<Rates>> {
