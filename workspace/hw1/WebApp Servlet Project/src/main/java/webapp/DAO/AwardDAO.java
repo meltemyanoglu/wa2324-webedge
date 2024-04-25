@@ -21,7 +21,7 @@ public class AwardDAO extends AbstractDAO<List<Award>> {
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
 // Assuming rs.getDate("year") returns a java.sql.Date object
-                    Award award = new Award(rs.getInt("id"), rs.getString("name"), new Date(rs.getDate("year").getTime()), "", "");
+                    Award award = new Award(rs.getInt("id"), 0, 0, rs.getString("name"), new Date(rs.getDate("year").getTime()), "", "");
                     awards.add(award);
                 }
             }

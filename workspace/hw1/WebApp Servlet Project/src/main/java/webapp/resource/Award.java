@@ -6,62 +6,83 @@ import java.util.Date;
  */
 
 public class Award {
-    private int AwardId;
-    private String Category;
-    private Date Year;
-    private String Winnername;
-    private String Genre;
+    private int awardID;
+    private int movieID;
+    private int personID;
+    private String winnername;
+    private Date year;
+    private String category;
+    private String genre;
  
-    public Award(int awardId, String category, Date year, String winnername, String genre) {
-        AwardId = awardId;
-        Category = category;
-        Year = year;
-        Winnername = winnername;
-        Genre = genre;
+    public Award(int awardID, int movieID,  int personID, String winnername,  Date year, String category,  String genre) {
+        this.awardID = awardID;
+        this.movieID = movieID;
+        this.personID =personID;
+        this.winnername = winnername;
+        this.year = year;
+        this.category = category;
+        this.genre = genre;
     }
 
 
     //get-set
-    public int getAwardId() {
-    	return AwardId;
+ 
+    public int getAwardID() {
+        return awardID;
     }
 
-    public void setAwardId(int awardId) {
-    	AwardId = awardId;
-    }
-    
-    public String getCategory() {
-        return Category;
+    public void setAwardId(int awardID) {
+        this.awardID = awardID;
     }
 
-    public void setCategory(String category) {
-        Category = category;
+    public int getMovieID() {
+        return movieID;
     }
 
-    public Date getYear() {
-        return Year;
-        
+    public void setMovieID(int movieID) {
+        this.movieID = movieID;
     }
-    public void setYear(Date year) {
-        Year = year;
+
+    public int getPersonID() {
+        return personID;
+    }
+
+    public void setPersonID(int personID) {
+        this.personID = personID;
     }
 
     public String getWinnername() {
-	return Winnername;
+        return winnername;
     }
 
     public void setWinnername(String winnername) {
-	this.Winnername = winnername;
+        this.winnername = winnername;
     }
-    
+
+    public Date getYear() {
+        return year;
+    }
+
+    public void setYear(Date year) {
+        this.year = year;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
     public String getGenre() {
-	return Genre;
+        return genre;
     }
 
     public void setGenre(String genre) {
-	this.Genre = genre;
+        this.genre = genre;
     }
-    
+
     
 
 

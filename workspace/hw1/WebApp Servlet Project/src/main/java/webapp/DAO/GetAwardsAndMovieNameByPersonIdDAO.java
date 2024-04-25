@@ -49,10 +49,10 @@ public class GetAwardsAndMovieNameByPersonIdDAO extends AbstractDAO<List<Pair<Aw
 			while (rs.next()) {
 				awards.add(new Pair(
                                         new Award(rs.getInt("awardid"),
-                                        rs.getString("category"),
+                                        id, id, rs.getString("category"),
                                         new java.util.Date(rs.getDate("year").getTime()),
                                         rs.getString("winnername"),
-					rs.getString("genre")),
+										rs.getString("genre")),
                                         rs.getString("title")));
 			}
 
