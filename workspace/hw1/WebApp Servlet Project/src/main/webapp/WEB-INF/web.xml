@@ -23,18 +23,18 @@
     <url-pattern>/get-person</url-pattern>
   </servlet-mapping>
   
-  <servlet>
+    <servlet>
     <servlet-name>registeruserservlet</servlet-name>
     <servlet-class>webapp.servlet.RegisterUserServlet</servlet-class>
   </servlet>
   <servlet-mapping>
     <servlet-name>registeruserservlet</servlet-name>
-    <url-pattern>/register-user</url-pattern>
+    <url-pattern>/registeruser</url-pattern>
   </servlet-mapping>
   
-  <servlet>
+<servlet>
     <servlet-name>addAwardServlet</servlet-name>
-    <servlet-class>webapp.servlet.AddAwardServlet</servlet-class>
+    <servlet-class>webapp.servlet.addAwardServlet</servlet-class>
   </servlet>
   <servlet-mapping>
     <servlet-name>addAwardServlet</servlet-name>

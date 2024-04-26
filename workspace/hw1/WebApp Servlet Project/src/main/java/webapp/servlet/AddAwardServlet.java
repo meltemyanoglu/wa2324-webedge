@@ -37,15 +37,15 @@ public class AddAwardServlet extends AbstractDatabaseServlet {
 		} catch (NumberFormatException ex) {
                         msg = "Cannot create the award. Invalid input parameters."; 
 			LOGGER.error("Cannot create the award. Invalid input parameters.",ex);
-            
+
 		} catch (SQLException ex) {
 			if ("23505".equals(ex.getSQLState())) {
                                 msg = "Cannot create the award: award already exists.";
 				LOGGER.error(new StringFormattedMessage("Cannot create the winner name: winner name %d already exists.",
 						award.getWinnername()), ex);
 			} else {
-                msg = "Cannot create the employee: unexpected error while accessing the database.";
-				LOGGER.error("Cannot create the employee: unexpected error while accessing the database.", ex);
+                msg = "Cannot create the award: unexpected error while accessing the database.";
+				LOGGER.error("Cannot create the award: unexpected error while accessing the database.", ex);
 			}
                 } catch (MimeTypeParseException ex) {
                 msg = "Mime type parse error.";
