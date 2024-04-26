@@ -30,24 +30,10 @@ import org.json.JSONObject;
  *
  */
 
-@WebServlet(name="userloginservlet", urlPatterns="/userlogin")
+@WebServlet(name="userloginservlet", urlPatterns="/user-login")
 public class UserLoginServlet extends AbstractDatabaseServlet {
 	
-	private static String bytesToHex(byte[] hash) {
-	    StringBuilder hexString = new StringBuilder(2 * hash.length);
-	    for (int i = 0; i < hash.length; i++) {
-	        String hex = Integer.toHexString(0xff & hash[i]);
-	        if(hex.length() == 1) {
-	            hexString.append('0');
-	        }
-	        hexString.append(hex);
-	    }
-	    return hexString.toString();
-	}
-	
-	
-	
-	public void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
+	public void doGet(HttpServletRequest req, HttpServletResponse res) throws IOException {
 
 		// request parameters
 		String email = null;
@@ -66,13 +52,8 @@ public class UserLoginServlet extends AbstractDatabaseServlet {
 			email = req.getParameter("email");
 			password = req.getParameter("password");
 			
-			u = new User(email, password);
+			u = new UserLoginDAO(getConnection(), email, password).access().getOutputParam();			
 			
-			
-			final MessageDigest digest = MessageDigest.getInstance("SHA3-256");
-			final byte[] hashbytes = digest.digest(password.getBytes(StandardCharsets.UTF_8));
-			String hashedPassword = bytesToHex(hashbytes);
-
 			// creates a new object for accessing the database and searching the user
 			
 			if (email == null || email.equals("")) {
@@ -90,8 +71,7 @@ public class UserLoginServlet extends AbstractDatabaseServlet {
             } else{
                 //try to authenticate the user
                 //check if email exists and the password matches
-                loggeduser = new UserLoginDAO(getConnection(), u).access().getOutputParam();
-                if (loggeduser == null) {
+                if (u == null) {
                     loggable = false;
                     //if not, tell it to the user
                     ec = ErrorCode.WRONG_CREDENTIALS;
@@ -104,8 +84,8 @@ public class UserLoginServlet extends AbstractDatabaseServlet {
                 HttpSession session = req.getSession();
 
                 // insert in the session the email an the role
-                session.setAttribute("email", loggeduser.getEmail());
-                session.setAttribute("username", loggeduser.getUsername());
+                session.setAttribute("email", u.getEmail());
+                session.setAttribute("username", u.getUsername());
 
                 // login credentials were correct: we redirect the user to the homepage
                 // now the session is active and its data can used to change the homepage
@@ -121,9 +101,6 @@ public class UserLoginServlet extends AbstractDatabaseServlet {
 
 				LOGGER.error("Cannot find the user: unexpected error while accessing the database.", ex);
 		
-		} catch (NoSuchAlgorithmException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
 		}
 		
 		try {

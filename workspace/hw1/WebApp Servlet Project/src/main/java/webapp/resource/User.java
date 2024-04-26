@@ -100,6 +100,13 @@ public class User {
 		this.password = password;
 	}
 	
+	/**
+	 * @param watchlist the watchlist to set
+	 */
+	public void setWatchlist(List<String> watchlist) {
+		this.watchlist = watchlist;
+	}
+
 	public void UserWatchlist(String email) {
         this.email = email;
         this.watchlist = new ArrayList<>();

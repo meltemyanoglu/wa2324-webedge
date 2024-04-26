@@ -15,15 +15,15 @@ public class UserLoginDAO extends AbstractDAO<User> {
 	
 	private static final String STATEMENT = 
             "SELECT email, name, surname, username, password"
-          + "FROM movie.Users WHERE email = ? AND password = ?;";
+          + "FROM Users WHERE email = ? AND password = ?";
 
-	private final Connection con;
-	User user;
+	String email;
+	String password;
 	
-	public UserLoginDAO (final Connection con, final User u) {
+	public UserLoginDAO (final Connection con, final String email, final String password) {
 		super(con);
-	    this.user = u;
-		this.con = con;
+	    this.email = email;
+		this.password = password;
 	}
 	
 	@Override

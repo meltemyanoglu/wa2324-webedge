@@ -3,6 +3,7 @@
  */
 package webapp.DAO;
 import webapp.resource.User;
+import webapp.DAO.AbstractDAO;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -13,16 +14,21 @@ import java.sql.SQLException;
  * @author Umut Berk Cakmakci
  *
  */
-public class CreateUserDAO extends AbstractDAO<User> {
+public class CreateUserDAO extends AbstractDAO {
 
-    private static final String STATEMENT = "INSERT INTO movie.Users (email, name, surname, username, password) VALUES (?, ?, ?, ?, ?) RETURNING *;";
+    private static final String STATEMENT = 
+    		"INSERT INTO Users (email, name, surname, username, password) "
+    		+ "VALUES (?, ?, ?, ?, ?)";
     
     private final User user;
 
 	public CreateUserDAO(final Connection con, final User user) {
 		super(con);
 		// TODO Auto-generated constructor stub
-		
+		if (user == null) {
+            LOGGER.error("The user cannot be null.");
+            throw new NullPointerException("The user cannot be null.");
+        }
 		this.user = user;
 	}
 	
@@ -30,8 +36,6 @@ public class CreateUserDAO extends AbstractDAO<User> {
     protected final void doAccess() throws SQLException {
 
         PreparedStatement pstmt = null;
-        ResultSet rs = null;
-        User newUser = null;
 
         try {
             pstmt = con.prepareStatement(STATEMENT);
@@ -41,27 +45,14 @@ public class CreateUserDAO extends AbstractDAO<User> {
             pstmt.setString(4, user.getUsername());
             pstmt.setString(5, user.getPassword());
 
-            rs = pstmt.executeQuery();
+            pstmt.executeQuery();
             
-            if (rs.next()) {
-            	newUser = new User(rs.getString("email"), 
-            			rs.getString("name"), 
-                		rs.getString("surname"), 
-                		rs.getString("username"), 
-                		rs.getString("password"));
-            }
-
+            LOGGER.info("User %d successfully stored in the database.", user.getEmail());
+            
         } finally {
             if (pstmt != null) {
                 pstmt.close();
             }
-            if (rs != null) {
-            	rs.close();
-            }
         }
-        
-        this.outputParam = newUser;
-
     }
-
 }

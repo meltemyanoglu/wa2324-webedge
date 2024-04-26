@@ -1,5 +1,6 @@
 package webapp.DAO;
 
+import webapp.DAO.AbstractDAO;
 import webapp.resource.User;
 import java.io.IOException;
 import java.sql.Connection;
@@ -13,15 +14,13 @@ public class GetUserByMailDAO extends AbstractDAO<User> {
 	
 	private static final String STATEMENT = 
             "SELECT email, name, surname, username, password"
-          + "FROM movie.Users WHERE email = ?;";
+          + "FROM movie.Users WHERE email = ?";
 
-	private final Connection con;
-	User user;
+	private final String email;
 	
-	public GetUserByMailDAO (final Connection con, final User u) {
+	public GetUserByMailDAO (final Connection con, final String email) {
 		super(con);
-	    this.user = u;
-		this.con = con;
+	    this.email = email;
 	}
 	
 	@Override
@@ -35,7 +34,7 @@ public class GetUserByMailDAO extends AbstractDAO<User> {
 			
 		try {
 			pstmt = con.prepareStatement(STATEMENT);
-	        pstmt.setString(1, user.getEmail());
+	        pstmt.setString(1, email);
 	
 			rs = pstmt.executeQuery();
 			
@@ -47,6 +46,8 @@ public class GetUserByMailDAO extends AbstractDAO<User> {
                         		rs.getString("password"));
 			}
 			
+			LOGGER.info("User %d successfully listed.", email);
+			
 		}  finally {
 			if (rs != null) {
 				rs.close();
@@ -55,7 +56,7 @@ public class GetUserByMailDAO extends AbstractDAO<User> {
 			if (pstmt != null) {
 				pstmt.close();
 			}
-			con.close();
+
 		}
 	
 		this.outputParam = user;
