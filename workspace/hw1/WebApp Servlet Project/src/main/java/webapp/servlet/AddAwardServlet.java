@@ -1,9 +1,12 @@
 package webapp.servlet;
 
+import java.awt.datatransfer.MimeTypeParseException;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.sql.Date;
 import java.sql.SQLException;
+
+import org.apache.logging.log4j.message.StringFormattedMessage;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -18,91 +21,41 @@ public class AddAwardServlet extends AbstractDatabaseServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
-        //request parameter
-        int awardId = 0;
-        int movieId = 0;
-        int personId = 0;
-        String category = null;
-        Date year = null;
-        String winnerName = null;
-        String genre = null;
-        
-
+       
         //model
         Award award = null;
-        String message = null;
+        String msg = null;
 
         try {
-            // Retrieve award details from request parameters
-            awardId = Integer.parseInt(req.getParameter("awardId"));
-            movieId = Integer.parseInt(req.getParameter("movieId"));
-            personId = Integer.parseInt(req.getParameter("personId"));
-            category = req.getParameter("category");
-            year = Date.valueOf(req.getParameter("year"));
-            winnerName = req.getParameter("winnerName"); // Use winnerName for clarity
-            genre = req.getParameter("genre"); 
+			award = parseRequest(req);
 
-            String awardIdStr = req.getParameter("awardId");
-            if (awardIdStr != null && !awardIdStr.isEmpty()) {
-                awardId = Integer.parseInt(awardIdStr);
-            } else {
-                throw new ServletException("Missing or invalid award ID!");
-            }
+			// creates a new object for accessing the database and stores the person
+			new CreateAwardDAO(getConnection(), award).access();
+                msg = "Award was successfully created in the database.";
+			LOGGER.info("Award %s %s was successfully created in the database.", award.getAwardID(), award.getWinnername());
 
-            category = req.getParameter("category");
-            if (category == null || category.isEmpty()) {
-                throw new ServletException("Missing required category!");
-            }
+		} catch (NumberFormatException ex) {
+                        msg = "Cannot create the award. Invalid input parameters."; 
+			LOGGER.error("Cannot create the award. Invalid input parameters.",ex);
+            
+		} catch (SQLException ex) {
+			if ("23505".equals(ex.getSQLState())) {
+                                msg = "Cannot create the award: award already exists.";
+				LOGGER.error(new StringFormattedMessage("Cannot create the winner name: winner name %d already exists.",
+						award.getWinnername()), ex);
+			} else {
+                msg = "Cannot create the employee: unexpected error while accessing the database.";
+				LOGGER.error("Cannot create the employee: unexpected error while accessing the database.", ex);
+			}
+                } catch (MimeTypeParseException ex) {
+                msg = "Mime type parse error.";
+		}
 
-            winnerName = req.getParameter("winnerName");
-            if (winnerName == null || winnerName.isEmpty()) {
-                throw new ServletException("Missing required winner name!");
-            }
+		try {
+             res.setContentType("text/html; charset=utf-8");
 
-            genre = req.getParameter("genre"); // Assuming genre is optional
-
-            award = parseRequest(req);
-            // Create Award object and populate with retrieved data
-            award = new Award(awardId, movieId, personId, winnerName, null, category, genre);
-
-            // Create DAO and add award using connection pool
-            new CreateAwardDAO(getConnection(), award).access().getOutputParam();
-            message = "Award successfully added!";
-
-            res.setStatus(HttpServletResponse.SC_CREATED); // Created status code
-
-        } catch (NumberFormatException ex) {
-            message = "Invalid award ID format.";
-            res.setStatus(HttpServletResponse.SC_BAD_REQUEST);
-
-            LOGGER.error("Invalid award ID format:", ex);
-        } catch (SQLException ex) {
-            message = "Failed to add award - database error.";
-            res.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
-
-            LOGGER.error("Failed to add award:", ex);
-        } catch (ServletException ex) {
-            // Handle any other servlet exceptions
-            message = ex.getMessage();
-            res.setStatus(HttpServletResponse.SC_BAD_REQUEST);
-
-            LOGGER.error("Error adding award:", ex);
-        } finally {
-            // Sending response
-            sendResponse(res, message);
-        }
-    }
-
-    private Award parseRequest(HttpServletRequest req) {
-        return null;
-    }
-
-    private void sendResponse(HttpServletResponse res, String message) throws IOException {
-        // set the MIME media type of the response
-        res.setContentType("text/html; charset=utf-8");
-
-        // get a stream to write the response
-        PrintWriter out = res.getWriter();
+			// to write the response
+			PrintWriter out = res.getWriter();
 
         // write the HTML page
         out.printf("<!DOCTYPE html>%n");
@@ -114,7 +67,7 @@ public class AddAwardServlet extends AbstractDatabaseServlet {
         out.printf("<body>%n");
         out.printf("<h1>Add Award</h1>%n");
         out.printf("<hr/>%n");
-        out.printf("<p>%s</p>%n", message);
+        out.printf("<p>%s</p>%n", msg);
         out.printf("</body>%n");
         out.printf("</html>%n");
 
@@ -123,5 +76,38 @@ public class AddAwardServlet extends AbstractDatabaseServlet {
 
         // close the output stream
         out.close();
+
+     }catch (Exception ex) {
+        LOGGER.error(new StringFormattedMessage("Unable to send response after successfuly creation of award %d.",
+        award.getAwardID()), ex);
+        throw ex;
+    } finally {
+
     }
+
+    }
+
+    private Award parseRequest(HttpServletRequest req) throws IOException, MimeTypeParseException, ServletException {
+        //request parameter
+        int awardId = 0;
+        int movieId = 0;
+        int personId = 0;
+        String category = null;
+        Date year = null;
+        String winnerName = null;
+        String genre = null;
+       
+
+        // Retrieve award details from request parameters
+        awardId = Integer.parseInt(req.getParameter("awardId"));
+        movieId = Integer.parseInt(req.getParameter("movieId"));
+        personId = Integer.parseInt(req.getParameter("personId"));
+        category = req.getParameter("category");
+        year = Date.valueOf(req.getParameter("year"));
+        winnerName = req.getParameter("winnerName"); // Use winnerName for clarity
+        genre = req.getParameter("genre"); 
+
+        return new Award(awardId, movieId, personId, category, year, winnerName, genre);
+    }
+
 }
