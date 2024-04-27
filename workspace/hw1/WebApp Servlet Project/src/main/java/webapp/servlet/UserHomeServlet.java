@@ -1,6 +1,7 @@
 package webapp.servlet;
 
 import webapp.DAO.UserLoginDAO;
+import webapp.DAO.GetWatchlistByUserEmailDAO;
 import webapp.resource.User;
 import webapp.resource.WatchList;
 import webapp.resource.Message;
@@ -35,15 +36,17 @@ public class UserHomeServlet extends AbstractDatabaseServlet {
         try (Connection con = getConnection()) {
         	HttpSession session = req.getSession();
         	User user = (User) session.getAttribute("user");
+        	
+        	GetWatchlistByUserEmailDAO userWatchlistDAO = new GetWatchlistByUserEmailDAO(con, user);
+        	WatchList userMovies = userWatchlistDAO.access().getOutputParam();
 
         	PrintWriter out = resp.getWriter();
         	out.println("<html><body>");
 	        out.println("<h1>Welcome, " + user.getUsername() + "!</h1>");
 	        out.println("<h2>Your Watchlist</h2>");
 	        out.println("<ul>");
-	        for (String movie : user.getWatchlist()) {
-	            out.println("<li>" + movie + "</li>");
-	        }
+	        out.println("<li>" + userMovies + "</li>");
+	        req.setAttribute("Your Watchlist", userMovies);
 	        out.println("</ul>");
 	        out.println("<a href='/main'>Main Page</a>");
 	        out.println("</body></html>");
@@ -61,7 +64,7 @@ public class UserHomeServlet extends AbstractDatabaseServlet {
         String movie = req.getParameter("movie");
         user.addToWatchlist(movie);
 
-        resp.sendRedirect("/user");
+        resp.sendRedirect("/user-home-page.jsp");
     }
 
 }
