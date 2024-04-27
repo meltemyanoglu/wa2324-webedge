@@ -50,18 +50,17 @@ public class CreatePersonServlet extends AbstractDatabaseServlet  {
 			LOGGER.info("Person %s %s was successfully created in the database.", e.getName(), e.getSurname());
 
 		} catch (NumberFormatException ex) {
-                        msg = "Cannot create the employee. Invalid input parameters."; 
+                        msg = "Cannot create the person. Invalid input parameters."; 
 			LOGGER.error(
-					"Cannot create the employee. Invalid input parameters.",
+					"Cannot create the person. Invalid input parameters.",
 					ex);
 		} catch (SQLException ex) {
 			if ("23505".equals(ex.getSQLState())) {
-                                msg = "Cannot create the employee: employee already exists.";
-				LOGGER.error(new StringFormattedMessage("Cannot create the employee: employee %d already exists.",
+                                msg = "Cannot create the person: person already exists.";
+				LOGGER.error(new StringFormattedMessage("Cannot create the person: person %d already exists.",
 						e.getName()), ex);
 			} else {
-                                msg = "Cannot create the employee: unexpected error while accessing the database.";
-				LOGGER.error("Cannot create the employee: unexpected error while accessing the database.", ex);
+				LOGGER.error("Cannot create the person: unexpected error while accessing the database.", ex);
 			}
                 } catch (MimeTypeParseException ex) {
                     msg = "Mime type parse error.";
@@ -100,7 +99,7 @@ public class CreatePersonServlet extends AbstractDatabaseServlet  {
 			// close the output stream
 			out.close();
 		} catch (Exception ex) {
-			LOGGER.error(new StringFormattedMessage("Unable to send response after successfuly creation of employee %d.",
+			LOGGER.error(new StringFormattedMessage("Unable to send response after successfuly creation of person %d.",
 							e.getName()), ex);
 			throw ex;
 		} finally {

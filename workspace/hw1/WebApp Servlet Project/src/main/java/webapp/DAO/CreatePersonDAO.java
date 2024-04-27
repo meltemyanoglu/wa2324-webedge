@@ -3,7 +3,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package webapp.DAO;
-import webapp.DAO.AbstractDAO;
 import webapp.resource.Person;
 
 import java.sql.Connection;
