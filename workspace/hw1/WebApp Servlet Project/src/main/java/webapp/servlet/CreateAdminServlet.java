@@ -13,6 +13,11 @@ import webapp.resource.Movie;
 import webapp.resource.Person;
 import webapp.resource.Role;
 
+/**
+ *
+ * @author Kejsi Bimaj
+ */
+
 @WebServlet(name = "createadminservlet", urlPatterns = "/createadmin")
 public class CreateAdminServlet extends HttpServlet {
 
