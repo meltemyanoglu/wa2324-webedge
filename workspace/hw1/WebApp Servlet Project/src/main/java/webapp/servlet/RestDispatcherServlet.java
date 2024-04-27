@@ -40,7 +40,6 @@ public final class RestDispatcherServlet extends AbstractDatabaseServlet {
 	@Override
 	protected void service(final HttpServletRequest req, final HttpServletResponse res) throws IOException {
 
-		LogContext.setIPAddress(req.getRemoteAddr());
 
 		final OutputStream out = res.getOutputStream();
 
