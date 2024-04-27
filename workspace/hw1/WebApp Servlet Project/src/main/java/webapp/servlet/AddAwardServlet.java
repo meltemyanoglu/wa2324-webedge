@@ -16,7 +16,7 @@ import webapp.DAO.CreateAwardDAO;
 import webapp.resource.Award;
 
 
-@WebServlet(name = "addAwardServlet", urlPatterns = "/addaward")
+@WebServlet(name = "addAwardServlet", urlPatterns = "/add-award")
 public class AddAwardServlet extends AbstractDatabaseServlet {
 
     @Override
