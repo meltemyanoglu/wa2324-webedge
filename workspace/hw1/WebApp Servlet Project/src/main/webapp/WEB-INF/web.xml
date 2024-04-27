@@ -29,7 +29,7 @@
   </servlet>
   <servlet-mapping>
     <servlet-name>addAwardServlet</servlet-name>
-    <url-pattern>/addaward</url-pattern>
+    <url-pattern>/add-award</url-pattern>
   </servlet-mapping>
   
   <servlet>
