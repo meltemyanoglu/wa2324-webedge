@@ -87,7 +87,7 @@ public abstract class AbstractRR implements RestResource {
 	 */
 	protected AbstractRR(final String action, final HttpServletRequest req, final HttpServletResponse res, final Connection con) {
 
-		if (action == null || action.isBlank()) {
+		if (action == null || action == "") {
 			LOGGER.warn("Action is null or empty.");
 		}
 		this.action = action;
