@@ -22,16 +22,7 @@
     <servlet-name>Get Person</servlet-name>
     <url-pattern>/get-person</url-pattern>
   </servlet-mapping>
-  
-  <servlet>
-    <servlet-name>registeruserservlet</servlet-name>
-    <servlet-class>webapp.servlet.RegisterUserServlet</servlet-class>
-  </servlet>
-  <servlet-mapping>
-    <servlet-name>registeruserservlet</servlet-name>
-    <url-pattern>/register-user</url-pattern>
-  </servlet-mapping>
-  
+    
   <servlet>
     <servlet-name>addAwardServlet</servlet-name>
     <servlet-class>webapp.servlet.AddAwardServlet</servlet-class>
@@ -39,6 +30,16 @@
   <servlet-mapping>
     <servlet-name>addAwardServlet</servlet-name>
     <url-pattern>/addaward</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <servlet-name>RestManagerServlet</servlet-name>
+    <servlet-class>webapp.servlet.RestDispatcherServlet</servlet-class>
+  </servlet>
+
+  <servlet-mapping>
+    <servlet-name>RestManagerServlet</servlet-name>
+    <url-pattern>/rest/*</url-pattern>
   </servlet-mapping>
 
   <servlet>
