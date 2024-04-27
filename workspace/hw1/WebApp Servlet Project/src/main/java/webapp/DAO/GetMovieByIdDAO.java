@@ -35,6 +35,7 @@ public class GetMovieByIdDAO extends AbstractDAO {
                 String genre = rs.getString("genre");
                 String trailerURL = rs.getString("trailerURL");
 
+                
                 // Create a Movie object with the retrieved details
                 Movie movie = new Movie(title, director, releaseDate, genre, trailerURL);
 
