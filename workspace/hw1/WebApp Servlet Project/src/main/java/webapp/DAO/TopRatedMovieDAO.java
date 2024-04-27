@@ -22,7 +22,7 @@ public class TopRatedMovieDAO extends AbstractDAO<List<Movie>> {
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
 // Assuming rs.getDate("year") returns a java.sql.Date object
-                    Movie movie = new Movie(Integer.toString(rs.getInt("id")), rs.getString("title"), new Date(rs.getDate("year").getTime()), "");
+                    Movie movie = new Movie(Integer.toString(rs.getInt("id")), rs.getString("title"), new Date(rs.getDate("year").getTime()), rs.getString("genre"), rs.getString("trailerURL"));
                     topRatedMovies.add(movie);
                 }
             }

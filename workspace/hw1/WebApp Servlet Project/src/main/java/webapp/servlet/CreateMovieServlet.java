@@ -53,17 +53,11 @@ public class CreateMovieServlet extends AbstractDatabaseServlet  {
 		} catch (NumberFormatException ex) {
                         msg = "Cannot create the movie. Invalid input parameters."; 
 			LOGGER.error(
-					"Cannot create the employee. Invalid input parameters.",
+					"Cannot create the movie. Invalid input parameters.",
 					ex);
 		} catch (SQLException ex) {
-			if ("23505".equals(ex.getSQLState())) {
-                                msg = "Cannot create the employee: employee already exists.";
-				LOGGER.error(new StringFormattedMessage("Cannot create the employee: employee %d already exists.",
-						e.getTitle()), ex);
-			} else {
-                                msg = "Cannot create the employee: unexpected error while accessing the database.";
-				LOGGER.error("Cannot create the employee: unexpected error while accessing the database.", ex);
-			}
+                        msg = "Cannot create the employee: unexpected error while accessing the database.";
+			LOGGER.error("Cannot create the employee: unexpected error while accessing the database.", ex);
                 } catch (MimeTypeParseException ex) {
                     msg = "Mime type parse error.";
 		}
@@ -116,13 +110,15 @@ public class CreateMovieServlet extends AbstractDatabaseServlet  {
                 String director = null;
                 Date release_date = null;
                 String genre = null;
+                String trailerURL = null;
                 
                 title = req.getParameter("title");
                 director = req.getParameter("director");
                 genre = req.getParameter("genre");
                 release_date = Date.valueOf(req.getParameter("releasedate"));
+                trailerURL = req.getParameter("trailerURL");
 
 		// creates a new person from the request parameters
-		return new Movie(title, director, release_date, genre);
+		return new Movie(title, director, release_date, genre, trailerURL);
 	}
 }

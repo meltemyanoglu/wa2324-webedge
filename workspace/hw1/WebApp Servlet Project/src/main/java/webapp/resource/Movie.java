@@ -13,12 +13,14 @@ public class Movie {
     private String director;
     private Date releaseDate;
     private String genre;
+    private String trailerURL;
 
-    public Movie(String title, String director, Date releaseDate, String genre) {
+    public Movie(String title, String director, Date releaseDate, String genre, String trailerURL) {
         this.title = title;
         this.director = director;
         this.releaseDate = releaseDate;
         this.genre = genre;
+        this.trailerURL = trailerURL;
     }
 
     // Getters and setters
@@ -60,5 +62,9 @@ public class Movie {
 
     public void setGenre(String genre) {
         this.genre = genre;
+    }
+    
+    public String getTrailerURL() {
+        return trailerURL;
     }
 }

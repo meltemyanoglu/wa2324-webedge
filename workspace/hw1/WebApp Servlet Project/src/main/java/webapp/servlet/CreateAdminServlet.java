@@ -45,9 +45,10 @@ public class CreateAdminServlet extends HttpServlet {
         String director = request.getParameter("director");
         Date releaseDate = Date.valueOf(request.getParameter("releaseDate"));
         String genre = request.getParameter("genre");
+        String trailerURL = request.getParameter("trailerURL");
 
         // Create a new Movie object
-        Movie movie = new Movie(title, director, releaseDate, genre);
+        Movie movie = new Movie(title, director, releaseDate, genre, trailerURL);
 
         response.getWriter().println("Movie added: " + movie.getTitle());
     }
