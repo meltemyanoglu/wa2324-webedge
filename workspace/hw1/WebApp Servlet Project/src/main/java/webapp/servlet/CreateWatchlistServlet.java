@@ -15,12 +15,14 @@ import webapp.resource.Movie;
 import webapp.resource.WatchList;
 import java.util.List;
 
+//import webapp.model.Movie; // Replace with your package path for Movie
+//import webapp.model.WatchList; // Replace with your package path for WatchList
+
 /**
  * Creates a watchlist to the database.
  * 
  * @author Meltem Yanoglu
  */
-
 @WebServlet("/createwatchlistservlet") 
 public final class CreateWatchlistServlet extends AbstractDatabaseServlet {
 
@@ -85,27 +87,26 @@ public final class CreateWatchlistServlet extends AbstractDatabaseServlet {
         // get a stream to write the response
         PrintWriter out = res.getWriter();
     
-        // write the HTML page
-        out.printf("<!DOCTYPE html>%n");
-        out.printf("<html lang=\"en\">%n");
-        out.printf("<head>%n");
-        out.printf("<meta charset=\"utf-8\">%n");
-        out.printf("<title>Submit Watchlist</title>%n");
-        out.printf("</head>%n");
-        out.printf("<body>%n");
-        out.printf("<h1>Submit Watchlist</h1>%n");
-        out.printf("<hr/>%n");
-        out.printf("<p>%s</p>%n", message);
-        out.printf("</body>%n");
-        out.printf("</html>%n");
-        
+    // write the HTML page
+    out.printf("<!DOCTYPE html>%n");
+    out.printf("<html lang=\"en\">%n");
+    out.printf("<head>%n");
+    out.printf("<meta charset=\"utf-8\">%n");
+    out.printf("<title>Submit Watchlist</title>%n");
+    out.printf("</head>%n");
+    out.printf("<body>%n");
+    out.printf("<h1>Submit Watchlist</h1>%n");
+    out.printf("<hr/>%n");
+    out.printf("<p>%s</p>%n", message);
+    out.printf("</body>%n");
+    out.printf("</html>%n");
 
-        // flush the output stream buffer
-        out.flush();
+    // flush the output stream buffer
+    out.flush();
 
-        // close the output stream
-        out.close();
-    }
+    // close the output stream
+    out.close();
+  }
 
 }
 
