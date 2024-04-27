@@ -30,7 +30,7 @@ import org.json.JSONObject;
  *
  */
 
-@WebServlet(name="userloginservlet", urlPatterns="/user-login")
+@WebServlet(name="UserLogin", urlPatterns="/user-login")
 public class UserLoginServlet extends AbstractDatabaseServlet {
 	
 	public void doGet(HttpServletRequest req, HttpServletResponse res) throws IOException {
