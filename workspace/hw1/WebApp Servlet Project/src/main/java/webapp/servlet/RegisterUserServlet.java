@@ -57,12 +57,15 @@ public class RegisterUserServlet extends AbstractDatabaseServlet {
     		LOGGER.info("User was successfully created in the database.");
 
 		} catch (SQLException ex) {
-			if ("23505".equals(ex.getSQLState())) {
+                    if ("02000".equals(ex.getSQLState())) {
+                msg = "User was successfully created in the database.";
+    		LOGGER.info("User was successfully created in the database.");
+			} else if ("23505".equals(ex.getSQLState())) {
                 msg = "Cannot register the user: user already exists.";
                 LOGGER.error(new StringFormattedMessage("Cannot create the user: user %d already exists.",
                 		u.getEmail()), ex);
 			} else {
-                msg = "Cannot register the user: unexpected error while accessing the database.";
+                msg = "Cannot register the user: unexpected error while accessing the database." + ex.getSQLState();
                 LOGGER.error("Cannot register the user: unexpected error while accessing the database.", ex);
 			}
 		} catch (MimeTypeParseException e) {
