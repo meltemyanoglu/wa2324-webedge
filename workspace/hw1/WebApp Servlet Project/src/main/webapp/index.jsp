@@ -4,9 +4,11 @@
 <html>
 <head>
 <meta charset="ISO-8859-1">
-<title>Insert title here</title>
+<title>Movie Database</title>
 </head>
 <body>
- Hello world!
+ Welcome!
+ <a href="http://localhost:8080/movie-webapp-1.00/register-user-form.jsp">Press here if you are a new user</a>
+ <a href="http://localhost:8080/movie-webapp-1.00/user-login-form.jsp">Press here if you already have an account</a>
 </body>
 </html>
