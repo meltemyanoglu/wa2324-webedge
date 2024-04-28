@@ -28,7 +28,7 @@ import java.util.*;
 
 import org.json.JSONObject;
 
-@WebServlet(name = "UserHomePage", urlPatterns ={"/user-home"})
+@WebServlet(name = "UserHomePageServlet", urlPatterns ={"/user-home"})
 public class UserHomeServlet extends AbstractDatabaseServlet {
 	
 	@Override

@@ -7,7 +7,7 @@
 </head>
 <body>
 
-<h1>Welcome to your Movie Master User Page, $<%= session.getAttribute("username") %>!</h1>
+<h1>Welcome to your Movie Master User Page, <%= session.getAttribute("username") %>!</h1>
 
 <p>Personal information:</p>
 <ul>

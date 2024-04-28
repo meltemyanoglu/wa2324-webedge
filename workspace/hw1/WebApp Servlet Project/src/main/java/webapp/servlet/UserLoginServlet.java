@@ -86,10 +86,12 @@ public class UserLoginServlet extends AbstractDatabaseServlet {
                 // insert in the session the email an the role
                 session.setAttribute("email", u.getEmail());
                 session.setAttribute("username", u.getUsername());
+                session.setAttribute("name", u.getName());
+                session.setAttribute("surname", u.getSurname());
                 m = new Message(true, "everything works");
                 // login credentials were correct: we redirect the user to the homepage
                 // now the session is active and its data can used to change the homepage
-                res.sendRedirect(req.getContextPath()+"/create-person-form.jsp");
+                res.sendRedirect(req.getContextPath()+"/user-home-page.jsp");
                 // res.sendRedirect(req.getContextPath()+"/jsp/homepage.jsp");
             } else {
                 res.setStatus(ec.getHTTPCode());
