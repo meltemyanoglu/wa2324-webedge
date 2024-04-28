@@ -136,7 +136,7 @@ public class GetPersonServlet extends AbstractDatabaseServlet {
                                     out.printf("<h3><li>Credits</li></h3>%n");
                                     for (Movie m : mv) {
 					out.printf("<tr>%n");
-					out.printf("<td>%s</td> | <td>%s</td> | <td>%s</td>%n", m.getTitle(),
+					out.printf("<a href=\"http://localhost:8080/movie-webapp-1.00/movie?id=%s\"><td>%s</td> | <td>%s</td> | <td>%s</td>%n</a>", m.getId(), m.getTitle(),
 							m.getGenre(), m.getReleaseDate());
 					out.printf("</tr>%n");
 				}

@@ -48,11 +48,13 @@ public class GetMoviesByPersonIdDAO extends AbstractDAO<List<Movie>>{
 			rs = pstmt.executeQuery();
 
 			while (rs.next()) {
-				movies.add(new Movie(rs.getString("title"),
+                                Movie mv = new Movie(rs.getString("title"),
                                         rs.getString("director"),
                                         rs.getDate("releasedate"),
 					rs.getString("genre"),
-                                        rs.getString("trailerurl")));
+                                        rs.getString("trailerurl"));
+                                mv.setId(rs.getInt("movieid"));
+				movies.add(mv);
 			}
 
 			LOGGER.info("Movie(s) with actor %d successfully listed.", id);
