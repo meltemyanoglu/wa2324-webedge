@@ -21,7 +21,7 @@ import java.util.List;
 public class GetMoviesByPersonIdDAO extends AbstractDAO<List<Movie>>{
     
     private static final String STATEMENT = 
-              "SELECT movie.movieid, movie.title, movie.releasedate, movie.director, movie.releasedate, movie.genre "
+              "SELECT movie.movieid, movie.title, movie.director, movie.releasedate, movie.genre, movie.trailerurl "
             + "FROM participates "
             + "INNER JOIN movie ON (movie.movieid = participates.movieid)"
             + "INNER JOIN person ON (person.personid = participates.personid)"
@@ -52,7 +52,7 @@ public class GetMoviesByPersonIdDAO extends AbstractDAO<List<Movie>>{
                                         rs.getString("director"),
                                         rs.getDate("releasedate"),
 					rs.getString("genre"),
-                                        rs.getString("trailerURL")));
+                                        rs.getString("trailerurl")));
 			}
 
 			LOGGER.info("Movie(s) with actor %d successfully listed.", id);

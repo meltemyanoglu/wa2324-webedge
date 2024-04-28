@@ -23,16 +23,18 @@ public class MoviePageServlet extends AbstractDatabaseServlet {
 
         // model
         Movie movie = null;
+        String msg = "";
 
         try {
             // retrieve movie information by id
-            movie = (Movie) new GetMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
+            movie = new GetMovieByIdDAO(getConnection(), movieId).access().getOutputParam();
 
-
+            msg = "Everything is fine";
             LOGGER.info("Movie details retrieved successfully for movie id: {}", movieId);
         } catch (NumberFormatException ex) {
             LOGGER.error("Invalid movie id provided: {}", req.getParameter("id"), ex);
         } catch (SQLException ex) {
+            msg = "Cannot create the person: person already exists." + ex.getSQLState();
             LOGGER.error("Error while retrieving movie details for movie id: {}", movieId, ex);
         }
 
@@ -51,6 +53,7 @@ public class MoviePageServlet extends AbstractDatabaseServlet {
             out.printf("<title>%s</title>%n", movie.getTitle()); // Set the title of the movie page
             out.printf("</head>%n");
             out.printf("<body>%n");
+            //out.printf("<h2>%s</h2>%n", msg); //error handling
 
             // Display movie details
             out.printf("<h1>%s</h1>%n", movie.getTitle());

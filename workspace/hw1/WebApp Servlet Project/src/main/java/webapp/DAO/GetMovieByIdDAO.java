@@ -6,10 +6,11 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Date;
 
-public class GetMovieByIdDAO extends AbstractDAO {
+public class GetMovieByIdDAO extends AbstractDAO<Movie> {
 
-    private static final String QUERY = "SELECT * FROM movie WHERE id = ?";
+    private static final String QUERY = "SELECT movieid, title, releasedate, director, genre, trailerurl FROM movie WHERE movieid = ?";
     private final int movieId;
 
     public GetMovieByIdDAO(Connection con, int movieId) {
@@ -21,6 +22,8 @@ public class GetMovieByIdDAO extends AbstractDAO {
     protected void doAccess() throws SQLException {
         PreparedStatement pstmt = null;
         ResultSet rs = null;
+        
+        Movie movie = null;
 
         try {
             pstmt = con.prepareStatement(QUERY);
@@ -31,16 +34,14 @@ public class GetMovieByIdDAO extends AbstractDAO {
                 // Retrieve movie details from the result set
                 String title = rs.getString("title");
                 String director = rs.getString("director");
-                java.util.Date releaseDate = rs.getDate("release_date");
+                Date releaseDate = rs.getDate("releasedate");
                 String genre = rs.getString("genre");
-                String trailerURL = rs.getString("trailerURL");
+                String trailerURL = rs.getString("trailerurl");
 
                 
                 // Create a Movie object with the retrieved details
-                Movie movie = new Movie(title, director, releaseDate, genre, trailerURL);
+                movie = new Movie(title, director, releaseDate, genre, trailerURL);
 
-                // Set the output parameter of the DAO
-                OutputParam(movie);
             } else {
                 throw new SQLException("Movie not found with ID: " + movieId);
             }
@@ -52,8 +53,7 @@ public class GetMovieByIdDAO extends AbstractDAO {
                 pstmt.close();
             }
         }
+        this.outputParam = movie;
     }
 
-    private void OutputParam(Movie movie) {
-    }
 }
