@@ -30,10 +30,10 @@ import org.json.JSONObject;
  *
  */
 
-@WebServlet(name="UserLogin", urlPatterns="/user-login")
+@WebServlet(name="userloginservlet", urlPatterns="/user-login")
 public class UserLoginServlet extends AbstractDatabaseServlet {
 	
-	public void doGet(HttpServletRequest req, HttpServletResponse res) throws IOException {
+	public void doPost(HttpServletRequest req, HttpServletResponse res) throws IOException {
 
 		// request parameters
 		String email = null;
@@ -86,9 +86,10 @@ public class UserLoginServlet extends AbstractDatabaseServlet {
                 // insert in the session the email an the role
                 session.setAttribute("email", u.getEmail());
                 session.setAttribute("username", u.getUsername());
-
+                m = new Message(true, "everything works");
                 // login credentials were correct: we redirect the user to the homepage
                 // now the session is active and its data can used to change the homepage
+                res.sendRedirect(req.getContextPath()+"/create-person-form.jsp");
                 // res.sendRedirect(req.getContextPath()+"/jsp/homepage.jsp");
             } else {
                 res.setStatus(ec.getHTTPCode());

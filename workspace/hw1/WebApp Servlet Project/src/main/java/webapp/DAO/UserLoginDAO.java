@@ -14,7 +14,7 @@ import org.apache.logging.log4j.message.StringFormattedMessage;
 public class UserLoginDAO extends AbstractDAO<User> {
 	
 	private static final String STATEMENT = 
-            "SELECT email, name, surname, username, password"
+            "SELECT email, name, surname, username, password "
           + "FROM Users WHERE email = ? AND password = ?";
 
 	String email;
@@ -22,7 +22,7 @@ public class UserLoginDAO extends AbstractDAO<User> {
 	
 	public UserLoginDAO (final Connection con, final String email, final String password) {
 		super(con);
-	    this.email = email;
+                this.email = email;
 		this.password = password;
 	}
 	
@@ -37,8 +37,8 @@ public class UserLoginDAO extends AbstractDAO<User> {
 			
 		try {
 			pstmt = con.prepareStatement(STATEMENT);
-	        pstmt.setString(1, user.getEmail());
-	        pstmt.setString(2, user.getPassword());
+                        pstmt.setString(1, email);
+                        pstmt.setString(2, password);
 	
 			rs = pstmt.executeQuery();
 			
