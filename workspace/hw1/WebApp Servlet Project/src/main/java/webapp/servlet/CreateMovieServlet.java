@@ -56,8 +56,8 @@ public class CreateMovieServlet extends AbstractDatabaseServlet  {
 					"Cannot create the movie. Invalid input parameters.",
 					ex);
 		} catch (SQLException ex) {
-                        msg = "Cannot create the employee: unexpected error while accessing the database.";
-			LOGGER.error("Cannot create the employee: unexpected error while accessing the database.", ex);
+                        msg = "Cannot create the movie: unexpected error while accessing the database." + ex.getSQLState();
+			LOGGER.error("Cannot create the movie: unexpected error while accessing the database.", ex);
                 } catch (MimeTypeParseException ex) {
                     msg = "Mime type parse error.";
 		}
@@ -116,7 +116,7 @@ public class CreateMovieServlet extends AbstractDatabaseServlet  {
                 director = req.getParameter("director");
                 genre = req.getParameter("genre");
                 release_date = Date.valueOf(req.getParameter("releasedate"));
-                trailerURL = req.getParameter("trailerURL");
+                trailerURL = req.getParameter("trailerurl");
 
 		// creates a new person from the request parameters
 		return new Movie(title, director, release_date, genre, trailerURL);

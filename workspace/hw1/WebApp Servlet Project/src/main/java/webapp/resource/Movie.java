@@ -1,6 +1,6 @@
 package webapp.resource;
 
-import java.util.Date;
+import java.sql.Date;
 
 /**
  * @author Muhammad Ali
