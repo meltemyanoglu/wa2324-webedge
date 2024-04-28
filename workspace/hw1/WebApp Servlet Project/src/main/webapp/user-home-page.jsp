@@ -39,6 +39,7 @@
 
 <br/>
 <a href="index.jsp">Go to Home Page</a>
+<a href="create-rates-form.jsp">Create new rating for the movie</a>
 
 <%-- Error Handling (cast exception) --%>
 <% 
