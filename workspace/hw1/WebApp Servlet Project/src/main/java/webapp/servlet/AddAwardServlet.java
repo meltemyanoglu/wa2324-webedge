@@ -43,6 +43,10 @@ public class AddAwardServlet extends AbstractDatabaseServlet {
                                 msg = "Cannot create the award: award already exists.";
 				LOGGER.error(new StringFormattedMessage("Cannot create the winner name: winner name %d already exists.",
 						award.getWinnername()), ex);
+			} else if ("23503".equals(ex.getSQLState())) {
+                                msg = "Cannot create the award: foreign key violation.";
+				LOGGER.error(new StringFormattedMessage("Cannot create the winner name: winner name %d already exists.",
+						award.getWinnername()), ex);
 			} else {
                 msg = "Cannot create the award: unexpected error while accessing the database.";
 				LOGGER.error("Cannot create the award: unexpected error while accessing the database.", ex);
