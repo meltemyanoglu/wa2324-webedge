@@ -33,7 +33,7 @@ public final class CreateRatesDAO extends AbstractDAO {
     /**
      * The SQL statement to be executed
      */
-    private static final String STATEMENT = "INSERT INTO movie.Rating (useremail, movieId, score, review) VALUES (?, ?, ?, ?)";
+    private static final String STATEMENT = "INSERT INTO Rates (useremail, movieId, score, review) VALUES (?, ?, ?, ?)";
 
     /**
      /**
