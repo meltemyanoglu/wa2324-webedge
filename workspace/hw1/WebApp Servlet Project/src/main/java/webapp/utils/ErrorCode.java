@@ -4,17 +4,18 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.json.JSONObject;
 
 public enum ErrorCode {
-    OK(0, HttpServletResponse.SC_OK,"OK."),
-    WRONG_FORMAT(-100, HttpServletResponse.SC_BAD_REQUEST,"Wrong id format."),
-    EMPTY_INPUT_FIELDS(-101, HttpServletResponse.SC_BAD_REQUEST, "One or more input fields are empty."),
-    EMAIL_MISSING(-102, HttpServletResponse.SC_BAD_REQUEST, "Email missing"),
-    PASSWORD_MISSING(-103, HttpServletResponse.SC_BAD_REQUEST, "Password missing"),
-    WRONG_CREDENTIALS(-104, HttpServletResponse.SC_BAD_REQUEST, "Submitted credentials are wrong"),
-    MAIL_ALREADY_USED(-105, HttpServletResponse.SC_CONFLICT, "Mail already used"),
-    WRONG_REST_FORMAT(-106, HttpServletResponse.SC_BAD_REQUEST, "Wrong rest request format."),
-    USER_NOT_FOUND(-107, HttpServletResponse.SC_NOT_FOUND, "User not found."),
-    BADLY_FORMATTED_JSON(-108,  HttpServletResponse.SC_BAD_REQUEST, "The input json is in the wrong format."),
-    OPERATION_UNKNOWN(-200, HttpServletResponse.SC_BAD_REQUEST, "Operation unknown."),
+    OK(-200, HttpServletResponse.SC_OK,"OK."),
+    WRONG_FORMAT(-300, HttpServletResponse.SC_BAD_REQUEST,"Wrong id format."),
+    EMPTY_INPUT_FIELDS(-301, HttpServletResponse.SC_BAD_REQUEST, "One or more input fields are empty."),
+    EMAIL_MISSING(-302, HttpServletResponse.SC_BAD_REQUEST, "Email missing"),
+    PASSWORD_MISSING(-303, HttpServletResponse.SC_BAD_REQUEST, "Password missing"),
+    WRONG_CREDENTIALS(-304, HttpServletResponse.SC_BAD_REQUEST, "Submitted credentials are wrong"),
+    MAIL_ALREADY_USED(-305, HttpServletResponse.SC_CONFLICT, "Mail already used"),
+    WRONG_REST_FORMAT(-306, HttpServletResponse.SC_BAD_REQUEST, "Wrong rest request format."),
+    USER_NOT_FOUND(-307, HttpServletResponse.SC_NOT_FOUND, "User not found."),
+    BADLY_FORMATTED_JSON(-308,  HttpServletResponse.SC_BAD_REQUEST, "The input json is in the wrong format."),
+    OPERATION_UNKNOWN(-400, HttpServletResponse.SC_BAD_REQUEST, "Operation unknown."),
+    NOT_FOUND(-404, HttpServletResponse.SC_NOT_FOUND, "Request not found."),
     METHOD_NOT_ALLOWED(-405, HttpServletResponse.SC_METHOD_NOT_ALLOWED, "The method is not allowed"),
     INTERNAL_ERROR(-500, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Internal Error");
 
