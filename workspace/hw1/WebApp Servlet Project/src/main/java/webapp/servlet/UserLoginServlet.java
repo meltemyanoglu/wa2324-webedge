@@ -65,9 +65,9 @@ public class UserLoginServlet extends AbstractDatabaseServlet {
             } else if (password == null || password.equals("")) {
                 //the password is empty
                 loggable = false;
-                ec = ErrorCode.EMAIL_MISSING;
+                ec = ErrorCode.PASSWORD_MISSING;
                 m = new Message(true, "missing password");
-
+               
             } else{
                 //try to authenticate the user
                 //check if email exists and the password matches
