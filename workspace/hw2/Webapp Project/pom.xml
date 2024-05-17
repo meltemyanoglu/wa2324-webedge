@@ -12,7 +12,44 @@
 
 	<packaging>war</packaging>
 
-	
+<name>Team Webedge - Movie Website</name>
+	<url>https://bitbucket.org/upd-dei-stud-prj/wa2324-webedge/src/master/</url>
+	<inceptionYear>2024</inceptionYear>
+
+	<developers>
+		<developer>
+			<id>ml</id>
+			<name>Muhammad Ali</name>
+			<email>muhammad.ali.2@studenti.unipd.it</email>
+		</developer>
+		<developer>
+			<id>kb</id>
+			<name>Kejsi Bimaj</name>
+			<email>kejsi.bimaj@studenti.unipd.it</email>
+		</developer>
+		<developer>
+			<id>uc</id>
+			<name>Umutberk Cakmakci</name>
+			<email>umutberk.cakmakci@studenti.unipd.it</email>
+		</developer>
+		<developer>
+			<id>vt</id>
+			<name>Vladislav Tikhonov</name>
+			<email>vladislav.tikhonov@studenti.unipd.it</email>
+		</developer>
+		<developer>
+			<id>my</id>
+			<name>Meltem Yanoglu</name>
+			<email>meltem.yanoglu@studenti.unipd.it</email>
+		</developer>
+	</developers>
+
+	<organization>
+		<name>University of Padua, Italy</name>
+		<url>http://www.unipd.it/en/</url>
+	</organization>
+
+	<!-- Build settings -->	
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<java.version>11</java.version>
