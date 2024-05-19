@@ -16,7 +16,7 @@ import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.List;
 
-@WebServlet(name = "MainMenuServlet", urlPatterns = {"/main-menu"})
+@WebServlet(name = "MainMenuServlet", urlPatterns = "/main-menu")
 public class MainMenuServlet extends AbstractDatabaseServlet {
 
     @Override
