@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="https://jakarta.ee/xml/ns/jakartaee" xmlns:web="http://xmlns.jcp.org/xml/ns/javaee" xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd http://xmlns.jcp.org/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd" id="movie-webapp" version="6.0">
-  <display-name>Movie Website</display-name>
+  <display-name>MovieDatabaseApp</display-name>
   <description>Placeholder</description>
   <servlet>
     <servlet-name>Faces Servlet</servlet-name>
@@ -30,6 +30,24 @@
   <servlet-mapping>
     <servlet-name>addAwardServlet</servlet-name>
     <url-pattern>/add-award</url-pattern>
+  </servlet-mapping>
+
+   <servlet>
+    <servlet-name>AwardDetailsServlet</servlet-name>
+    <servlet-class>webapp.servlet.AwardDetailsServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AwardDetailsServlet</servlet-name>
+    <url-pattern>/award-detail</url-pattern>
+  </servlet-mapping>
+
+   <servlet>
+    <servlet-name>DeleteAwardServlet</servlet-name>
+    <servlet-class>webapp.servlet.DeleteAwardServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DeleteAwardServlet</servlet-name>
+    <url-pattern>/award-delete</url-pattern>
   </servlet-mapping>
   
   <servlet>
