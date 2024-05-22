@@ -29,7 +29,7 @@ import static webapp.servlet.AbstractDatabaseServlet.LOGGER;
 @WebServlet(name = "deletepersonservlet", urlPatterns = "/delete-person")
 public class DeletePersonServlet extends AbstractDatabaseServlet {
 	
-	public void doDelete (HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
+	public void doPost (HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
 
 		ErrorCode ec = null;
 		Message m = null;

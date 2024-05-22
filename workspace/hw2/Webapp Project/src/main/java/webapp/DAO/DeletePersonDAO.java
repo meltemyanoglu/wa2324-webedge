@@ -16,7 +16,7 @@ import webapp.resource.Person;
  * @author vladislavtihonov
  */
 public class DeletePersonDAO extends AbstractDAO<Person> {
-    private static final String STATEMENT = "DELETE FROM Person WHERE id=? RETURNING *;";
+    private static final String STATEMENT = "DELETE FROM Person WHERE personid=? RETURNING *;";
     
     private final Person person;
     
@@ -54,7 +54,7 @@ public class DeletePersonDAO extends AbstractDAO<Person> {
                                 rs.getDate("birthdate"), 
                                 rs.getString("photolink"), 
 				rs.getString("role"));
-                            person.setId(rs.getInt("id"));
+                            person.setId(rs.getInt("personid"));
 			}
 			
 		} finally {
