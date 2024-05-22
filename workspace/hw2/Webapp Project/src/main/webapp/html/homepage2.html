@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Showcase</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/wa2324-webedge/workspace/hw2/Webapp Project/src/main/webapp/css/style2.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Movie Database</h1>
+            <p>Discover the latest movies !</p>
+        </div>
+    </header>
+    <nav>
+        <button class="nav-toggle" aria-label="toggle navigation">&#9776;</button>
+        <ul class="nav-list">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Movies</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Sign Up</a></li>
+            <li><a href="#">Login</a></li>
+        </ul>
+    </nav>
+    <main class="container">
+        <section class="movie-list">
+            <article class="movie-card">
+                <img src="/wa2324-webedge/workspace/hw2/Webapp Project/src/main/webapp/media/aladdin_mini.jpeg" alt="Movie Poster">
+                <div class="movie-info">
+                    <h3>Movie Title 1</h3>
+                    <p>Short description of Movie 1.</p>
+                </div>
+            </article>
+            <article class="movie-card">
+                <img src="/wa2324-webedge/workspace/hw2/Webapp Project/src/main/webapp/media/fallguy_mini.jpeg" alt="Movie Poster">
+                <div class="movie-info">
+                    <h3>Movie Title 2</h3>
+                    <p>Short description of Movie 2.</p>
+                </div>
+            </article>
+            <article class="movie-card">
+                <img src="/wa2324-webedge/workspace/hw2/Webapp Project/src/main/webapp/media/plapes_mini.webp" alt="Movie Poster">
+                <div class="movie-info">
+                    <h3>Movie Title 3</h3>
+                    <p>Short description of Movie 3.</p>
+                </div>
+            </article>
+            <!-- Add more movie cards as needed -->
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2024 Movie Database. All rights reserved.</p>
+    </footer>
+    <script>
+        document.querySelector('.nav-toggle').addEventListener('click', () => {
+            document.querySelector('.nav-list').classList.toggle('expanded');
+        });
+    </script>
+</body>
+</html>
