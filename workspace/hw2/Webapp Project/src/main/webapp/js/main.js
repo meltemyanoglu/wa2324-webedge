@@ -97,4 +97,14 @@ document.addEventListener('DOMContentLoaded', () => {
       })
       .catch(error => console.error('Error deleting award:', error));
     };
+
+    // script.js
+document.addEventListener('DOMContentLoaded', () => {
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    navToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('expanded');
+    });
+});
 });
