@@ -90,7 +90,7 @@ public class DeletePersonServlet extends AbstractDatabaseServlet {
 				out.printf("<li>details: %s</li>%n", m.getErrorDetails());
 				out.printf("</ul>%n");
 			} else {
-					out.printf("<p>%s</p>%n", m.getMessage());
+					out.printf("<p>%s</p>%n", "Person was successfully deleted from the database.");
 					out.printf("<ul>%n");
 					out.printf("</tr>%n");
 				

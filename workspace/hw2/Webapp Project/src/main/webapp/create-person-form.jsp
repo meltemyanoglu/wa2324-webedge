@@ -32,7 +32,7 @@
 		<label for="birthdateID">Birth date: </label>
 		<input id="birthdateID" name="birthdate" type="text"/><br/><br/>
                 
-		<label for="photolinkID">link to the photo: </label>
+		<label for="photolinkID">Link to the photo: </label>
 		<input id="photolinkID" name="photolink" type="text"/><br/><br/>
 
 		<button type="submit">Submit</button><br/>

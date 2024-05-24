@@ -64,21 +64,26 @@ public class CreatePersonServlet extends AbstractDatabaseServlet  {
 			}
                 } catch (MimeTypeParseException ex) {
                     msg = "Mime type parse error.";
-		}
+		} catch (Exception ex){
+                    msg = ex.getMessage();
+                }
+                
 
 		try {
                         res.setContentType("text/html; charset=utf-8");
 
 			// get a stream to write the response
 			PrintWriter out = res.getWriter();
+                        
+                        String path = req.getContextPath() + "/css/style3.css";
 
 			// write the HTML page
 			out.printf("<!DOCTYPE html>%n");
 
 			out.printf("<html lang=\"en\">%n");
 			out.printf("<head>%n");
-			out.printf("<meta charset=\"utf-8\">%n");
 			out.printf("<title>Create Person</title>%n");
+                        out.printf("<link rel=\"stylesheet\" type='text/css' href=" + path + ">");
 			out.printf("</head>%n");
 
 			out.printf("<body>%n");
