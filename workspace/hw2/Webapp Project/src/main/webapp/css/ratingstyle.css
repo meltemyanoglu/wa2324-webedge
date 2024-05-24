@@ -24,7 +24,7 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.6); /* Semi-transparent background */
+    background-color: rgba(0, 0, 0, 0.6); 
     z-index: 1;
 }
 
@@ -81,7 +81,7 @@ nav {
 
 .nav-list a:hover,
 .nav-list .active {
-    background-color: #6c7b6e; /* Highlight color for active link */
+    background-color: #6c7b6e; 
     border-radius: 4px;
 }
 
@@ -222,7 +222,7 @@ nav {
 
 .nav-list a:hover,
 .nav-list .active {
-    background-color: #6c7b6e; /* Highlight color for active link */
+    background-color: #6c7b6e; 
     border-radius: 4px;
 }
 
