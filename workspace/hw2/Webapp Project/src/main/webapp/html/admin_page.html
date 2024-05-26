@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/adminstyle.css">
+</head>
+<body>
+<header>
+    <h1>Admin Panel</h1>
+</header>
+
+<nav>
+    <button class="nav-toggle" aria-label="toggle navigation">&#9776;</button>
+    <ul class="nav-list">
+        <li><a href="homepage2.html">Home</a></li>
+        <li><a href="#">Movies</a></li>
+        <li><a href="homepage.html">About</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+</nav>
+<main>
+    <div id="form-links" class="form-selector">
+        <button onclick="showSection('movieFormSection')">Movie Form</button>
+        <button onclick="showSection('personFormSection')">Person Form</button>
+        <button onclick="showSection('modifyMovieSection')">Modify/Delete Movie</button>
+        <button onclick="showSection('modifyPersonSection')">Modify/Delete Person</button>
+    </div>
+
+    <section id="movieFormSection">
+        <h2>Create Movie Form</h2>
+        <form id="movieForm" method="POST" action="/create-movie">
+            <label for="titleID">Title:</label>
+            <input id="titleID" name="title" type="text">
+
+            <label for="directorID">Director:</label>
+            <input id="directorID" name="director" type="text">
+
+            <label for="genreID">Genre:</label>
+            <input id="genreID" name="genre" type="text">
+
+            <label for="releasedateID">Release date:</label>
+            <input id="releasedateID" name="releasedate" type="date">
+
+            <label for="trailerurlID">Trailer URL:</label>
+            <input id="trailerurlID" name="trailerurl" type="url">
+
+            <button type="submit">Submit</button>
+            <button type="reset">Reset the form</button>
+        </form>
+    </section>
+
+    <section id="personFormSection">
+        <h2>Create Person Form</h2>
+        <form id="personForm" method="POST" action="/create-person">
+            <label for="movieID">Movie:</label>
+            <input id="movieID" name="movieID" type="text">
+
+            <label for="nameID">Name:</label>
+            <input id="nameID" name="name" type="text">
+
+            <label for="surnameID">Surname:</label>
+            <input id="surnameID" name="surname" type="text">
+
+            <label for="shortBioID">Short Bio:</label>
+            <input id="shortBioID" name="shortBio" type="text">
+
+            <label for="roleID">Role:</label>
+            <input id="roleID" name="role" type="text">
+
+            <label for="birthplaceID">Birth place:</label>
+            <input id="birthplaceID" name="birthplace" type="text">
+
+            <label for="birthdateID">Birth date:</label>
+            <input id="birthdateID" name="birthdate" type="date">
+
+            <label for="photolinkID">Link to the photo:</label>
+            <input id="photolinkID" name="photolink" type="url">
+
+            <button type="submit">Submit</button>
+            <button type="reset">Reset the form</button>
+        </form>
+    </section>
+
+    <section id="modifyMovieSection">
+        <h2>Modify or Delete Movie</h2>
+        <form id="fetchMovieForm" method="GET" action="/fetch-movie">
+            <label for="fetchMovieID">Movie ID:</label>
+            <input id="fetchMovieID" name="movieID" type="text">
+            <button type="submit">Fetch Movie Details</button>
+        </form>
+        <div id="movieDetails">
+        </div>
+        <form id="modifyMovieForm" method="POST" action="/modify-movie" style="display:none;">
+            <input id="modifyMovieID" name="movieID" type="hidden">
+            <label for="modifyTitleID">Title:</label>
+            <input id="modifyTitleID" name="title" type="text">
+
+            <label for="modifyDirectorID">Director:</label>
+            <input id="modifyDirectorID" name="director" type="text">
+
+            <label for="modifyGenreID">Genre:</label>
+            <input id="modifyGenreID" name="genre" type="text">
+
+            <label for="modifyReleaseDateID">Release date:</label>
+            <input id="modifyReleaseDateID" name="releasedate" type="date">
+
+            <label for="modifyTrailerURLID">Trailer URL:</label>
+            <input id="modifyTrailerURLID" name="trailerurl" type="url">
+
+            <button type="submit">Update Movie</button>
+        </form>
+        <form id="deleteMovieForm" method="POST" action="/delete-movie" style="display:none;">
+            <input id="deleteMovieID" name="movieID" type="hidden">
+            <button type="submit">Delete Movie</button>
+        </form>
+    </section>
+
+    <section id="modifyPersonSection">
+        <h2>Modify or Delete Person</h2>
+        <form id="fetchPersonForm" method="GET" action="/fetch-person">
+            <label for="fetchPersonMovieID">Movie ID:</label>
+            <input id="fetchPersonMovieID" name="movieID" type="text">
+            <button type="submit">Fetch Persons Details</button>
+        </form>
+        <div id="personDetails">
+        </div>
+        <form id="modifyPersonForm" method="POST" action="/modify-person" style="display:none;">
+            <input id="modifyPersonID" name="personID" type="hidden">
+            <label for="modifyPersonNameID">Name:</label>
+            <input id="modifyPersonNameID" name="name" type="text">
+
+            <label for="modifyPersonSurnameID">Surname:</label>
+            <input id="modifyPersonSurnameID" name="surname" type="text">
+
+            <label for="modifyPersonShortBioID">Short Bio:</label>
+            <input id="modifyPersonShortBioID" name="shortBio" type="text">
+
+            <label for="modifyPersonRoleID">Role:</label>
+            <input id="modifyPersonRoleID" name="role" type="text">
+
+            <label for="modifyPersonBirthplaceID">Birth place:</label>
+            <input id="modifyPersonBirthplaceID" name="birthplace" type="text">
+
+            <label for="modifyPersonBirthdateID">Birth date:</label>
+            <input id="modifyPersonBirthdateID" name="birthdate" type="date">
+
+            <label for="modifyPersonPhotoLinkID">Link to the photo:</label>
+            <input id="modifyPersonPhotoLinkID" name="photolink" type="url">
+
+            <button type="submit">Update Person</button>
+        </form>
+        <form id="deletePersonForm" method="POST" action="/delete-person" style="display:none;">
+            <input id="deletePersonMovieID" name="movieID" type="hidden">
+            <button type="submit">Delete All Persons of this Movie</button>
+        </form>
+    </section>
+</main>
+<script>
+    function showSection(sectionId) {
+        const sections = document.querySelectorAll('main section');
+        sections.forEach(section => {
+            if (section.id === sectionId) {
+                section.classList.add('visible');
+            } else {
+                section.classList.remove('visible');
+            }
+        });
+    }
+
+    document.getElementById('fetchMovieForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+        const movieID = document.getElementById('fetchMovieID').value;
+        fetch(`/fetch-movie?movieID=${movieID}`)
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('movieDetails').innerHTML = `
+                    <p>Title: ${data.title}</p>
+                    <p>Director: ${data.director}</p>
+                    <p>Genre: ${data.genre}</p>
+                    <p>Release Date: ${data.releasedate}</p>
+                    <p>Trailer URL: <a href="${data.trailerurl}" target="_blank">${data.trailerurl}</a></p>
+                `;
+                document.getElementById('modifyMovieForm').style.display = 'block';
+                document.getElementById('deleteMovieForm').style.display = 'block';
+
+                document.getElementById('modifyMovieID').value = movieID;
+                document.getElementById('modifyTitleID').value = data.title;
+                document.getElementById('modifyDirectorID').value = data.director;
+                document.getElementById('modifyGenreID').value = data.genre;
+                document.getElementById('modifyReleaseDateID').value = data.releasedate;
+                document.getElementById('modifyTrailerURLID').value = data.trailerurl;
+                document.getElementById('deleteMovieID').value = movieID;
+            });
+    });
+
+    document.getElementById('fetchPersonForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+        const movieID = document.getElementById('fetchPersonMovieID').value;
+        fetch(`/fetch-person?movieID=${movieID}`)
+            .then(response => response.json())
+            .then(data => {
+                let personDetailsHTML = '';
+                data.forEach(person => {
+                    personDetailsHTML += `
+                        <div>
+                            <p>Name: ${person.name}</p>
+                            <p>Surname: ${person.surname}</p>
+                            <p>Short Bio: ${person.shortBio}</p>
+                            <p>Role: ${person.role}</p>
+                            <p>Birth place: ${person.birthplace}</p>
+                            <p>Birth date: ${person.birthdate}</p>
+                            <p>Photo URL: <a href="${person.photolink}" target="_blank">${person.photolink}</a></p>
+                        </div>
+                    `;
+                });
+                document.getElementById('personDetails').innerHTML = personDetailsHTML;
+                document.getElementById('modifyPersonForm').style.display = 'block';
+                document.getElementById('deletePersonForm').style.display = 'block';
+
+                const person = data[0];
+                document.getElementById('modifyPersonID').value = person.id;
+                document.getElementById('modifyPersonNameID').value = person.name;
+                document.getElementById('modifyPersonSurnameID').value = person.surname;
+                document.getElementById('modifyPersonShortBioID').value = person.shortBio;
+                document.getElementById('modifyPersonRoleID').value = person.role;
+                document.getElementById('modifyPersonBirthplaceID').value = person.birthplace;
+                document.getElementById('modifyPersonBirthdateID').value = person.birthdate;
+                document.getElementById('modifyPersonPhotoLinkID').value = person.photolink;
+                document.getElementById('deletePersonMovieID').value = movieID;
+            });
+    });
+</script>
+</body>
+</html>
