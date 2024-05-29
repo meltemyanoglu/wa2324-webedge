@@ -10,6 +10,7 @@ import webapp.resource.Movie;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import org.apache.logging.log4j.message.StringFormattedMessage;
 
 import java.io.IOException;
@@ -22,6 +23,7 @@ import java.util.List;
 import webapp.resource.Award;
 import org.javatuples.Pair;
 import webapp.DAO.GetAwardsAndMovieNameByPersonIdDAO;
+import webapp.resource.Message;
 
 /**
  *
@@ -84,7 +86,15 @@ public class GetPersonServlet extends AbstractDatabaseServlet {
 			LOGGER.error("Cannot search for person: unexpected error while accessing the database.", ex);
 		}
                 } 
+                
+                 HttpSession session = req.getSession();
 
+                // insert in the session the email an the role
+                session.setAttribute("person", el);
+                session.setAttribute("awards", aw);
+                session.setAttribute("movies", mv);
+                res.sendRedirect(req.getContextPath()+"/html/get-person.jsp");
+                
 		try {
 			// set the MIME media type of the response
 			res.setContentType("text/html; charset=utf-8");
@@ -97,8 +107,10 @@ public class GetPersonServlet extends AbstractDatabaseServlet {
 
 			out.printf("<html lang=\"en\">%n");
 			out.printf("<head>%n");
-			out.printf("<meta charset=\"utf-8\">%n");
-			out.printf("<title>Search Employee</title>%n");
+			out.printf("<meta charset=\"UTF-8\">%n");
+                        out.printf("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">%n");
+                        out.printf("<title>Movie Showcase</title>%n");
+                        out.printf("<link href=\"https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap\" rel=\"stylesheet\">%n");
 			out.printf("</head>%n");
 
 			out.printf("<body>%n");
