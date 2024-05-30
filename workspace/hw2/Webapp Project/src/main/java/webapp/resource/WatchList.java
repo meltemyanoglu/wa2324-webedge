@@ -14,6 +14,9 @@ public class WatchList {
     }
 
     public WatchList(int id2, String name2, List<Movie> movies2) {
+    	this.id = id2;
+        this.name = name2;
+        this.movies = movies2;
     }
 
     // Getter and setter methods

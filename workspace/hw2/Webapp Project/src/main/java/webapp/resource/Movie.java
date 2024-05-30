@@ -22,6 +22,15 @@ public class Movie {
         this.genre = genre;
         this.trailerURL = trailerURL;
     }
+    
+    public Movie(int id, String title, String director, Date releaseDate, String genre, String trailerURL) {
+    	this.id = id;
+        this.title = title;
+        this.director = director;
+        this.releaseDate = releaseDate;
+        this.genre = genre;
+        this.trailerURL = trailerURL;
+    }
 
     // Getters and setters
     public int getId() {
