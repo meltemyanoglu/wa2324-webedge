@@ -22,7 +22,7 @@ public class GetRatesByUserEmailDAO extends AbstractDAO<List<Rates>> {
      * The SQL statement to be executed.
      */
     private static final String STATEMENT =
-            "SELECT movieId, score, review FROM movie.Rating WHERE useremail = ?";
+            "SELECT movieID, useremail, score, review FROM Rates WHERE useremail = ?";
 
     /**
      * The user email to retrieve rates for.
@@ -41,10 +41,10 @@ public class GetRatesByUserEmailDAO extends AbstractDAO<List<Rates>> {
     }
 
     @Override
-    protected final void doAccess() throws SQLException {
+    public final void doAccess() throws SQLException {
         PreparedStatement pstmt = null;
         ResultSet rs = null;
-        final List<Rates> ratesList = new ArrayList<>();
+        List<Rates> ratesList = new ArrayList<>();
 
         try {
             pstmt = con.prepareStatement(STATEMENT);
@@ -52,7 +52,7 @@ public class GetRatesByUserEmailDAO extends AbstractDAO<List<Rates>> {
             rs = pstmt.executeQuery();
 
             while (rs.next()) {
-                int movieId = rs.getInt("movieId");
+                int movieId = rs.getInt("movieID");
                 int score = rs.getInt("score");
                 String review = rs.getString("review");
 
@@ -70,6 +70,6 @@ public class GetRatesByUserEmailDAO extends AbstractDAO<List<Rates>> {
             }
         }
 
-        outputParam = ratesList;
+        this.outputParam = ratesList;
     }
 }

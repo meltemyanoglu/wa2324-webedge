@@ -11,9 +11,9 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import org.apache.logging.log4j.message.StringFormattedMessage;
 
-public class GetWatchlistByUserEmailDAO extends AbstractDAO<WatchList> {
+public class GetWatchlistByUserEmailDAO extends AbstractDAO<Integer[]> {
 
-	   private static final String STATEMENT = "SELECT movielist FROM movie.Watchlist WHERE useremail=?;";
+	   private static final String STATEMENT = "SELECT movielist FROM Watchlist WHERE useremail=?;";
 
 	   private final Connection con;
 	   User email;
@@ -27,12 +27,12 @@ public class GetWatchlistByUserEmailDAO extends AbstractDAO<WatchList> {
 	   @Override
 	   public final void doAccess() throws SQLException {
 		   
-	        WatchList userWatchlist = null;
 	        PreparedStatement pstmt = null;
 			ResultSet rs = null;
+			Integer[] movieIds = null;
 				
 			// the results of the search
-			User user = null;
+			User user = email;
 
 	        try {
 	        	
@@ -42,7 +42,7 @@ public class GetWatchlistByUserEmailDAO extends AbstractDAO<WatchList> {
 				rs = pstmt.executeQuery();
 
 	            if (rs.next()) {
-	                userWatchlist = new WatchList(rs.getString("watchlist"));
+	            	movieIds = (Integer[]) rs.getArray("movielist").getArray();
 	            }
 	        } finally {
 				if (rs != null) {
@@ -54,7 +54,7 @@ public class GetWatchlistByUserEmailDAO extends AbstractDAO<WatchList> {
 				}
 				con.close();
 	        }
-	        this.outputParam = userWatchlist;
+	        this.outputParam = movieIds;
 	   }
 
 }
