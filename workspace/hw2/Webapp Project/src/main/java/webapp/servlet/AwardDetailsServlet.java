@@ -1,4 +1,4 @@
-package main.java.webapp.servlet;
+package webapp.servlet;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -10,20 +10,21 @@ import java.io.PrintWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.Date;
 import webapp.resource.Award;
-import webapp.util.DatabaseConnection;
-import com.google.gson.Gson;
+//import webapp.util.DatabaseConnection;
+//import com.google.gson.Gson;
 
 @WebServlet(name = "AwardDetailsServlet", urlPatterns = "award-detail")
-public class AwardDetailsServlet extends HttpServlet {
+public class AwardDetailsServlet extends AbstractDatabaseServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         String pathInfo = req.getPathInfo();
         int awardId = Integer.parseInt(pathInfo.substring(1));
         Award award = null;
 
-        try (Connection connection = DatabaseConnection.getConnection();
-             PreparedStatement statement = connection.prepareStatement("SELECT * FROM awards WHERE awardId = ?")) {
+        try (Connection connection = getConnection()){
+             PreparedStatement statement = connection.prepareStatement("SELECT * FROM awards WHERE awardId = ?"); 
             statement.setInt(1, awardId);
             try (ResultSet resultSet = statement.executeQuery()) {
                 if (resultSet.next()) {
@@ -43,7 +44,7 @@ public class AwardDetailsServlet extends HttpServlet {
 
         res.setContentType("application/json");
         PrintWriter out = res.getWriter();
-        out.print(new Gson().toJson(award));
+        //out.print(new Gson().toJson(award));
         out.flush();
     }
 }
