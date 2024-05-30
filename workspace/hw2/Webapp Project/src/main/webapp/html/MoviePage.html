@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style2.css">
+</head>
+<body>
+<header>
+  <h1>Movie Title</h1>
+</header>
+
+<nav>
+  <button class="nav-toggle" aria-label="toggle navigation">&#9776;</button>
+  <ul class="nav-list">
+    <li><a href="homepage2.html">Home</a></li>
+    <li><a href="movies.html">Movies</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section id="movieDetails">
+    <h2>Movie Details</h2>
+    <div class="movie-poster">
+      <img src="poster_url_here" alt="Movie Poster">
+    </div>
+    <div class="movie-info">
+      <p><strong>Title:</strong> Movie Title</p>
+      <p><strong>Director:</strong> Director Name</p>
+      <p><strong>Genre:</strong> Genre</p>
+      <p><strong>Release Date:</strong> Release Date</p>
+      <p><strong>Trailer:</strong> <a href="trailer_url_here" target="_blank">Watch Trailer</a></p>
+    </div>
+  </section>
+
+  <section id="cast">
+    <h2>Cast</h2>
+    <ul class="cast-list">
+      <li><strong>Actor Name</strong> as Role</li>
+      <li><strong>Actor Name</strong> as Role</li>
+      <li><strong>Actor Name</strong> as Role</li>
+    </ul>
+  </section>
+
+  <section id="reviews">
+    <h2>User Reviews</h2>
+    <div class="review">
+      <p><strong>User Name:</strong> Review content here...</p>
+    </div>
+    <div class="review">
+      <p><strong>User Name:</strong> Review content here...</p>
+    </div>
+
+    <h3>Submit a Review</h3>
+    <form id="reviewForm" method="POST" action="/submit-review">
+      <label for="username">Your Name:</label>
+      <input id="username" name="username" type="text">
+
+      <label for="review">Your Review:</label>
+      <textarea id="review" name="review"></textarea>
+
+      <button type="submit">Submit</button>
+    </form>
+  </section>
+
+  <section id="relatedMovies">
+    <h2>Related Movies</h2>
+    <ul class="related-movies-list">
+      <li>
+        <a href="movie_page_url_here">
+          <img src="related_movie_poster_url_here" alt="Related Movie Poster">
+          <p>Related Movie Title</p>
+        </a>
+      </li>
+      <li>
+        <a href="movie_page_url_here">
+          <img src="related_movie_poster_url_here" alt="Related Movie Poster">
+          <p>Related Movie Title</p>
+        </a>
+      </li>
+      <li>
+        <a href="movie_page_url_here">
+          <img src="related_movie_poster_url_here" alt="Related Movie Poster">
+          <p>Related Movie Title</p>
+        </a>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2024 Movie Database Clone. All rights reserved.</p>
+</footer>
+
+<script>
+    // Add your JavaScript here
+</script>
+</body>
+</html>
