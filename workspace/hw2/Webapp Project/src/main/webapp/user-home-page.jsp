@@ -1,56 +1,139 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
+<%@page import="java.sql.Connection"%>
+<%@page import="webapp.DAO.GetMovieByIdDAO"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="webapp.resource.WatchList, webapp.resource.Movie, 
+webapp.resource.User, webapp.DAO.GetMovieByIdDAO, java.sql.Connection, 
+webapp.resource.Rates" %>
+<%@ page import="java.sql.*" %>
+<%@ page import="java.util.List"%>
+    
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Welcome, $<%= session.getAttribute("username") %>!</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Showcase</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/userhomestyle.css">
 </head>
 <body>
+<header>
+    <div class="header-content">
+        <h1>Movie Database</h1>
+        <p>Discover the latest movies !</p>
+    </div>
+</header>
+<nav>
+    <button class="nav-toggle" aria-label="toggle navigation">&#9776;</button>
+    <ul class="nav-list">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Movies</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Sign Up</a></li>
+        <li><a href="#">Login</a></li>
+    </ul>
+</nav>
 
-<h1>Welcome to your Movie Master User Page, <%= session.getAttribute("username") %>!</h1>
+<main class="container">
 
-<p>Personal information:</p>
-<ul>
-  <li>Email: <%= session.getAttribute("email") %></li>
-  <li>Name: <%= session.getAttribute("name") %></li>
-  <li>Surname: <%= session.getAttribute("surname") %></li>
-  <li>Username: <%= session.getAttribute("username") %></li>
-</ul>
+    <div class="row">
+        <div class="column left">
+            <div class="column-title">Personal Information<br>
+            <% User user = (User) request.getAttribute("user"); %>
+			<ul>
+			  <li>Name: <%= user.getName() %></li>
+			  <li>Surname: <%= user.getSurname() %></li>
+			  <li>Username: <%= user.getUsername() %></li>
+			  <li>Email: <%= user.getEmail() %></li>
+			</ul>
+            </div>
+        </div>
 
-<h2>Your Watchlist</h2>
-<% 
-  // Assuming you have a mechanism to store user's watchlist (e.g., session, database)
-  String[] watchlist = (String[]) session.getAttribute("watchlist");
-  
-  if (watchlist != null) {
-%>
-   <ul>
-     <% for (String movie : watchlist) { %>
-       <li><%= movie %></li>
-     <% } %>
-   </ul>
-<% 
-  } else {
-%>
-   <p>Your watchlist is currently empty.</p>
-<% 
-  } 
-%>
+        <div class="column middle">
+            <div class="column-title">Your Watchlist<br>
+		       <ul>
+		        <% 
+		        
+		        List<Movie> userMovies = (List<Movie>) request.getAttribute("userWatchlist");
 
-<br/>
-<a href="index.jsp">Go to Home Page</a>
-<a href="create-rates-form.jsp">Create new rating for the movie</a>
+		        if (userMovies != null) {
+		            for (Movie movie : userMovies) {
+		            	
+		    	%>
+				<div class="card">
+                    <div class="card-row">
+                        <div class="card-left">
+                            <img src="media/aladdin_mini.jpeg" alt="Movie 1">
+                        </div>
+                        <div class="card-middle">
+                            <div class="card-title"><%= movie.getTitle() %></div>
+                            <div class="card-description">Genre: <%= movie.getGenre() %></div>
+                            <div class="card-description">Director: <%= movie.getDirector() %></div>
+                            <div class="card-description"><a href="<%= movie.getTrailerURL() %>" target="_blank">Trailer</a></div>
+                        </div>
+                    </div>
+                </div>
+		    	<%  
+		            }
+		        } else {
+		
+		        %>
+		                <li>No movies found</li>  
+		        <%  
+		        }
+		        %>
+		    	</ul>
+                
+            </div>
+        </div>
 
-<%-- Error Handling (cast exception) --%>
-<% 
-  // In case there's an issue casting session attribute to String[]
-  Throwable t = (Throwable) request.getAttribute("javax.servlet.error.exception");
-  if (t != null && t.getClass().getName().equals("java.lang.ClassCastException")) {
-%>
-  <p style="color: red">An error occurred while displaying your watchlist. Please try again later.</p>
-<% 
-  } 
-%>
+        <div class="column right">
+            <div class="column-title">Your Reviews<br>
+            
+            <%
+            	List<Rates> userRatings = (List<Rates>) request.getAttribute("userRatings");
+		        List<Movie> userRatedMovies = (List<Movie>) request.getAttribute("userRatedMovies");
+		        
+		        if (userRatings != null) {
+		            for (Movie movies2 : userRatedMovies) {	
+		            	for (Rates rating : userRatings) {
+		            		if (rating.getMovieId() == movies2.getId()) {
+		            
+			%>
+                <div class="card">
+                    <div class="card-title">Movie: <%= movies2.getTitle() %></div>
+                    <div class="card-description">Score: <%= rating.getScore() %></div>
+                    <div class="card-description">Review: <%= rating.getReview() %></div>
+                </div>
+                
+                <%  
+    			
+		            		}
+		            	}
+		            }
+		        } else {
+		
+		        %>
+		                <li>No movies found</li>  
+		        <%  
+		        }
+		        %>
+            </div>
+        </div>
+    </div>
 
+
+</main>
 </body>
+<footer>
+    <p>&copy; 2024 Movie Database. All rights reserved.</p>
+</footer>
+<script>
+    document.querySelector('.nav-toggle').addEventListener('click', () => {
+        document.querySelector('.nav-list').classList.toggle('expanded');
+    });
+</script>
+
 </html>
+    

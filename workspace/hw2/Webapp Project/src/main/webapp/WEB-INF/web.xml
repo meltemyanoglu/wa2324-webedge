@@ -42,11 +42,11 @@
   </servlet-mapping>
 
    <servlet>
-    <servlet-name>DeleteAwardServlet</servlet-name>
-    <servlet-class>webapp.servlet.DeleteAwardServlet</servlet-class>
+    <servlet-name>AwardDeleteServlet</servlet-name>
+    <servlet-class>webapp.servlet.AwardDeleteServlet</servlet-class>
   </servlet>
   <servlet-mapping>
-    <servlet-name>DeleteAwardServlet</servlet-name>
+    <servlet-name>AwardDeleteServlet</servlet-name>
     <url-pattern>/award-delete</url-pattern>
   </servlet-mapping>
   
