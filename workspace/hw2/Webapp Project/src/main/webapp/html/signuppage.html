@@ -33,28 +33,28 @@
         <div class="tab-content">
             <div id="signup">
 
-                <form action="aaa.com/api/login" method="post">
+                <form action="/movie-webapp-1.00/register-user" method="post">
 
                     <div class="top-row">
                         <div class="field-wrap">
-                            <input type="text" required autocomplete="off" placeholder="First Name*" />
+                            <input type="text" name="name" required autocomplete="off" placeholder="First Name*" />
                         </div>
 
                         <div class="field-wrap">
-                            <input type="text"required autocomplete="off" placeholder="Last Name*" />
+                            <input type="text" name="surname" required autocomplete="off" placeholder="Last Name*" />
                         </div>
                     </div>
 
                     <div class="field-wrap">
-                        <input type="text"required autocomplete="off" placeholder="Username*" />
+                        <input type="text" name="username" required autocomplete="off" placeholder="Username*" />
                     </div>
 
                     <div class="field-wrap">
-                        <input type="email"required autocomplete="off" placeholder="Email Address*"/>
+                        <input type="email" name="email" required autocomplete="off" placeholder="Email Address*"/>
                     </div>
 
                     <div class="field-wrap">
-                        <input type="password"required autocomplete="off" placeholder="Set A Password*"/>
+                        <input type="password" name="password" required autocomplete="off" placeholder="Set A Password*"/>
                     </div>
 
                     <button type="submit" id="sign-up" class="button button-block"/>Sign Up</button>
