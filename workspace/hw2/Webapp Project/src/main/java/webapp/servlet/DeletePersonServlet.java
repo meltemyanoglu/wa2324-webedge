@@ -40,7 +40,7 @@ public class DeletePersonServlet extends AbstractDatabaseServlet {
 			if (id == null || id < 1) {
                 //the id is null
                 //TODO: add errors
-                m = new Message(true, "missing email");
+                m = new Message(true, "missing id");
             }
             else {
                 Person p = new GetPersonByIdDAO(getConnection(), id).access().getOutputParam();
@@ -49,6 +49,7 @@ public class DeletePersonServlet extends AbstractDatabaseServlet {
                 if (delPerson != null) {
                     res.setStatus(HttpServletResponse.SC_OK);
                     res.setContentType("application/json");
+                    m = new Message(false, "Person with id = " + id + "was succesfully deleted");
                     res.getWriter().write(new JSONObject().put("success", "person removed").toString());
                 } else {
                 	//TODO: add error
@@ -64,37 +65,29 @@ public class DeletePersonServlet extends AbstractDatabaseServlet {
         }
 	
 		try {
-			// set the MIME media type of the response
 			res.setContentType("text/html; charset=utf-8");
 
 			// get a stream to write the response
 			PrintWriter out = res.getWriter();
+                        
+                        String path = req.getContextPath() + "/css/style3.css";
 
 			// write the HTML page
 			out.printf("<!DOCTYPE html>%n");
 
 			out.printf("<html lang=\"en\">%n");
 			out.printf("<head>%n");
-			out.printf("<meta charset=\"utf-8\">%n");
-			out.printf("<title>User Delete</title>%n");
+			out.printf("<title>Delete Person</title>%n");
+                        out.printf("<link rel=\"stylesheet\" type='text/css' href=" + path + ">");
 			out.printf("</head>%n");
 
 			out.printf("<body>%n");
-			out.printf("<h1>User Delete</h1>%n");
+			out.printf("<h1>Delete Person</h1>%n");
 			out.printf("<hr/>%n");
 
-			if (m.isError()) {
-				out.printf("<ul>%n");
-				out.printf("<li>message: %s</li>%n", m.getErrorCode());
-				out.printf("<li>message: %s</li>%n", m.getMessage());
-				out.printf("<li>details: %s</li>%n", m.getErrorDetails());
-				out.printf("</ul>%n");
-			} else {
-					out.printf("<p>%s</p>%n", "Person was successfully deleted from the database.");
-					out.printf("<ul>%n");
-					out.printf("</tr>%n");
-				
-			}
+			out.printf("<ul>%n");
+			out.printf("<li>%s</li>%n", m.getMessage());
+			out.printf("</ul>%n");
 
 			out.printf("</body>%n");
 

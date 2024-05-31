@@ -14,7 +14,7 @@
     <body>
 	<h1>Delete Person Form</h1>
 	<form method="POST" enctype="application/x-www-form-urlencoded" action="/movie-webapp-1.00/delete-person">
-		<label for="id">Name:</label>
+		<label for="id">ID:</label>
 		<input id="id" name="id" type="text"/><br/>
 		
 		<button type="submit">Submit</button><br/>
