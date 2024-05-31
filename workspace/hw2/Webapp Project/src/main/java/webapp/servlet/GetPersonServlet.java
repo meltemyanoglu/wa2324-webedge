@@ -30,6 +30,7 @@ import webapp.resource.Message;
  * @author Vladislav Tikhonov
  */
 
+@WebServlet(name = "getpersonservlet", urlPatterns = "/get-person")
 public class GetPersonServlet extends AbstractDatabaseServlet {
     
     public void doGet(HttpServletRequest req, HttpServletResponse res) throws IOException {
@@ -93,9 +94,9 @@ public class GetPersonServlet extends AbstractDatabaseServlet {
                 session.setAttribute("person", el);
                 session.setAttribute("awards", aw);
                 session.setAttribute("movies", mv);
-                res.sendRedirect(req.getContextPath()+"/html/get-person.jsp");
+                res.sendRedirect(req.getContextPath()+"/jsp/get-person.jsp");
                 
-		try {
+		/*try {
 			// set the MIME media type of the response
 			res.setContentType("text/html; charset=utf-8");
 
@@ -169,7 +170,7 @@ public class GetPersonServlet extends AbstractDatabaseServlet {
 			LOGGER.error(new StringFormattedMessage("Unable to get response when searching for person with id %d.", id), ex);
 			throw ex;
 		} finally {
-		}
+		}*/
 	}
 
     
