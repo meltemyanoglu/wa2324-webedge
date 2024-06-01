@@ -41,6 +41,15 @@
   </servlet-mapping>
   
   <servlet>
+    <servlet-name>UserLoginServlet</servlet-name>
+    <servlet-class>webapp.servlet.UserLoginServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UserLoginServlet</servlet-name>
+    <url-pattern>/user-login</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
     <servlet-name>RestManagerServlet</servlet-name>
     <servlet-class>webapp.servlet.RestDispatcherServlet</servlet-class>
   </servlet>

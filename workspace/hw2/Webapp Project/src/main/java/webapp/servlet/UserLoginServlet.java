@@ -19,6 +19,7 @@ import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.*;
@@ -30,39 +31,43 @@ import org.json.JSONObject;
  *
  */
 
-@WebServlet(name="userloginservlet", urlPatterns="/user-login")
+@WebServlet(name="UserLoginServlet", urlPatterns="/user-login")
 public class UserLoginServlet extends AbstractDatabaseServlet {
 	
-	public void doPost(HttpServletRequest req, HttpServletResponse res) throws IOException {
-
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+    	req.getRequestDispatcher("jsp/user-login-form.jsp").forward(req, resp);
+    }
+	
+    @Override
+	public void doPost(HttpServletRequest req, HttpServletResponse res) throws IOException, ServletException {
+    	
 		// request parameters
-		String email = null;
-		String password = null;
+		String email = email = req.getParameter("email");
+		String password = password = req.getParameter("password");
 
 		// model
 		ErrorCode ec = null;
 		Message m = null;
 		boolean loggable = true;
 		
-		User u = null;
+		//User u = null;
 		User loggeduser = null;
 		
-		try {
+		try (Connection con = getConnection()){
 			// retrieves the request parameters
-			email = req.getParameter("email");
-			password = req.getParameter("password");
 			
-			u = new UserLoginDAO(getConnection(), email, password).access().getOutputParam();			
+			UserLoginDAO userloginDAO = new UserLoginDAO(con, email, password);			
+			User u = userloginDAO.access().getOutputParam();
 			
-			// creates a new object for accessing the database and searching the user
-			
-			if (email == null || email.equals("")) {
+			if (u.getEmail() == null || u.getEmail().equals("")) {
                 //the email is empty
                 loggable = false;
                 ec = ErrorCode.EMAIL_MISSING;
                 m = new Message(true, "missing email");
 
-            } else if (password == null || password.equals("")) {
+            } else if (u.getPassword() == null || u.getPassword().equals("")) {
                 //the password is empty
                 loggable = false;
                 ec = ErrorCode.PASSWORD_MISSING;
@@ -88,11 +93,12 @@ public class UserLoginServlet extends AbstractDatabaseServlet {
                 session.setAttribute("username", u.getUsername());
                 session.setAttribute("name", u.getName());
                 session.setAttribute("surname", u.getSurname());
+                
                 m = new Message(true, "everything works");
                 // login credentials were correct: we redirect the user to the homepage
                 // now the session is active and its data can used to change the homepage
-                res.sendRedirect(req.getContextPath()+"/user-home-page.jsp");
-                // res.sendRedirect(req.getContextPath()+"/jsp/homepage.jsp");
+                
+                res.sendRedirect("jsp/user-home-page.jsp");
             } else {
                 res.setStatus(ec.getHTTPCode());
                 req.setAttribute("message", m);
@@ -105,7 +111,7 @@ public class UserLoginServlet extends AbstractDatabaseServlet {
 				LOGGER.error("Cannot find the user: unexpected error while accessing the database.", ex);
 		
 		}
-		
+		/*
 		try {
 			// set the MIME media type of the response
 			res.setContentType("text/html; charset=utf-8");
@@ -141,7 +147,7 @@ public class UserLoginServlet extends AbstractDatabaseServlet {
 					out.printf("<li>e-mail: %s</li>%n", u.getEmail());
 					out.printf("</tr>%n");
 				
-			}
+			} 
 
 			out.printf("</body>%n");
 
@@ -157,7 +163,7 @@ public class UserLoginServlet extends AbstractDatabaseServlet {
 			throw ex;
 		} finally {
 			
-		}		
+		}		*/ 
 		
 	}	
 }

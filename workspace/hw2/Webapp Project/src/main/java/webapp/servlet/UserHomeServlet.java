@@ -33,7 +33,7 @@ import java.util.*;
 
 import org.json.JSONObject;
 
-@WebServlet(name = "UserHomePageServlet", urlPatterns ="/user-home")
+@WebServlet(name = "UserHomeServlet", urlPatterns ="/user-home")
 
 public class UserHomeServlet extends AbstractDatabaseServlet {
 
@@ -46,6 +46,11 @@ public class UserHomeServlet extends AbstractDatabaseServlet {
 		
         try (Connection con = getConnection()) {
         	HttpSession session = req.getSession();
+        	
+            session.getAttribute("email");
+            session.getAttribute("username");
+            session.getAttribute("name");
+            session.getAttribute("surname");
 
         	// Create a new User object
         	User user = new User("johndoe@gmail.com", "John", "Doe", "johndoe", "12345678");
@@ -83,7 +88,7 @@ public class UserHomeServlet extends AbstractDatabaseServlet {
         	req.setAttribute("userRatings", rateslist);
         	req.setAttribute("userRatedMovies", ratedMovieList);
         	
-        	req.getRequestDispatcher("user-home-page.jsp").forward(req, resp);
+        	req.getRequestDispatcher("jsp/user-home-page.jsp").forward(req, resp);
         	
 //			PrintWriter out = resp.getWriter();
 //	     	out.println("<html><body>");
@@ -109,7 +114,7 @@ public class UserHomeServlet extends AbstractDatabaseServlet {
         String movie = req.getParameter("movie");
         user.addToWatchlist(movie);
 
-        resp.sendRedirect("/user-home-page.jsp");
+        resp.sendRedirect("jsp/user-home-page.jsp");
     }
 
 }

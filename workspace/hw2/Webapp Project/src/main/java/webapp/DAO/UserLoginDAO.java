@@ -19,11 +19,13 @@ public class UserLoginDAO extends AbstractDAO<User> {
 
 	String email;
 	String password;
+	private static Connection con;
 	
 	public UserLoginDAO (final Connection con, final String email, final String password) {
 		super(con);
-                this.email = email;
+        this.email = email;
 		this.password = password;
+		this.con = con;
 	}
 	
 	@Override
@@ -43,11 +45,13 @@ public class UserLoginDAO extends AbstractDAO<User> {
 			rs = pstmt.executeQuery();
 			
 			if(rs.next()) {
-				user = new User(rs.getString("email"), 
-                        		rs.getString("name"), 
-                        		rs.getString("surname"), 
-                        		rs.getString("username"), 
-                        		rs.getString("password"));
+				String email = rs.getString("email");
+				String name = rs.getString("name"); 
+				String surname = rs.getString("surname"); 
+				String username = rs.getString("username"); 
+				String password = rs.getString("password");
+				
+				user = new User(email, name, surname, username, password);
 
 			}
 			

@@ -27,6 +27,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.sql.SQLException;
+import java.sql.Connection;
 import java.util.List;
 import java.util.*;
 
@@ -50,8 +51,8 @@ public class RegisterUserServlet extends AbstractDatabaseServlet {
 		try {
 			
 			u = parseRequest(req);
-			
-           	new CreateUserDAO(getConnection(), u).access();
+			Connection con = getConnection();
+           	new CreateUserDAO(con, u).access();
             	
            	msg = "User was successfully created in the database.";
     		LOGGER.info("User was successfully created in the database.");
