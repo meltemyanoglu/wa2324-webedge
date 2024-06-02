@@ -6,6 +6,31 @@
   <title>Movie Showcase</title>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/userhomestyle.css">
+  <script type="text/javascript" src="http://code.jquery.com/jquery-latest.min.js "></script>
+    <script type="text/javascript">
+          $(document).ready(function(){
+              $(".email").change(function(){
+                  var email = $(this).val();
+                  if(email.length >= 3){
+                      $(".status").html("<img src='images/loading.gif'><font color=gray> Checking availability...</font>");
+                       $.ajax({
+                          type: "POST",
+                          url: "/movie-webapp-1.00/CheckEmailAvailability",
+                          data: "email=" + email,
+                          success: function(msg){
+                              $(".status").html(msg);
+
+                          }
+                      }); 
+                  }
+                  else{
+
+                      $(".status").html("<font color=red>Username should be <b>3</b> character long.</font>");
+                  }
+
+              });
+          });
+        </script>
 </head>
 <body>
 <header>
@@ -37,7 +62,7 @@
         <form action="/movie-webapp-1.00/user-login" method="post">
 
           <div class="field-wrap">
-            <input type="email" name="email" required autocomplete="off" placeholder="Email Address*"/>
+            <input type="email" name="email" class="email" required autocomplete="off" placeholder="Email Address*"/><span class="status"></span>
           </div>
 
           <div class="field-wrap">
