@@ -1,93 +1,73 @@
 package webapp.servlet;
 
-import java.io.IOException;
-import java.io.PrintWriter;
-import java.sql.SQLException;
+import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import webapp.DAO.CreateRatesDAO;
 import webapp.resource.Rates;
 
-/**
- *
- * @author Kejsi Bimaj
- */
+import java.io.IOException;
+import java.sql.Connection;
+import java.sql.SQLException;
 
+@WebServlet(name = "CreateRatesServlet", urlPatterns = "/createrates")
+public class CreateRatesServlet extends HttpServlet {
+    private static final long serialVersionUID = 1L;
+    private static final Logger LOGGER = LogManager.getLogger(CreateRatesServlet.class);
 
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        String userEmail = request.getParameter("useremail");
+        String movieIdStr = request.getParameter("movieId");
+        String scoreStr = request.getParameter("score");
+        String review = request.getParameter("review");
 
-
-@WebServlet(name = "createratesservlet", urlPatterns = "/createrates")
-public class CreateRatesServlet extends AbstractDatabaseServlet {
-
-    public void doPost(HttpServletRequest req, HttpServletResponse res) throws IOException {
-
-        // request parameters
-        String useremail = null;
-        int movieId = 0;
-        int score = 0;
-        String review = null;
-
-        // model
-        Rates rate = null;
-        String message = null;
+        boolean errorFlag = false;
 
         try {
-            // retrieves the request parameters
-            useremail = req.getParameter("useremail");
-            movieId = Integer.parseInt(req.getParameter("movieId"));
-            score = Integer.parseInt(req.getParameter("score"));
-            review = req.getParameter("review");
+            int movieId = Integer.parseInt(movieIdStr);
+            int score = Integer.parseInt(scoreStr);
 
-            // creates a new rate object from the request parameters
-            rate = new Rates(movieId, useremail, score, review);
+            // Create a Rates object
+            Rates rates = new Rates(movieId, userEmail, score, review);
 
-            // creates a new object for accessing the database and stores the employee
-            new CreateRatesDAO(getConnection(), rate).access();
+            // Log the received data
+            LOGGER.info("Data received: User Email: {}, Movie ID: {}, Score: {}, Review: {}", userEmail, movieId, score, review);
 
-            message = "Rate successfully submitted.";
+            // Call DAO to save the rating
+            Connection con = getConnection();
+            CreateRatesDAO createRatesDAO = new CreateRatesDAO(con, rates);
+            createRatesDAO.doAccess();
 
-            LOGGER.info("Rate from user %s for movie %d successfully submitted.", useremail, movieId);
-
-        } catch (SQLException ex) {
-            message = "Failed to submit rate: an error occurred while accessing the database.";
-
-            LOGGER.error("Failed to submit rate: an error occurred while accessing the database.", ex);
-        } catch (NumberFormatException ex) {
-            message = "Failed to submit rate: invalid input format.";
-
-            LOGGER.error("Failed to submit rate: invalid input format.", ex);
-        } finally {
-            // Sending response
-            sendResponse(res, message);
+        } catch (NumberFormatException e) {
+            errorFlag = true;
+            LOGGER.error("Invalid number format for movieId or score: ", e);
+        } catch (SQLException e) {
+            errorFlag = true;
+            LOGGER.error("SQL error while processing the rating: ", e);
+        } catch (Exception e) {
+            errorFlag = true;
+            LOGGER.error("Unexpected error while processing the rating: ", e);
         }
+
+     
+        HttpSession session = request.getSession();
+        session.setAttribute("useremail", userEmail);
+        session.setAttribute("movieId", movieIdStr);
+        session.setAttribute("score", scoreStr);
+        session.setAttribute("review", review);
+        session.setAttribute("errorFlag", errorFlag);
+
+
+        response.sendRedirect(request.getContextPath() + "/jsp/create-rates-form.jsp");
     }
 
-    private void sendResponse(HttpServletResponse res, String message) throws IOException {
-        // set the MIME media type of the response
-        res.setContentType("text/html; charset=utf-8");
-
-        // get a stream to write the response
-        PrintWriter out = res.getWriter();
-
-        // write the HTML page
-        out.printf("<!DOCTYPE html>%n");
-        out.printf("<html lang=\"en\">%n");
-        out.printf("<head>%n");
-        out.printf("<meta charset=\"utf-8\">%n");
-        out.printf("<title>Submit Rate</title>%n");
-        out.printf("</head>%n");
-        out.printf("<body>%n");
-        out.printf("<h1>Submit Rate</h1>%n");
-        out.printf("<hr/>%n");
-        out.printf("<p>%s</p>%n", message);
-        out.printf("</body>%n");
-        out.printf("</html>%n");
-
-        // flush the output stream buffer
-        out.flush();
-
-        // close the output stream
-        out.close();
+ 
+    private Connection getConnection() throws SQLException {
+        return ((AbstractDatabaseServlet) this.getServletContext().getAttribute("DB_CONNECTION")).getConnection();
     }
 }
