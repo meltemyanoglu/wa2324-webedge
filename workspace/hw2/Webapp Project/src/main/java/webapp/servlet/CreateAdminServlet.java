@@ -19,7 +19,7 @@ public class CreateAdminServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String formType = request.getParameter("form");
         if ("movie".equals(formType)) {
-            request.getRequestDispatcher("/create-movie-form.jsp").forward(request, response);
+            request.getRequestDispatcher("/movie.jsp").forward(request, response);
         } else if ("person".equals(formType)) {
             request.getRequestDispatcher("/create-person-form.jsp").forward(request, response);
         } else {
