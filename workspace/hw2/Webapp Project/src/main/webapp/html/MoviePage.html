@@ -3,101 +3,88 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Movie Page</title>
+  <title>Movie Details</title>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style2.css">
+  <style>
+        .movie-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .poster {
+            /* Adjust as needed */
+            margin-right: 20px; /* Adjust spacing between poster and cast images */
+        }
+
+        .cast {
+            flex: 1; /* Fill remaining space */
+        }
+
+        .cast-images {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px; /* Adjust spacing between cast images */
+        }
+
+        .cast-images img {
+            max-width: 100px; /* Adjust maximum width of cast images */
+            height: auto;
+        }
+    </style>
 </head>
 <body>
 <header>
-  <h1>Movie Title</h1>
+  <div class="header-content">
+    <h1>Movie Database</h1>
+    <p>Discover the latest movies !</p>
+  </div>
 </header>
-
 <nav>
   <button class="nav-toggle" aria-label="toggle navigation">&#9776;</button>
   <ul class="nav-list">
-    <li><a href="homepage2.html">Home</a></li>
-    <li><a href="movies.html">Movies</a></li>
-    <li><a href="about.html">About</a></li>
-    <li><a href="contact.html">Contact</a></li>
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Movies</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Contact</a></li>
+    <li><a href="#">Sign Up</a></li>
+    <li><a href="#">Login</a></li>
   </ul>
 </nav>
+<main class="container">
+  <section class="movie-details">
+    <article class="movie-card">
+      <div class="movie-info">
+        <img src="../media/aladdin_mini.jpeg" alt="Movie Poster" class="poster">
+        <div class="cast">
+          <h2>Cast</h2>
+          <div class="cast-images">
+            <!-- Add cast images here -->
+            <img src="../media/cast1A.jpg" alt="Cast 1">
+            <img src="../media/cast2A.jpg" alt="Cast 2">
+            <img src="../media/cast3A.jpg" alt="Cast 3">
+            <!-- Add more cast images as needed -->
+          </div>
+        </div>
 
-<main>
-  <section id="movieDetails">
-    <h2>Movie Details</h2>
-    <div class="movie-poster">
-      <img src="poster_url_here" alt="Movie Poster">
-    </div>
-    <div class="movie-info">
-      <p><strong>Title:</strong> Movie Title</p>
-      <p><strong>Director:</strong> Director Name</p>
-      <p><strong>Genre:</strong> Genre</p>
-      <p><strong>Release Date:</strong> Release Date</p>
-      <p><strong>Trailer:</strong> <a href="trailer_url_here" target="_blank">Watch Trailer</a></p>
-    </div>
-  </section>
-
-  <section id="cast">
-    <h2>Cast</h2>
-    <ul class="cast-list">
-      <li><strong>Actor Name</strong> as Role</li>
-      <li><strong>Actor Name</strong> as Role</li>
-      <li><strong>Actor Name</strong> as Role</li>
-    </ul>
-  </section>
-
-  <section id="reviews">
-    <h2>User Reviews</h2>
-    <div class="review">
-      <p><strong>User Name:</strong> Review content here...</p>
-    </div>
-    <div class="review">
-      <p><strong>User Name:</strong> Review content here...</p>
-    </div>
-
-    <h3>Submit a Review</h3>
-    <form id="reviewForm" method="POST" action="/submit-review">
-      <label for="username">Your Name:</label>
-      <input id="username" name="username" type="text">
-
-      <label for="review">Your Review:</label>
-      <textarea id="review" name="review"></textarea>
-
-      <button type="submit">Submit</button>
-    </form>
-  </section>
-
-  <section id="relatedMovies">
-    <h2>Related Movies</h2>
-    <ul class="related-movies-list">
-      <li>
-        <a href="movie_page_url_here">
-          <img src="related_movie_poster_url_here" alt="Related Movie Poster">
-          <p>Related Movie Title</p>
-        </a>
-      </li>
-      <li>
-        <a href="movie_page_url_here">
-          <img src="related_movie_poster_url_here" alt="Related Movie Poster">
-          <p>Related Movie Title</p>
-        </a>
-      </li>
-      <li>
-        <a href="movie_page_url_here">
-          <img src="related_movie_poster_url_here" alt="Related Movie Poster">
-          <p>Related Movie Title</p>
-        </a>
-      </li>
-    </ul>
+      </div>
+      <div class="movie-info-text">
+        <h2>Aladin</h2>
+        <p>Aladdin, a kind thief, woos Jasmine, the princess of Agrabah, with the help of Genie. When Jafar, the grand vizier, tries to usurp the king, Jasmine, Aladdin and Genie must stop him from succeeding..</p>
+        <p><strong>Director:</strong> Director Name</p>
+        <p><strong>Release Date:</strong> January 1, 2023</p>
+        <p><strong>Genre:</strong> Adventure, Fantasy</p>
+      </div>
+    </article>
   </section>
 </main>
-
 <footer>
-  <p>&copy; 2024 Movie Database Clone. All rights reserved.</p>
+  <p>&copy; 2024 Movie Database. All rights reserved.</p>
 </footer>
-
 <script>
-    // Add your JavaScript here
+    document.querySelector('.nav-toggle').addEventListener('click', () => {
+        document.querySelector('.nav-list').classList.toggle('expanded');
+    });
 </script>
 </body>
 </html>
