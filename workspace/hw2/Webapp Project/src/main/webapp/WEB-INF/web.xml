@@ -12,42 +12,7 @@
     <servlet-name>Faces Servlet</servlet-name>
     <url-pattern>/faces/*</url-pattern>
   </servlet-mapping>
-    
-  <servlet>
-    <servlet-name>addAwardServlet</servlet-name>
-    <servlet-class>webapp.servlet.AddAwardServlet</servlet-class>
-  </servlet>
-  <servlet-mapping>
-    <servlet-name>addAwardServlet</servlet-name>
-    <url-pattern>/add-award</url-pattern>
-  </servlet-mapping>
 
-   <servlet>
-    <servlet-name>AwardDetailsServlet</servlet-name>
-    <servlet-class>webapp.servlet.AwardDetailsServlet</servlet-class>
-  </servlet>
-  <servlet-mapping>
-    <servlet-name>AwardDetailsServlet</servlet-name>
-    <url-pattern>/award-detail</url-pattern>
-  </servlet-mapping>
-
-   <servlet>
-    <servlet-name>AwardDeleteServlet</servlet-name>
-    <servlet-class>webapp.servlet.AwardDeleteServlet</servlet-class>
-  </servlet>
-  <servlet-mapping>
-    <servlet-name>AwardDeleteServlet</servlet-name>
-    <url-pattern>/award-delete</url-pattern>
-  </servlet-mapping>
-  
-  <servlet>
-    <servlet-name>UserLoginServlet</servlet-name>
-    <servlet-class>webapp.servlet.UserLoginServlet</servlet-class>
-  </servlet>
-  <servlet-mapping>
-    <servlet-name>UserLoginServlet</servlet-name>
-    <url-pattern>/user-login</url-pattern>
-  </servlet-mapping>
   
   <servlet>
     <servlet-name>RestManagerServlet</servlet-name>
@@ -59,12 +24,4 @@
     <url-pattern>/rest/*</url-pattern>
   </servlet-mapping>
 
-  <servlet>
-    <servlet-name>createratesservlet</servlet-name>
-    <servlet-class>webapp.servlet.CreateRatesServlet</servlet-class>
-  </servlet>
-  <servlet-mapping>
-    <servlet-name>createratesservlet</servlet-name>
-    <url-pattern>/createrates</url-pattern>
-  </servlet-mapping>
 </web-app>

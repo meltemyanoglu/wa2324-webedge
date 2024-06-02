@@ -1,5 +1,6 @@
 package webapp.servlet;
 
+import jakarta.servlet.ServletException;
 import webapp.DAO.CreateMovieDAO;
 import webapp.DAO.GetMovieByIdDAO;
 

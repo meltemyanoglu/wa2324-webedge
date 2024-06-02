@@ -41,7 +41,7 @@ public class CreateRatesServlet extends HttpServlet {
             // Call DAO to save the rating
             Connection con = getConnection();
             CreateRatesDAO createRatesDAO = new CreateRatesDAO(con, rates);
-            createRatesDAO.doAccess();
+            //createRatesDAO.doAccess();
 
         } catch (NumberFormatException e) {
             errorFlag = true;

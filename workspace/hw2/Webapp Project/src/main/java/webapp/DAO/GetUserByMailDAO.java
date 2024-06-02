@@ -13,8 +13,8 @@ import org.apache.logging.log4j.message.StringFormattedMessage;
 public class GetUserByMailDAO extends AbstractDAO<User> {
 	
 	private static final String STATEMENT = 
-            "SELECT email, name, surname, username, password"
-          + "FROM movie.Users WHERE email = ?";
+            "SELECT email, name, surname, username, password "
+          + "FROM users WHERE email = ?";
 
 	private final String email;
 	

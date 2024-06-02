@@ -15,7 +15,7 @@ import webapp.resource.Award;
 //import webapp.util.DatabaseConnection;
 //import com.google.gson.Gson;
 
-@WebServlet(name = "AwardDetailsServlet", urlPatterns = "award-detail")
+@WebServlet(name = "AwardDetailsServlet", urlPatterns = "/award-detail")
 public class AwardDetailsServlet extends AbstractDatabaseServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {

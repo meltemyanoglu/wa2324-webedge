@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package webapp.servlet;
+import jakarta.servlet.ServletException;
 import webapp.DAO.GetPersonByIdDAO;
 import webapp.DAO.GetMoviesByPersonIdDAO;
 import webapp.resource.Person;
@@ -33,7 +34,7 @@ import webapp.resource.Message;
 @WebServlet(name = "getpersonservlet", urlPatterns = "/get-person")
 public class GetPersonServlet extends AbstractDatabaseServlet {
     
-    public void doGet(HttpServletRequest req, HttpServletResponse res) throws IOException {
+    public void doGet(HttpServletRequest req, HttpServletResponse res) throws IOException, ServletException {
 
 
 		// request parameter
@@ -94,7 +95,7 @@ public class GetPersonServlet extends AbstractDatabaseServlet {
                 session.setAttribute("person", el);
                 session.setAttribute("awards", aw);
                 session.setAttribute("movies", mv);
-                res.sendRedirect(req.getContextPath()+"/jsp/get-person.jsp");
+                req.getRequestDispatcher(req.getContextPath()+"/jsp/get-person.jsp").forward(req, res);
                 
 		/*try {
 			// set the MIME media type of the response
