@@ -4,30 +4,36 @@
     Author     : Kejsi Bimaj
 --%>
 
-<%@ page contentType="text/html;charset=utf-8" %>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
 <head>
-	<meta charset="utf-8">
-	<title>Submit Rate</title>
+	<meta charset="UTF-8">
+	<title>Rating Confirmation</title>
 </head>
 <body>
-<h1>Submit Rate</h1>
-<form method="POST" enctype="application/x-www-form-urlencoded" action="/movie-webapp-1.00/createrates">
-	<label for="useremail">User Email:</label>
-	<input id="useremail" name="useremail" type="email" required/><br/>
+<h1>Rating Confirmation</h1>
+<%
 
-	<label for="movieId">Movie ID:</label>
-	<input id="movieId" name="movieId" type="text" required/><br/>
+	String userEmail = (String) session.getAttribute("useremail");
+	String movieId = (String) session.getAttribute("movieId");
+	String score = (String) session.getAttribute("score");
+	String review = (String) session.getAttribute("review");
+	Boolean errorFlag = (Boolean) session.getAttribute("errorFlag");
+%>
 
-	<label for="score">Score:</label>
-	<input id="score" name="score" type="number" min="1" max="10" required/><br/>
+<c:choose>
+	<c:when test="${errorFlag != null && errorFlag}">
+		<p>There was an error processing your rating. Please try again.</p>
+	</c:when>
+	<c:otherwise>
+		<p>Thank you, <%= userEmail %>! Your rating has been submitted successfully.</p>
+		<p>Movie ID: <%= movieId %></p>
+		<p>Score: <%= score %></p>
+		<p>Review: <%= review %></p>
+	</c:otherwise>
+</c:choose>
 
-	<label for="review">Review:</label>
-	<textarea id="review" name="review" rows="4" cols="50" required></textarea><br/><br/>
-
-	<button type="submit">Submit</button><br/>
-	<button type="reset">Reset the form</button>
-</form>
+<a href="<%= request.getContextPath() %>/index.jsp">Go back to home page</a>
 </body>
 </html>
