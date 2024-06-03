@@ -33,14 +33,14 @@ public class DeletePersonServlet extends AbstractDatabaseServlet {
 
 		ErrorCode ec = null;
 		Message m = null;
+                boolean iserror = true;
 		
 		try {
                 Integer id = Integer.parseInt(req.getParameter("id"));
             
 			if (id == null || id < 1) {
-                //the id is null
-                //TODO: add errors
-                m = new Message(true, "missing id");
+                    ec = ErrorCode.WRONG_FORMAT;
+                    m = new Message(true, "wrong id");
             }
             else {
                 Person p = new GetPersonByIdDAO(getConnection(), id).access().getOutputParam();
@@ -49,10 +49,11 @@ public class DeletePersonServlet extends AbstractDatabaseServlet {
                 if (delPerson != null) {
                     res.setStatus(HttpServletResponse.SC_OK);
                     res.setContentType("application/json");
+                    iserror = false;
                     m = new Message(false, "Person with id = " + id + " was succesfully deleted");
                     res.getWriter().write(new JSONObject().put("success", "person removed").toString());
                 } else {
-                	//TODO: add error
+                	ec = ErrorCode.PERSON_NOT_FOUND;
                 	m = new Message(true, "Person not found");
                 }
             }
@@ -63,11 +64,16 @@ public class DeletePersonServlet extends AbstractDatabaseServlet {
 			LOGGER.error("Cannot find the person: unexpected error while accessing the database.", e);
 	
         }
+                if (!iserror){
                 HttpSession session = req.getSession();
 
                 // insert in the session the email an the role
                 session.setAttribute("message", m);
                 req.getRequestDispatcher("/jsp/person-deleted.jsp").forward(req, res);
+                } else {
+                    res.setStatus(ec.getHTTPCode());
+                    req.setAttribute("message", m);
+                }
 
 	}
 

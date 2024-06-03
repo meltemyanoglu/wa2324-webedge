@@ -48,33 +48,46 @@ public class CreatePersonServlet extends AbstractDatabaseServlet  {
 		Person e = null;
                 String msg = null;
                 int id = -1;
+                boolean iserror = true;
 		try {
 			e = parseRequest(req);
 
 			// creates a new object for accessing the database and stores the person
 			id = (int) new CreatePersonDAO(getConnection(), e).access().getOutputParam();
                         res.setStatus(HttpServletResponse.SC_OK);
+                        iserror = false;
                         res.setContentType("application/json");
                         m = new Message(false, "Person with id = " + id + " was succesfully created");
                         res.getWriter().write(new JSONObject().put("success", "person created").toString());
 		} catch (NumberFormatException ex) {
+                        ec = ErrorCode.INVALID_INPUT_PARAMETERS;
                         m = new Message(true, "Cannot create the person. Invalid input parameters.");
 		} catch (SQLException ex) {
 			if ("23505".equals(ex.getSQLState())) {
-                                m = new Message(true, "Cannot create the person: person already exists.");
+                            ec = ErrorCode.ENTRY_ALREADY_EXISTS;
+                            m = new Message(true, "Cannot create the person: person already exists.");
 
 			} else {
-                                m = new Message(true, "Cannot create the person: unexpected error while accessing the database.");
+                            ec = ErrorCode.DATABASE_ERROR;
+                            m = new Message(true, "Cannot create the person: unexpected error while accessing the database.");
 			}
                 } catch (MimeTypeParseException ex) {
+                    ec = ErrorCode.PARSE_ERROR;
                     m = new Message(true, "Mime type parse error.");
 		} catch (Exception ex){
+                    ec = ErrorCode.INTERNAL_ERROR;
                     m = new Message(true, "There was an unexpected error.");
                 }
                 
-                HttpSession session = req.getSession();
-                session.setAttribute("message", m);
-                req.getRequestDispatcher("/jsp/person-created.jsp").forward(req, res);
+                if (!iserror){
+                
+                    HttpSession session = req.getSession();
+                    session.setAttribute("message", m);
+                    req.getRequestDispatcher("/jsp/person-created.jsp").forward(req, res);
+                } else {
+                    res.setStatus(ec.getHTTPCode());
+                    req.setAttribute("message", m);
+                }
 
 	}
 
