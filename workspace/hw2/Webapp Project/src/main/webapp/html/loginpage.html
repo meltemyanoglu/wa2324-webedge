@@ -11,22 +11,15 @@
           $(document).ready(function(){
               $(".email").change(function(){
                   var email = $(this).val();
-                  if(email.length >= 3){
-                      $(".status").html("<img src='images/loading.gif'><font color=gray> Checking availability...</font>");
-                       $.ajax({
-                          type: "POST",
-                          url: "/movie-webapp-1.00/CheckEmailAvailability",
-                          data: "email=" + email,
-                          success: function(msg){
-                              $(".status").html(msg);
-
-                          }
-                      }); 
-                  }
-                  else{
-
-                      $(".status").html("<font color=red>Username should be <b>3</b> character long.</font>");
-                  }
+                    $(".status").html("<img src=\"loading.gif\"><font color=gray> Checking availability...</font>");
+                      $.ajax({
+                         type: "POST",
+                         url: "/movie-webapp-1.00/CheckEmailAvailability",
+                         data: "email=" + email,
+                         success: function(msg){
+                             $(".status").html(msg);
+                         }
+                     }); 
 
               });
           });
