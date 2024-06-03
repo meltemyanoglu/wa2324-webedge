@@ -49,7 +49,7 @@ public class DeletePersonServlet extends AbstractDatabaseServlet {
                 if (delPerson != null) {
                     res.setStatus(HttpServletResponse.SC_OK);
                     res.setContentType("application/json");
-                    m = new Message(false, "Person with id = " + id + "was succesfully deleted");
+                    m = new Message(false, "Person with id = " + id + " was succesfully deleted");
                     res.getWriter().write(new JSONObject().put("success", "person removed").toString());
                 } else {
                 	//TODO: add error
@@ -63,47 +63,12 @@ public class DeletePersonServlet extends AbstractDatabaseServlet {
 			LOGGER.error("Cannot find the person: unexpected error while accessing the database.", e);
 	
         }
-	
-		try {
-			res.setContentType("text/html; charset=utf-8");
+                HttpSession session = req.getSession();
 
-			// get a stream to write the response
-			PrintWriter out = res.getWriter();
-                        
-                        String path = req.getContextPath() + "/css/style3.css";
+                // insert in the session the email an the role
+                session.setAttribute("message", m);
+                req.getRequestDispatcher("/jsp/person-deleted.jsp").forward(req, res);
 
-			// write the HTML page
-			out.printf("<!DOCTYPE html>%n");
-
-			out.printf("<html lang=\"en\">%n");
-			out.printf("<head>%n");
-			out.printf("<title>Delete Person</title>%n");
-                        out.printf("<link rel=\"stylesheet\" type='text/css' href=" + path + ">");
-			out.printf("</head>%n");
-
-			out.printf("<body>%n");
-			out.printf("<h1>Delete Person</h1>%n");
-			out.printf("<hr/>%n");
-
-			out.printf("<ul>%n");
-			out.printf("<li>%s</li>%n", m.getMessage());
-			out.printf("</ul>%n");
-
-			out.printf("</body>%n");
-
-			out.printf("</html>%n");
-
-			// flush the output stream buffer
-			out.flush();
-
-			// close the output stream
-			out.close();
-		} catch (IOException ex) {
-			//LOGGER.error(new StringFormattedMessage("Unable to send response when finding user %d.", ), ex);
-			throw ex;
-		} finally {
-			
-		}	
 	}
 
 }

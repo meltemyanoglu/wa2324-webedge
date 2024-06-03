@@ -95,7 +95,7 @@ public class GetPersonServlet extends AbstractDatabaseServlet {
                 session.setAttribute("person", el);
                 session.setAttribute("awards", aw);
                 session.setAttribute("movies", mv);
-                req.getRequestDispatcher(req.getContextPath()+"/jsp/get-person.jsp").forward(req, res);
+                req.getRequestDispatcher("/jsp/get-person.jsp").forward(req, res);
                 
 		/*try {
 			// set the MIME media type of the response

@@ -10,7 +10,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Movie Showcase</title>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/personstyle.css">
+  <link rel="stylesheet" href="css/personstyle.css">
 	</head>
 
 
@@ -62,7 +62,7 @@
 					<div class="container">
                                             <%
                                                 if (p.getPhotolink() == null){
-                                                    out.println("<figure class=\"author-image\"><img src=\"../default.webp\" width=\"320\" height=\"320\" alt=\"Placeholder Image\"></figure>");
+                                                    out.println("<figure class=\"author-image\"><img src=\"default.webp\" width=\"320\" height=\"320\" alt=\"Placeholder Image\"></figure>");
                                                 } else {
                                                     out.println("<figure class=\"author-image\"><img src=\"" + p.getPhotolink() + "\" width=\"320\" height=\"320\" alt=\"Photo\"></figure>");
                                                 }

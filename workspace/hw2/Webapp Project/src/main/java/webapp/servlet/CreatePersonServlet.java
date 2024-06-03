@@ -20,6 +20,7 @@ import webapp.resource.Person;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import java.awt.datatransfer.MimeTypeParseException;
 import org.apache.logging.log4j.message.StringFormattedMessage;
 
@@ -27,7 +28,10 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.sql.Date;
 import java.sql.SQLException;
+import org.json.JSONObject;
 import webapp.DAO.CreatePersonDAO;
+import webapp.resource.Message;
+import webapp.utils.ErrorCode;
 
 /**
  *
@@ -39,6 +43,8 @@ public class CreatePersonServlet extends AbstractDatabaseServlet  {
     @Override
     public void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
 
+                ErrorCode ec = null;
+		Message m = null;
 		Person e = null;
                 String msg = null;
 		try {
@@ -46,69 +52,28 @@ public class CreatePersonServlet extends AbstractDatabaseServlet  {
 
 			// creates a new object for accessing the database and stores the person
 			new CreatePersonDAO(getConnection(), e).access();
-                        msg = "Person was successfully created in the database.";
-			LOGGER.info("Person %s %s was successfully created in the database.", e.getName(), e.getSurname());
-
+                        res.setStatus(HttpServletResponse.SC_OK);
+                        res.setContentType("application/json");
+                        m = new Message(false, "Person was succesfully created");
+                        res.getWriter().write(new JSONObject().put("success", "person created").toString());
 		} catch (NumberFormatException ex) {
-                        msg = "Cannot create the person. Invalid input parameters."; 
-			LOGGER.error(
-					"Cannot create the person. Invalid input parameters.",
-					ex);
+                        m = new Message(true, "Cannot create the person. Invalid input parameters.");
 		} catch (SQLException ex) {
 			if ("23505".equals(ex.getSQLState())) {
-                                msg = "Cannot create the person: person already exists.";
-				LOGGER.error(new StringFormattedMessage("Cannot create the person: person %d already exists.",
-						e.getName()), ex);
+                                m = new Message(true, "Cannot create the person: person already exists.");
+
 			} else {
-				LOGGER.error("Cannot create the person: unexpected error while accessing the database.", ex);
+                                m = new Message(true, "Cannot create the person: unexpected error while accessing the database.");
 			}
                 } catch (MimeTypeParseException ex) {
-                    msg = "Mime type parse error.";
+                    m = new Message(true, "Mime type parse error.");
 		} catch (Exception ex){
-                    msg = ex.getMessage();
+                    m = new Message(true, "There was an unexpected error.");
                 }
                 
-
-		try {
-                        res.setContentType("text/html; charset=utf-8");
-
-			// get a stream to write the response
-			PrintWriter out = res.getWriter();
-                        
-                        String path = req.getContextPath() + "/css/style3.css";
-
-			// write the HTML page
-			out.printf("<!DOCTYPE html>%n");
-
-			out.printf("<html lang=\"en\">%n");
-			out.printf("<head>%n");
-			out.printf("<title>Create Person</title>%n");
-                        out.printf("<link rel=\"stylesheet\" type='text/css' href=" + path + ">");
-			out.printf("</head>%n");
-
-			out.printf("<body>%n");
-			out.printf("<h1>Create Person</h1>%n");
-			out.printf("<hr/>%n");
-
-			out.printf("<ul>%n");
-			out.printf("<li>%s</li>%n", msg);
-			out.printf("</ul>%n");
-
-			out.printf("</body>%n");
-
-			out.printf("</html>%n");
-
-			// flush the output stream buffer
-			out.flush();
-
-			// close the output stream
-			out.close();
-		} catch (Exception ex) {
-			LOGGER.error(new StringFormattedMessage("Unable to send response after successfuly creation of person %d.",
-							e.getName()), ex);
-			throw ex;
-		} finally {
-		}
+                HttpSession session = req.getSession();
+                session.setAttribute("message", m);
+                req.getRequestDispatcher("/jsp/person-created.jsp").forward(req, res);
 
 	}
 
