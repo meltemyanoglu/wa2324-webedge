@@ -47,14 +47,15 @@ public class CreatePersonServlet extends AbstractDatabaseServlet  {
 		Message m = null;
 		Person e = null;
                 String msg = null;
+                int id = -1;
 		try {
 			e = parseRequest(req);
 
 			// creates a new object for accessing the database and stores the person
-			new CreatePersonDAO(getConnection(), e).access();
+			id = (int) new CreatePersonDAO(getConnection(), e).access().getOutputParam();
                         res.setStatus(HttpServletResponse.SC_OK);
                         res.setContentType("application/json");
-                        m = new Message(false, "Person was succesfully created");
+                        m = new Message(false, "Person with id = " + id + " was succesfully created");
                         res.getWriter().write(new JSONObject().put("success", "person created").toString());
 		} catch (NumberFormatException ex) {
                         m = new Message(true, "Cannot create the person. Invalid input parameters.");
