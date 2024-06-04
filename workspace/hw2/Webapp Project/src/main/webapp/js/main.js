@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   
     function loadAwardsList() {
-      fetch('http://localhost:8080/MovieDatabaseApp/add-award')
+      fetch('http://localhost:8080/movie-webapp-1.00/add-award')
         .then(response => response.json())
         .then(data => {
           awardsListElement.innerHTML = '';
@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   
     function loadAwardDetails(awardId) {
-      fetch('http://localhost:8080/MovieDatabaseApp/award-details')
+      fetch('http://localhost:8080/movie-webapp-1.00/award-details')
         .then(response => response.json())
         .then(data => {
           awardDetailsElement.innerHTML = `
@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   
     function addAward(awardData) {
-      fetch('http://localhost:8080/wa2324-webedge/add-award', {
+      fetch('http://localhost:8080/movie-webapp-1.00/add-award', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -84,7 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   
     window.deleteAward = function(awardId) {
-      fetch('http://localhost:8080/MovieDatabaseApp/award-delete', {
+      fetch('http://localhost:8080/movie-webapp-1.00/award-delete', {
         method: 'DELETE'
       })
       .then(response => response.json())
