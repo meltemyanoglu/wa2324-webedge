@@ -32,79 +32,68 @@ import java.util.List;
 import java.util.*;
 
 import org.json.JSONObject;
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Document;
+import org.jsoup.nodes.Element;
 
 @WebServlet(name = "UserHomeServlet", urlPatterns ="/user-home")
 
 public class UserHomeServlet extends AbstractDatabaseServlet {
 
-	@Override
+    @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-		
-		List<Movie> movielist = new ArrayList<>();
-		List<Rates> rateslist = new ArrayList<>();
-		List<Movie> ratedMovieList = new ArrayList<>();
-		
+        
+        List<Movie> movielist = new ArrayList<>();
+        List<Rates> rateslist = new ArrayList<>();
+        List<Movie> ratedMovieList = new ArrayList<>();
+        Map<Movie, String> movieImageMap = new HashMap<>();
+        
         try (Connection con = getConnection()) {
-        	HttpSession session = req.getSession();
-        	
-            session.getAttribute("email");
-            session.getAttribute("username");
-            session.getAttribute("name");
-            session.getAttribute("surname");
+            HttpSession session = req.getSession();
+            
+            if (session.getAttribute("user") != null) {
+                User user = (User) session.getAttribute("user");
 
-        	// Create a new User object
-        	User user = new User("johndoe@gmail.com", "John", "Doe", "johndoe", "12345678");
+                GetWatchlistByUserEmailDAO userWatchlistDAO = new GetWatchlistByUserEmailDAO(con, user);
+                Integer[] userMovies = userWatchlistDAO.access().getOutputParam();
+                
+                if (userMovies != null) {
+                    for (int movieId : userMovies) {
+                        Connection con2 = getConnection();
+                        GetMovieByIdDAO movieDAO = new GetMovieByIdDAO(con2, movieId);
+                        Movie movie = movieDAO.access().getOutputParam();
+                        movielist.add(movie);
+                        String imageUrl = fetchOpenGraphImageUrl(movie.getTrailerURL());
+                        movieImageMap.put(movie, imageUrl);
+                    }
+                } else {
+                    System.out.println("The movie list is empty.");
+                }
+                
+                Connection con3 = getConnection();
+                GetRatesByUserEmailDAO getRatesDAO = new GetRatesByUserEmailDAO(con3, user.getEmail());
+                rateslist = getRatesDAO.access().getOutputParam();
+                
+                for (Rates rates : rateslist) {
+                    Connection con4 = getConnection();
+                    GetMovieByIdDAO movieDAO = new GetMovieByIdDAO(con4, rates.getMovieId());
+                    Movie movie = movieDAO.access().getOutputParam();
+                    ratedMovieList.add(movie);
+                }
 
-        	// Store the User object in the session
-        	//session.setAttribute("user", user);
-        	req.setAttribute("user", user);
-
-        	GetWatchlistByUserEmailDAO userWatchlistDAO = new GetWatchlistByUserEmailDAO(con, user);
-        	Integer[] userMovies = userWatchlistDAO.access().getOutputParam();
-        	
-        	if (userMovies != null) {
-	        	for (int movies1 : userMovies) {
-	        		Connection con2 = getConnection();
-	        		GetMovieByIdDAO movieDAO = new GetMovieByIdDAO(con2, movies1);
-	        		Movie movie = movieDAO.access().getOutputParam();
-	        		movielist.add(movie);
-	        	}
-        	} else {
-        		System.out.println("the movie list is empty.");
-        	}
-        	
-        	Connection con3 = getConnection();
-        	GetRatesByUserEmailDAO getRatesDAO = new GetRatesByUserEmailDAO(con3, user.getEmail());
-        	rateslist = getRatesDAO.access().getOutputParam();
-        	
-        	for (Rates rates1 : rateslist) {
-        		Connection con4 = getConnection();
-        		GetMovieByIdDAO movieDAO = new GetMovieByIdDAO(con4, rates1.getMovieId());
-        		Movie movie = movieDAO.access().getOutputParam();
-        		ratedMovieList.add(movie);
-        	}
-
-        	req.setAttribute("userWatchlist", movielist);
-        	req.setAttribute("userRatings", rateslist);
-        	req.setAttribute("userRatedMovies", ratedMovieList);
-        	
-        	req.getRequestDispatcher("jsp/user-home-page.jsp").forward(req, resp);
-        	
-//			PrintWriter out = resp.getWriter();
-//	     	out.println("<html><body>");
-//	        out.println("<h1>Welcome, " + user.getEmail() + "!</h1>");
-//	        out.println("<h2>Your Watchlist</h2>");
-//	        out.println("<ul>");
-//	        out.println("<li>" + ratedMovieList.size() + "</li>");
-//	        req.setAttribute("Your Watchlist", userMovies);
-//	        out.println("</ul>");
-//	        out.println("<a href='/main'>Main Page</a>");
-//	        out.println("</body></html>");
-	    } catch (SQLException e) {
-	        // Handle SQLException
-	        e.printStackTrace();
-	    }
-	} 
+                req.setAttribute("userWatchlist", movielist);
+                req.setAttribute("userRatings", rateslist);
+                req.setAttribute("userRatedMovies", ratedMovieList);
+                req.setAttribute("movieImageMap", movieImageMap);
+                
+                req.getRequestDispatcher("jsp/user-home-page.jsp").forward(req, resp);
+            } else {
+                resp.sendRedirect("user-login");
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    } 
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
@@ -116,5 +105,21 @@ public class UserHomeServlet extends AbstractDatabaseServlet {
 
         resp.sendRedirect("jsp/user-home-page.jsp");
     }
+    
+    private String fetchOpenGraphImageUrl(String videoUrl) {
+        try {
+            Document doc = Jsoup.connect(videoUrl).get();
+            Element ogImage = doc.select("meta[property=og:image]").first();
 
+            if (ogImage != null) {
+                return ogImage.attr("content");
+            } else {
+                System.out.println("OpenGraph Image not found for URL: " + videoUrl);
+                return null;
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
 }

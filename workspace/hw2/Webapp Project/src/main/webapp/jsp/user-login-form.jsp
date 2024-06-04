@@ -7,43 +7,11 @@
   <title>Movie Showcase</title>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/userhomestyle.css">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js">
-  
-  $(document).ready(function(){
-	  $("#loginform").submit(function(event){
-	    event.preventDefault(); // Prevent default form submission
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 
-	    var email = $("#email").val();
-	    var password = $("#password").val();
 
-	    login(email, password);
-	  });
-	});
-
-	function login(email, password) {
-	  $.ajax({
-	    url: "/movie-webapp/user-login",
-	    method: "POST",
-	    data: { email: email, password: password },
-	    dataType: "text",
-	    success: function(data) {
-	      if (data === "success") {
-	    	  sessionStorage.setItem("email", email);
-	        // Login successful - Redirect to user home page (replace with your URL)
-	        window.location.href = "/user-home";
-	      } else {
-	        $("#login-error").text(data); // Display error message
-	      }
-	    },
-	    error: function(jqXHR, textStatus, errorThrown) {
-	      console.error("Error logging in:", textStatus, errorThrown);
-	      $("#login-error").text("An error occurred. Please try again.");
-	    }
-	  });
-	}
-    
-  </script>
 </head>
+
 <body>
 <header>
   <div class="header-content">
@@ -71,7 +39,7 @@
 
       <div id="login">
 
-        <form name="loginform" id="loginform" action="/user-login" method="post" >
+        <form name="loginform" id="loginform" action="" method="post" >
 
           <div class="field-wrap">
             <input type="text" name="email" id="email" required autocomplete="off" placeholder="Email Address*"/>
@@ -100,10 +68,69 @@
 <footer>
   <p>&copy; 2024 Movie Database. All rights reserved.</p>
 </footer>
+
 <script>
   document.querySelector('.nav-toggle').addEventListener('click', () => {
     document.querySelector('.nav-list').classList.toggle('expanded');
   });
 </script>
+
+
+<script>
+  $(document).ready(function(){
+    $("#loginform").submit(function(event){
+      event.preventDefault(); // Varsayılan form gönderimini engelle
+
+      var email = $("#email").val();
+      var password = $("#password").val();
+
+      // Verilerin boş olup olmadığını kontrol et
+      if (!email || !password) {
+        $("#login-error").text("Email ve şifre boş bırakılamaz.");
+        return;
+      }
+
+      // Email formatını kontrol et
+      if (!validateEmail(email)) {
+        $("#login-error").text("Lütfen geçerli bir email adresi girin.");
+        return;
+      }
+
+      login(email, password);
+    });
+  });
+
+  // Email doğrulama fonksiyonu
+  function validateEmail(email) {
+    var re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(email);
+  }
+
+  function login(email, password) {
+    $.ajax({
+      url: "/movie-webapp/user-login",
+      method: "POST",
+      contentType: "application/json",
+      data: JSON.stringify({ email: email, password: password }),
+      dataType: "json",
+      success: function(response) {
+        if (response.data === "success") {
+          sessionStorage.setItem("email", email);
+          console.log("geldi");
+          // Giriş başarılı - Kullanıcı anasayfasına yönlendir
+          window.location.href = "/movie-webapp/user-home";
+        } else {
+          $("#login-error").text(response.data); // Hata mesajını göster
+        }
+      },
+      error: function(jqXHR, textStatus, errorThrown) {
+        console.error("Giriş sırasında hata oluştu:", textStatus, errorThrown);
+        $("#login-error").text("Bir hata oluştu. Lütfen tekrar deneyin.");
+      }
+    });
+  }
+</script>
+
+
 </body>
 </html>

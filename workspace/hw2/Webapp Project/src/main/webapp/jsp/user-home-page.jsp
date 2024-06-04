@@ -6,6 +6,7 @@ webapp.resource.User, webapp.DAO.GetMovieByIdDAO, java.sql.Connection,
 webapp.resource.Rates" %>
 <%@ page import="java.sql.*" %>
 <%@ page import="java.util.List"%>
+<%@ page import="java.util.Map" %>
     
 <!DOCTYPE html>
 <html lang="en">
@@ -25,13 +26,19 @@ webapp.resource.Rates" %>
 </header>
 <nav>
     <button class="nav-toggle" aria-label="toggle navigation">&#9776;</button>
-    <% User user = (User) request.getAttribute("user"); %>
+    <% User user = (User) session.getAttribute("user"); %>
     <ul class="nav-list">
         <li><a href="#">Home</a></li>
         <li><a href="#">Movies</a></li>
         <li><a href="#">About</a></li>
         <li><a href="#">Contact</a></li>
-        <li><a href="/movie-webapp/user-home"><%= user.getName() %></a></li>
+        <li class="dropdown">
+                <a href="#" class="dropbtn"><%= user.getName() %></a>
+                <div class="dropdown-content">
+                    <a href="/movie-webapp/user-home">Profile</a>
+                    <a href="/movie-webapp/user-login?query=logout">Logout</a>
+                </div>
+        </li>
     </ul>
 </nav>
 
@@ -56,21 +63,22 @@ webapp.resource.Rates" %>
 		        <% 
 		        
 		        List<Movie> userMovies = (List<Movie>) request.getAttribute("userWatchlist");
+		        Map<Movie, String> movieImageMap = (Map<Movie, String>) request.getAttribute("movieImageMap");
 
 		        if (userMovies != null) {
 		            for (Movie movie : userMovies) {
+		            	
 		            	
 		    	%>
 				<div class="card">
                     <div class="card-row">
                         <div class="card-left">
-                            <img src="media/aladdin_mini.jpeg" alt="Movie 1">
+                            <a href="<%= movie.getTrailerURL() %>" target="_blank"><img src=<%= movieImageMap.get(movie) %> alt="Movie 1"></a>
                         </div>
                         <div class="card-middle">
                             <div class="card-title"><%= movie.getTitle() %></div>
                             <div class="card-description">Genre: <%= movie.getGenre() %></div>
                             <div class="card-description">Director: <%= movie.getDirector() %></div>
-                            <div class="card-description"><a href="<%= movie.getTrailerURL() %>" target="_blank">Trailer</a></div>
                         </div>
                     </div>
                 </div>

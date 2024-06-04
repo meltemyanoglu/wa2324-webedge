@@ -37,15 +37,25 @@ public class UserLoginServlet extends AbstractDatabaseServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
+    	
+        String logout = req.getParameter("query");
+        if ("logout".equals(logout)) {
+            HttpSession session = req.getSession();  
+            if (session != null) {
+                session.invalidate();  
+            }
+        }
     	req.getRequestDispatcher("jsp/user-login-form.jsp").forward(req, resp);
     }
 	
     @Override
 	public void doPost(HttpServletRequest req, HttpServletResponse res) throws IOException, ServletException {
     	
+    	
+    	
 		// request parameters
-		String email = email = req.getParameter("email");
-		String password = password = req.getParameter("password");
+		String email = req.getParameter("email");
+		String password = req.getParameter("password");
 
 		// model
 		ErrorCode ec = null;
@@ -89,16 +99,22 @@ public class UserLoginServlet extends AbstractDatabaseServlet {
                 HttpSession session = req.getSession();
 
                 // insert in the session the email an the role
-                session.setAttribute("email", u.getEmail());
-                session.setAttribute("username", u.getUsername());
-                session.setAttribute("name", u.getName());
-                session.setAttribute("surname", u.getSurname());
+                session.setAttribute("user", u);
                 
                 m = new Message(true, "everything works");
                 // login credentials were correct: we redirect the user to the homepage
                 // now the session is active and its data can used to change the homepage
                 
-                res.sendRedirect("jsp/user-home-page.jsp");
+                //res.sendRedirect("user-home");
+                res.setStatus(HttpServletResponse.SC_OK);
+                res.setContentType("application/json");
+
+                JSONObject jsonObject = new JSONObject();
+                jsonObject.put("data", "success");
+
+                PrintWriter writer = res.getWriter();
+                writer.write(jsonObject.toString());
+                writer.flush();
             } else {
                 res.setStatus(ec.getHTTPCode());
                 req.setAttribute("message", m);
