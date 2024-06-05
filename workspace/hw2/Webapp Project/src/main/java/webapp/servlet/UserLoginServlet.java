@@ -98,7 +98,7 @@ public class UserLoginServlet extends AbstractDatabaseServlet {
                 // login credentials were correct: we redirect the user to the homepage
                 // now the session is active and its data can used to change the homepage
                 
-                res.sendRedirect("jsp/user-home-page.jsp");
+                res.sendRedirect("/movie-webapp-1.00/user-home");
             } else {
                 res.setStatus(ec.getHTTPCode());
                 req.setAttribute("message", m);
