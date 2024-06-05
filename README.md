@@ -23,34 +23,34 @@ Ensure you have PostgreSQL configured properly in IntelliJ before proceeding.
 
 The project has the following main directories:
 
-C:.
-├───.idea
-├───metadata
-├───.settings
-├───bin
-├───src
-│   ├───main
-│   │   ├───database
-│   │   ├───java
-│   │   │   └───webapp
-│   │   │       ├───DAO
-│   │   │       ├───resource
-│   │   │       ├───rest
-│   │   │       ├───servlet
-│   │   │       ├───utils
-│   │   ├───resources
-│   │   └───webapp
-│   │       ├───html
-│   │       ├───css
-│   │       ├───jsp
-│   │       ├───js
-│   │       ├───META-INF
-│   │       └───WEB-INF
-├───target
-├───.classpath
-├───.project
-└───nb-configuration.xml
-└───pom.xml
+* `.idea`
+* `metadata`
+* `.settings`
+* `bin`
+* `src`
+    * `main`
+        * `database`
+        * `java`
+            * `webapp`
+                * `DAO`
+                * `resource`
+                * `rest`
+                * `servlet`
+                * `utils`
+        * `resources`
+        * `webapp`
+            * `html`
+            * `css`
+            * `jsp`
+            * `js`
+            * `META-INF`
+            * `WEB-INF`
+* `target`
+* `.classpath`
+* `.project`
+* `nb-configuration.xml`
+* `pom.xml`
+
 
 ### Detailed Directory Description
 
