@@ -55,6 +55,9 @@ nav {
     background-color: #555;
     border-radius: 4px;
 }
+.nav-list.active {
+    display: flex;
+}
 
 @media (max-width: 768px) {
     .nav-toggle {
