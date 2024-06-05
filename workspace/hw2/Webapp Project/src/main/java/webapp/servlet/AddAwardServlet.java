@@ -19,6 +19,12 @@ import webapp.resource.Award;
 @WebServlet(name = "addAwardServlet", urlPatterns = "/add-award")
 public class AddAwardServlet extends AbstractDatabaseServlet {
 
+	@Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+		req.getRequestDispatcher("jsp/add-award-form.jsp").forward(req, resp);
+	}
+	
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
        
@@ -30,11 +36,14 @@ public class AddAwardServlet extends AbstractDatabaseServlet {
 			award = parseRequest(req);
 
 			// creates a new object for accessing the database and stores the person
-			new CreateAwardDAO(getConnection(), award).access();
+			new CreateAwardDAO(getConnection(), award).access().getOutputParam();
                 msg = "Award was successfully created in the database.";
 			LOGGER.info("Award %s %s was successfully created in the database.", award.getAwardID(), award.getWinnername());
 
-		} catch (NumberFormatException ex) {
+			res.sendRedirect("add-award");
+		
+        
+        } catch (NumberFormatException ex) {
                         msg = "Cannot create the award. Invalid input parameters."; 
 			LOGGER.error("Cannot create the award. Invalid input parameters.",ex);
 
@@ -54,40 +63,6 @@ public class AddAwardServlet extends AbstractDatabaseServlet {
                 } catch (MimeTypeParseException ex) {
                 msg = "Mime type parse error.";
 		}
-
-		try {
-             res.setContentType("text/html; charset=utf-8");
-
-			// to write the response
-			PrintWriter out = res.getWriter();
-
-        // write the HTML page
-        out.printf("<!DOCTYPE html>%n");
-        out.printf("<html lang=\"en\">%n");
-        out.printf("<head>%n");
-        out.printf("<meta charset=\"utf-8\">%n");
-        out.printf("<title>Add Award</title>%n");
-        out.printf("</head>%n");
-        out.printf("<body>%n");
-        out.printf("<h1>Add Award</h1>%n");
-        out.printf("<hr/>%n");
-        out.printf("<p>%s</p>%n", msg);
-        out.printf("</body>%n");
-        out.printf("</html>%n");
-
-        // flush the output stream buffer
-        out.flush();
-
-        // close the output stream
-        out.close();
-
-     }catch (Exception ex) {
-        LOGGER.error(new StringFormattedMessage("Unable to send response after successfuly creation of award %d.",
-        award.getAwardID()), ex);
-        throw ex;
-    } finally {
-
-    }
 
     }
 
