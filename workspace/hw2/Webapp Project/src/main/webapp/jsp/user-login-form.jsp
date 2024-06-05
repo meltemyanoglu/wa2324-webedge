@@ -8,8 +8,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/userhomestyle.css">
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-
-
 </head>
 
 <body>
@@ -39,7 +37,7 @@
 
       <div id="login">
 
-        <form name="loginform" id="loginform" action="" method="post" >
+        <form name="loginform" id="loginform" enctype="application/x-www-form-urlencoded" action="" method="post" >
 
           <div class="field-wrap">
             <input type="text" name="email" id="email" required autocomplete="off" placeholder="Email Address*"/>
@@ -58,10 +56,8 @@
       </div>
 
     </div><!-- tab-content -->
+    <div id="login-error" class="error-message"></div>
   </div> <!-- /form -->
-  
-
-  
   
 </main>
 </body>
@@ -75,24 +71,21 @@
   });
 </script>
 
-
 <script>
   $(document).ready(function(){
     $("#loginform").submit(function(event){
-      event.preventDefault(); // Varsayılan form gönderimini engelle
+      event.preventDefault(); 
 
       var email = $("#email").val();
       var password = $("#password").val();
 
-      // Verilerin boş olup olmadığını kontrol et
       if (!email || !password) {
-        $("#login-error").text("Email ve şifre boş bırakılamaz.");
+        $("#login-error").text("Email and password cannot be null.");
         return;
       }
 
-      // Email formatını kontrol et
       if (!validateEmail(email)) {
-        $("#login-error").text("Lütfen geçerli bir email adresi girin.");
+        $("#login-error").text("Please enter a valid email address.");
         return;
       }
 
@@ -100,35 +93,33 @@
     });
   });
 
-  // Email doğrulama fonksiyonu
   function validateEmail(email) {
     var re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return re.test(email);
   }
 
   function login(email, password) {
-    $.ajax({
-      url: "/movie-webapp/user-login",
-      method: "POST",
-      contentType: "application/json",
-      data: JSON.stringify({ email: email, password: password }),
-      dataType: "json",
-      success: function(response) {
-        if (response.data === "success") {
-          sessionStorage.setItem("email", email);
-          console.log("geldi");
-          // Giriş başarılı - Kullanıcı anasayfasına yönlendir
-          window.location.href = "/movie-webapp/user-home";
-        } else {
-          $("#login-error").text(response.data); // Hata mesajını göster
-        }
-      },
-      error: function(jqXHR, textStatus, errorThrown) {
-        console.error("Giriş sırasında hata oluştu:", textStatus, errorThrown);
-        $("#login-error").text("Bir hata oluştu. Lütfen tekrar deneyin.");
-      }
-    });
-  }
+	  $.ajax({
+	    url: "/movie-webapp/user-login",
+	    method: "POST",
+	    contentType: "application/json",
+	    data: JSON.stringify({ email: email, password: password }),
+	    dataType: "json",
+	    success: function(response) {
+	      if (response.data === "success") {
+	        sessionStorage.setItem("email", email);
+	        console.log("geldi");
+	        window.location.href = "/movie-webapp/user-home";
+	      } else {
+	        $("#login-error").text(response.data);
+	      }
+	    },
+	    error: function(jqXHR, textStatus, errorThrown) {
+	      console.error("An error occurred during login: ", textStatus, errorThrown);
+	      $("#login-error").text("An error occurred. Please try again.");
+	    }
+	  });
+	}
 </script>
 
 
