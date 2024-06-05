@@ -22,7 +22,7 @@ public class GetRatesByMovieIdDAO extends AbstractDAO<List<Rates>> {
      * The SQL statement to be executed.
      */
     private static final String STATEMENT =
-            "SELECT useremail, score, review FROM movie.Rating WHERE movieId = ?";
+            "SELECT useremail, score, review FROM rates WHERE movieId = ?";
 
     /**
      * The movie ID to retrieve rates for.
