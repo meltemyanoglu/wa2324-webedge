@@ -20,6 +20,7 @@ import webapp.resource.Movie;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import java.awt.datatransfer.MimeTypeParseException;
 import org.apache.logging.log4j.message.StringFormattedMessage;
 
@@ -62,44 +63,9 @@ public class CreateMovieServlet extends AbstractDatabaseServlet  {
                     msg = "Mime type parse error.";
 		}
 
-		try {
-                        res.setContentType("text/html; charset=utf-8");
-
-			// get a stream to write the response
-			PrintWriter out = res.getWriter();
-
-			// write the HTML page
-			out.printf("<!DOCTYPE html>%n");
-
-			out.printf("<html lang=\"en\">%n");
-			out.printf("<head>%n");
-			out.printf("<meta charset=\"utf-8\">%n");
-			out.printf("<title>Create Movie</title>%n");
-			out.printf("</head>%n");
-
-			out.printf("<body>%n");
-			out.printf("<h1>Create Movie</h1>%n");
-			out.printf("<hr/>%n");
-
-			out.printf("<ul>%n");
-			out.printf("<li>%s</li>%n", msg);
-			out.printf("</ul>%n");
-
-			out.printf("</body>%n");
-
-			out.printf("</html>%n");
-
-			// flush the output stream buffer
-			out.flush();
-
-			// close the output stream
-			out.close();
-		} catch (Exception ex) {
-			LOGGER.error(new StringFormattedMessage("Unable to send response after successfuly creation of employee %d.",
-							e.getTitle()), ex);
-			throw ex;
-		} finally {
-		}
+		HttpSession session = req.getSession();
+                session.setAttribute("message", msg);
+                req.getRequestDispatcher("/jsp/award-created.jsp").forward(req, res);
 
 	}
 

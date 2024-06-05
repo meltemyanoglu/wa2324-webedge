@@ -128,6 +128,7 @@ webapp.resource.Rates" %>
 		        %>
             </div>
         </div>
+        <div><a href="html/ratingpage.html">Leave the review</a></div>
     </article>
   </section>
 </main>

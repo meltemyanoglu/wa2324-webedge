@@ -12,6 +12,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import webapp.DAO.CreateAwardDAO;
 import webapp.resource.Award;
 
@@ -33,15 +34,13 @@ public class AddAwardServlet extends AbstractDatabaseServlet {
         String msg = null;
 
         try {
+                        
 			award = parseRequest(req);
 
 			// creates a new object for accessing the database and stores the person
 			new CreateAwardDAO(getConnection(), award).access().getOutputParam();
                 msg = "Award was successfully created in the database.";
 			LOGGER.info("Award %s %s was successfully created in the database.", award.getAwardID(), award.getWinnername());
-
-			res.sendRedirect("add-award");
-		
         
         } catch (NumberFormatException ex) {
                         msg = "Cannot create the award. Invalid input parameters."; 
@@ -63,6 +62,9 @@ public class AddAwardServlet extends AbstractDatabaseServlet {
                 } catch (MimeTypeParseException ex) {
                 msg = "Mime type parse error.";
 		}
+                HttpSession session = req.getSession();
+                session.setAttribute("message", msg);
+                req.getRequestDispatcher("/jsp/award-created.jsp").forward(req, res);
 
     }
 

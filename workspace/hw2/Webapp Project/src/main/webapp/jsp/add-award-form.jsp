@@ -28,12 +28,12 @@
       <input type="number" id="movieId" name="movieId" required>
       <label for="personId">Person ID:</label>
       <input type="number" id="personId" name="personId" required>
-      <label for="category">Category:</label>
-      <input type="text" id="category" name="category" required>
-      <label for="year">Year:</label>
-      <input type="date" id="year" name="year" required>
       <label for="winnerName">Winner Name:</label>
       <input type="text" id="winnerName" name="winnerName" required>
+      <label for="year">Year:</label>
+      <input type="date" id="year" name="year" required>
+      <label for="category">Category:</label>
+      <input type="text" id="category" name="category" required>
       <label for="genre">Genre:</label>
       <input type="text" id="genre" name="genre" required>
       <button type="submit">Add Award</button>

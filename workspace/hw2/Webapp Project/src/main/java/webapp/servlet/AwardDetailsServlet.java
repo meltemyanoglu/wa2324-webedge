@@ -19,8 +19,7 @@ import webapp.resource.Award;
 public class AwardDetailsServlet extends AbstractDatabaseServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
-        String pathInfo = req.getPathInfo();
-        int awardId = Integer.parseInt(pathInfo.substring(1));
+        int awardId = Integer.parseInt(req.getParameter("id"));
         Award award = null;
 
         try (Connection connection = getConnection()){
