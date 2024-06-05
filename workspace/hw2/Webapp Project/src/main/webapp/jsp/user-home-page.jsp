@@ -30,6 +30,7 @@ webapp.resource.Rates" %>
     <ul class="nav-list">
         <li><a href="/movie-webapp-1.00/main-menu">Movies</a></li>
         <li><a href="/movie-webapp-1.00/user-home"><%= user.getName() %></a></li>
+        <li><a href="/movie-webapp-1.00/user-login?query=logout">Logout</a></li>
     </ul>
 </nav>
 

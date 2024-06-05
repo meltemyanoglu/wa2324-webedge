@@ -109,7 +109,7 @@
                                                                 List<Movie> mv = (List<Movie>) session.getAttribute("movies");
                                                                 if (mv != null){
                                                                     for (Movie m : mv) {
-                                                                        out.println("<div class=\"milestone\"><header><h3 class=\"year\">" + (m.getReleaseDate().getYear() + 1900) + "</h3><p class=\"desc\">" + m.getGenre() + "</p><strong><a href=\"http://localhost:8080/movie-webapp-1.00/movie?id=" + m.getId() + "\">" + m.getTitle() + "</a></strong></header></div>");
+                                                                        out.println("<div class=\"movie\"><h3 class=\"year\">" + (m.getReleaseDate().getYear() + 1900) + "</h3><p class=\"desc\">" + m.getGenre() + "</p><strong><a href=\"http://localhost:8080/movie-webapp-1.00/movie?id=" + m.getId() + "\">" + m.getTitle() + "</a></strong></div>");
                                                                 }
                                                                 }
                                                                 %>

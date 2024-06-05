@@ -46,7 +46,8 @@ public class UserLoginServlet extends AbstractDatabaseServlet {
                 session.invalidate();  
             }
         }
-    	req.getRequestDispatcher("jsp/user-login-form.jsp").forward(req, resp);
+        resp.sendRedirect("jsp/user-login-form.jsp");
+    	//req.getRequestDispatcher("jsp/user-login-form.jsp").forward(req, resp);
     }
 	
     @Override
