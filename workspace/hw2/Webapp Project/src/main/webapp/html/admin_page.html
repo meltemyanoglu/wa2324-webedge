@@ -26,8 +26,10 @@
     <div id="form-links" class="form-selector">
         <button onclick="showSection('movieFormSection')">Movie Form</button>
         <button onclick="showSection('personFormSection')">Person Form</button>
+        <button onclick="showSection('awardFormSection')">Award Form</button>
         <button onclick="showSection('modifyMovieSection')">Modify/Delete Movie</button>
         <button onclick="showSection('modifyPersonSection')">Modify/Delete Person</button>
+        <button onclick="showSection('modifyAwardSection')">Modify/Delete Award</button>
     </div>
 
     <section id="movieFormSection">
@@ -85,6 +87,26 @@
         </form>
     </section>
 
+    <section id="awardFormSection">
+        <h2>Create Award Form</h2>
+        <form id="awardForm" method="POST" action="/create-award">
+            <label for="awardMovieID">Movie:</label>
+            <input id="awardMovieID" name="movieID" type="text">
+
+            <label for="awardNameID">Award Name:</label>
+            <input id="awardNameID" name="awardName" type="text">
+
+            <label for="awardYearID">Year:</label>
+            <input id="awardYearID" name="year" type="text">
+
+            <label for="awardCategoryID">Category:</label>
+            <input id="awardCategoryID" name="category" type="text">
+
+            <button type="submit">Submit</button>
+            <button type="reset">Reset the form</button>
+        </form>
+    </section>
+
     <section id="modifyMovieSection">
         <h2>Modify or Delete Movie</h2>
         <form id="fetchMovieForm" method="GET" action="/fetch-movie">
@@ -92,8 +114,7 @@
             <input id="fetchMovieID" name="movieID" type="text">
             <button type="submit">Fetch Movie Details</button>
         </form>
-        <div id="movieDetails">
-        </div>
+        <div id="movieDetails"></div>
         <form id="modifyMovieForm" method="POST" action="/modify-movie" style="display:none;">
             <input id="modifyMovieID" name="movieID" type="hidden">
             <label for="modifyTitleID">Title:</label>
@@ -126,8 +147,7 @@
             <input id="fetchPersonMovieID" name="movieID" type="text">
             <button type="submit">Fetch Persons Details</button>
         </form>
-        <div id="personDetails">
-        </div>
+        <div id="personDetails"></div>
         <form id="modifyPersonForm" method="POST" action="/modify-person" style="display:none;">
             <input id="modifyPersonID" name="personID" type="hidden">
             <label for="modifyPersonNameID">Name:</label>
@@ -156,6 +176,33 @@
         <form id="deletePersonForm" method="POST" action="/delete-person" style="display:none;">
             <input id="deletePersonMovieID" name="movieID" type="hidden">
             <button type="submit">Delete All Persons of this Movie</button>
+        </form>
+    </section>
+
+    <section id="modifyAwardSection">
+        <h2>Modify or Delete Award</h2>
+        <form id="fetchAwardForm" method="GET" action="/fetch-award">
+            <label for="fetchAwardMovieID">Movie ID:</label>
+            <input id="fetchAwardMovieID" name="movieID" type="text">
+            <button type="submit">Fetch Awards</button>
+        </form>
+        <div id="awardDetails"></div>
+        <form id="modifyAwardForm" method="POST" action="/modify-award" style="display:none;">
+            <input id="modifyAwardID" name="awardID" type="hidden">
+            <label for="modifyAwardNameID">Award Name:</label>
+            <input id="modifyAwardNameID" name="awardName" type="text">
+
+            <label for="modifyAwardYearID">Year:</label>
+            <input id="modifyAwardYearID" name="year" type="text">
+
+            <label for="modifyAwardCategoryID">Category:</label>
+            <input id="modifyAwardCategoryID" name="category" type="text">
+
+            <button type="submit">Update Award</button>
+        </form>
+        <form id="deleteAwardForm" method="POST" action="/delete-award" style="display:none;">
+            <input id="deleteAwardID" name="awardID" type="hidden">
+            <button type="submit">Delete Award</button>
         </form>
     </section>
 </main>
@@ -233,16 +280,46 @@
                 document.getElementById('deletePersonMovieID').value = movieID;
             });
     });
-        function logout() {
+
+    document.getElementById('fetchAwardForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+        const movieID = document.getElementById('fetchAwardMovieID').value;
+        fetch(`/fetch-award?movieID=${movieID}`)
+            .then(response => response.json())
+            .then(data => {
+                let awardDetailsHTML = '';
+                data.forEach(award => {
+                    awardDetailsHTML += `
+                        <div>
+                            <p>Award Name: ${award.awardName}</p>
+                            <p>Year: ${award.year}</p>
+                            <p>Category: ${award.category}</p>
+                        </div>
+                    `;
+                });
+                document.getElementById('awardDetails').innerHTML = awardDetailsHTML;
+                document.getElementById('modifyAwardForm').style.display = 'block';
+                document.getElementById('deleteAwardForm').style.display = 'block';
+
+                const award = data[0];
+                document.getElementById('modifyAwardID').value = award.id;
+                document.getElementById('modifyAwardNameID').value = award.awardName;
+                document.getElementById('modifyAwardYearID').value = award.year;
+                document.getElementById('modifyAwardCategoryID').value = award.category;
+                document.getElementById('deleteAwardID').value = award.id;
+            });
+    });
+
+    function logout() {
         // Add your logout logic here, e.g., clearing session storage, redirecting to login page, etc.
         alert('You have been logged out.');
         // For example, to redirect to the login page:
         window.location.href = '/login';
     }
-        document.querySelector('.nav-toggle').addEventListener('click', function() {
+
+    document.querySelector('.nav-toggle').addEventListener('click', function() {
         document.querySelector('.nav-list').classList.toggle('active');
     });
-
 </script>
 </body>
 </html>
