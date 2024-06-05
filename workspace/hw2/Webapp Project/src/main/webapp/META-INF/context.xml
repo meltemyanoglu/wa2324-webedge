@@ -6,7 +6,7 @@
           type="javax.sql.DataSource"
           factory="org.apache.tomcat.jdbc.pool.DataSourceFactory"
           driverClassName="org.postgresql.Driver"
-          url="jdbc:postgresql://localhost:5432/webedge10"
+          url="jdbc:postgresql://localhost:5432/Webedge"
           username="postgres"
           password="ecommesta"
           testOnBorrow="true"
