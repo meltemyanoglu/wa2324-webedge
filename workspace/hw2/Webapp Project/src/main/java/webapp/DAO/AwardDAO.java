@@ -17,15 +17,29 @@ public class AwardDAO extends AbstractDAO<List<Award>> {
     @Override
     protected void doAccess() throws SQLException {
         List<Award> awards = new ArrayList<>();
-        try (PreparedStatement ps = con.prepareStatement("SELECT * FROM awards")) {
-            try (ResultSet rs = ps.executeQuery()) {
+        PreparedStatement ps = null;
+	ResultSet rs = null;
+        try {
+            ps = con.prepareStatement("SELECT awardid, winnername, year, category, genre FROM award limit 10");
+            rs = ps.executeQuery();
                 while (rs.next()) {
-// Assuming rs.getDate("year") returns a java.sql.Date object
-                    Award award = new Award(rs.getInt("id"), 0, 0, rs.getString("name"), new Date(rs.getDate("year").getTime()), "", "");
+                    Award award = new Award(rs.getInt("awardid"),
+                                        0, 0, rs.getString("category"),
+                                        new java.util.Date(rs.getDate("year").getTime()),
+                                        rs.getString("winnername"),
+					rs.getString("genre"));              
                     awards.add(award);
                 }
-            }
-        }
+        } finally {
+			if (rs != null) {
+				rs.close();
+			}
+	
+			if (ps != null) {
+                            ps.close();
+			}
+
+		} 
         outputParam = awards;
     }
 }

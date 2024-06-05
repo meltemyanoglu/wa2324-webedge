@@ -15,6 +15,7 @@ import java.io.IOException;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.List;
+import webapp.resource.Award;
 
 @WebServlet(name = "MainMenuServlet", urlPatterns = "/main-menu")
 public class MainMenuServlet extends AbstractDatabaseServlet {
@@ -28,23 +29,23 @@ public class MainMenuServlet extends AbstractDatabaseServlet {
 
             // Retrieve awards
             AwardDAO awardDAO = new AwardDAO(con);
-            List<webapp.resource.Award> awards = awardDAO.getOutputParam(); // Assuming awardDAO is an instance of AwardDAO
+            List<Award> awards = awardDAO.access().getOutputParam(); // Assuming awardDAO is an instance of AwardDAO
             request.setAttribute("awards", awards);
 
 
 
 
             // Retrieve top-rated movies
-            TopRatedMovieDAO topRatedMovieDAO = new TopRatedMovieDAO(con);
-            List<Movie> topRatedMovies = topRatedMovieDAO.access().getOutputParam();
+            /*TopRatedMovieDAO topRatedMovieDAO = new TopRatedMovieDAO(con);
+            List<Movie> topRatedMovies = topRatedMovieDAO.access().getOutputParam();*/
 
             // Set attributes for JSP rendering
             request.setAttribute("movies", movies);
             request.setAttribute("awards", awards);
-            request.setAttribute("topRatedMovies", topRatedMovies);
+            //request.setAttribute("topRatedMovies", topRatedMovies);
 
             // Forward to main menu JSP
-            request.getRequestDispatcher("/main_menu.jsp").forward(request, response);
+            request.getRequestDispatcher("/main-menu.jsp").forward(request, response);
         } catch (SQLException e) {
             // Handle SQLException
             e.printStackTrace();

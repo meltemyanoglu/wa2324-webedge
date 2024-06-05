@@ -47,12 +47,14 @@ public class UserHomeServlet extends AbstractDatabaseServlet {
         try (Connection con = getConnection()) {
         	HttpSession session = req.getSession();
         	
-            session.getAttribute("email");
-            session.getAttribute("username");
-            session.getAttribute("name");
-            session.getAttribute("surname");
+            String email = (String) session.getAttribute("email");
+            String username = (String) session.getAttribute("username");
+            String name = (String) session.getAttribute("name");
+            String surname = (String) session.getAttribute("surname");
 
         	// Create a new User object
+                //User user = new User(email, name, surname, email, "-1");
+                //test
         	User user = new User("johndoe@gmail.com", "John", "Doe", "johndoe", "12345678");
 
         	// Store the User object in the session
@@ -70,7 +72,7 @@ public class UserHomeServlet extends AbstractDatabaseServlet {
 	        		movielist.add(movie);
 	        	}
         	} else {
-        		System.out.println("the movie list is empty.");
+        		System.out.println("The movie list is empty.");
         	}
         	
         	Connection con3 = getConnection();
