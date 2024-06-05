@@ -1,36 +1,43 @@
 <%@ page contentType="text/html;charset=utf-8" %>
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="utf-8">
-        <title>Add Award Form</title>
-    </head>
-    <body>
-        <h1>Add Award Form</h1>
-        <form method="POST" enctype="application/x-www-form-urlencoded" action="/movie-webapp-1.00/add-award">
-            <label for="awardID">Award ID:</label>
-            <input id="awardID" name="awardId" type="text"/><br/>
-            
-            <label for="movieID">Movie ID:</label>
-            <input id="movieID" name="movieId" type="text"/><br/>
-            
-            <label for="personID">Person ID:</label>
-            <input id="personID" name="personId" type="text"/><br/>
-            
-            <label for="category">Category:</label>
-            <input id="category" name="category" type="text"/><br/><br/>
-                    
-            <label for="year">Year:</label>
-            <input id="year" name="year" type="text"/><br/><br/>
-    
-            <label for="winnername">Winner Name: </label>
-            <input id="winnername" name="winnerName" type="text"/><br/><br/>
-                    
-            <label for="genre">Genre: </label>
-            <input id="genre" name="genre" type="text"/><br/><br/>
-    
-            <button type="submit">Submit</button><br/>
-            <button type="reset">Reset the form</button>
-        </form>
-        </body>
-    </html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Award</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style2.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <ul>
+        <li><a href="homepage.html">Home</a></li>
+        <li><a href="index.html">Awards</a></li>
+        <li><a href="add-award.html">Add Award</a></li>
+        <li><a href="award-details.html">Award Details</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <h1>Add Award</h1>
+    <form id="add-award-form" enctype="application/x-www-form-urlencoded" name="add-award-form" action="/movie-webapp/add-award" method="post">
+      <label for="awardId">Award ID:</label>
+      <input type="number" id="awardId" name="awardId" required>
+      <label for="movieId">Movie ID:</label>
+      <input type="number" id="movieId" name="movieId" required>
+      <label for="personId">Person ID:</label>
+      <input type="number" id="personId" name="personId" required>
+      <label for="category">Category:</label>
+      <input type="text" id="category" name="category" required>
+      <label for="year">Year:</label>
+      <input type="date" id="year" name="year" required>
+      <label for="winnerName">Winner Name:</label>
+      <input type="text" id="winnerName" name="winnerName" required>
+      <label for="genre">Genre:</label>
+      <input type="text" id="genre" name="genre" required>
+      <button type="submit">Add Award</button>
+    </form>
+  </main>
+</body>
+</html>

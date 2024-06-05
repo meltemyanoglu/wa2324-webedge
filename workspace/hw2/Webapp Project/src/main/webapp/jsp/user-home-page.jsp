@@ -27,8 +27,11 @@ webapp.resource.Rates" %>
     <button class="nav-toggle" aria-label="toggle navigation">&#9776;</button>
     <% User user = (User) request.getAttribute("user"); %>
     <ul class="nav-list">
-        <li><a href="/movie-webapp-1.00/main-menu">Movies</a></li>
-        <li><a href="/movie-webapp-1.00/user-home"><%= user.getName() %></a></li>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Movies</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="/movie-webapp/user-home"><%= user.getName() %></a></li>
     </ul>
 </nav>
 
@@ -64,7 +67,7 @@ webapp.resource.Rates" %>
                             <img src="media/aladdin_mini.jpeg" alt="Movie 1">
                         </div>
                         <div class="card-middle">
-                            <div class="card-title"><a href=<%= "http://localhost:8080/movie-webapp-1.00/movie?id=" + movie.getId() %> target="_blank"><%= movie.getTitle() %></a></div>
+                            <div class="card-title"><%= movie.getTitle() %></div>
                             <div class="card-description">Genre: <%= movie.getGenre() %></div>
                             <div class="card-description">Director: <%= movie.getDirector() %></div>
                             <div class="card-description"><a href="<%= movie.getTrailerURL() %>" target="_blank">Trailer</a></div>

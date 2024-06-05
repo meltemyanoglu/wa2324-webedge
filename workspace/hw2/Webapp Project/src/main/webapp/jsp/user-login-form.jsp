@@ -7,43 +7,9 @@
   <title>Movie Showcase</title>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/userhomestyle.css">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js">
-  
-  $(document).ready(function(){
-	  $("#loginform").submit(function(event){
-	    event.preventDefault(); // Prevent default form submission
-
-	    var email = $("#email").val();
-	    var password = $("#password").val();
-
-	    login(email, password);
-	  });
-	});
-
-	function login(email, password) {
-	  $.ajax({
-	    url: "/movie-webapp/user-login",
-	    method: "POST",
-	    data: { email: email, password: password },
-	    dataType: "text",
-	    success: function(data) {
-	      if (data === "success") {
-	    	  sessionStorage.setItem("email", email);
-	        // Login successful - Redirect to user home page (replace with your URL)
-	        window.location.href = "/user-home";
-	      } else {
-	        $("#login-error").text(data); // Display error message
-	      }
-	    },
-	    error: function(jqXHR, textStatus, errorThrown) {
-	      console.error("Error logging in:", textStatus, errorThrown);
-	      $("#login-error").text("An error occurred. Please try again.");
-	    }
-	  });
-	}
-    
-  </script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 </head>
+
 <body>
 <header>
   <div class="header-content">
@@ -71,7 +37,7 @@
 
       <div id="login">
 
-        <form name="loginform" id="loginform" action="/user-login" method="post" >
+        <form name="loginform" id="loginform" enctype="application/x-www-form-urlencoded" action="" method="post" >
 
           <div class="field-wrap">
             <input type="text" name="email" id="email" required autocomplete="off" placeholder="Email Address*"/>
@@ -90,20 +56,72 @@
       </div>
 
     </div><!-- tab-content -->
+    <div id="login-error" class="error-message"></div>
   </div> <!-- /form -->
-  
-
-  
   
 </main>
 </body>
 <footer>
   <p>&copy; 2024 Movie Database. All rights reserved.</p>
 </footer>
+
 <script>
   document.querySelector('.nav-toggle').addEventListener('click', () => {
     document.querySelector('.nav-list').classList.toggle('expanded');
   });
 </script>
+
+<script>
+  $(document).ready(function(){
+    $("#loginform").submit(function(event){
+      event.preventDefault(); 
+
+      var email = $("#email").val();
+      var password = $("#password").val();
+
+      if (!email || !password) {
+        $("#login-error").text("Email and password cannot be null.");
+        return;
+      }
+
+      if (!validateEmail(email)) {
+        $("#login-error").text("Please enter a valid email address.");
+        return;
+      }
+
+      login(email, password);
+    });
+  });
+
+  function validateEmail(email) {
+    var re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(email);
+  }
+
+  function login(email, password) {
+	  $.ajax({
+	    url: "/movie-webapp/user-login",
+	    method: "POST",
+	    contentType: "application/json",
+	    data: JSON.stringify({ email: email, password: password }),
+	    dataType: "json",
+	    success: function(response) {
+	      if (response.data === "success") {
+	        sessionStorage.setItem("email", email);
+	        console.log("geldi");
+	        window.location.href = "/movie-webapp/user-home";
+	      } else {
+	        $("#login-error").text(response.data);
+	      }
+	    },
+	    error: function(jqXHR, textStatus, errorThrown) {
+	      console.error("An error occurred during login: ", textStatus, errorThrown);
+	      $("#login-error").text("An error occurred. Please try again.");
+	    }
+	  });
+	}
+</script>
+
+
 </body>
 </html>
