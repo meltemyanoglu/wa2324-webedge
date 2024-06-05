@@ -6,7 +6,8 @@ webapp.resource.User, webapp.DAO.GetMovieByIdDAO, java.sql.Connection,
 webapp.resource.Rates" %>
 <%@ page import="java.sql.*" %>
 <%@ page import="java.util.List"%>
-    
+<%@ page import="java.lang.String"%>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -61,7 +62,7 @@ webapp.resource.Rates" %>
 				<div class="card">
                     <div class="card-row">
                         <div class="card-left">
-                            <img src="media/aladdin_mini.jpeg" alt="Movie 1">
+                            <img src=<%="https://img.youtube.com/vi/" + movie.getTrailerURL().substring(movie.getTrailerURL().indexOf("?v=") + 3) + "/0.jpg" %> alt="Movie 1">
                         </div>
                         <div class="card-middle">
                             <div class="card-title"><a href=<%= "http://localhost:8080/movie-webapp-1.00/movie?id=" + movie.getId() %>><%= movie.getTitle() %></a></div>

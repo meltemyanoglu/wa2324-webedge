@@ -46,14 +46,14 @@ public class UserHomeServlet extends AbstractDatabaseServlet {
         List<Movie> movielist = new ArrayList<>();
         List<Rates> rateslist = new ArrayList<>();
         List<Movie> ratedMovieList = new ArrayList<>();
-        Map<Movie, String> movieImageMap = new HashMap<>();
+        //Map<Movie, String> movieImageMap = new HashMap<>();
         
         try (Connection con = getConnection()) {
             HttpSession session = req.getSession();
             
             if (session.getAttribute("user") != null) {
-                User user = (User) session.getAttribute("user");
-                //User user = new User("johndoe@gmail.com", "John", "Doe", "johndoe", "12345678");
+                //User user = (User) session.getAttribute("user");
+                User user = new User("johndoe@gmail.com", "John", "Doe", "johndoe", "12345678");
 
                 GetWatchlistByUserEmailDAO userWatchlistDAO = new GetWatchlistByUserEmailDAO(con, user);
                 Integer[] userMovies = userWatchlistDAO.access().getOutputParam();
@@ -64,8 +64,8 @@ public class UserHomeServlet extends AbstractDatabaseServlet {
                         GetMovieByIdDAO movieDAO = new GetMovieByIdDAO(con2, movieId);
                         Movie movie = movieDAO.access().getOutputParam();
                         movielist.add(movie);
-                        String imageUrl = fetchOpenGraphImageUrl(movie.getTrailerURL());
-                        movieImageMap.put(movie, imageUrl);
+                        //String imageUrl = "https://img.youtube.com/vi/" + movie.getTrailerURL().substring(movie.getTrailerURL().indexOf("?v=") + 3) + "/0.jpg"; //fetchOpenGraphImageUrl(movie.getTrailerURL());
+                        //movieImageMap.put(movie, imageUrl);
                     }
                 } else {
                     System.out.println("The movie list is empty.");
@@ -85,7 +85,7 @@ public class UserHomeServlet extends AbstractDatabaseServlet {
                 session.setAttribute("userWatchlist", movielist);
                 session.setAttribute("userRatings", rateslist);
                 session.setAttribute("userRatedMovies", ratedMovieList);
-                session.setAttribute("movieImageMap", movieImageMap);
+                //session.setAttribute("movieImageMap", movieImageMap);
                 
                 req.getRequestDispatcher("jsp/user-home-page.jsp").forward(req, resp);
             } else {
@@ -107,7 +107,7 @@ public class UserHomeServlet extends AbstractDatabaseServlet {
         resp.sendRedirect("jsp/user-home-page.jsp");
     }
     
-    private String fetchOpenGraphImageUrl(String videoUrl) {
+    /*private String fetchOpenGraphImageUrl(String videoUrl) {
         try {
             Document doc = Jsoup.connect(videoUrl).get();
             Element ogImage = doc.select("meta[property=og:image]").first();
@@ -122,5 +122,5 @@ public class UserHomeServlet extends AbstractDatabaseServlet {
             e.printStackTrace();
             return null;
         }
-    }
+    }*/
 }
