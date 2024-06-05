@@ -259,3 +259,11 @@ body {
     align-items: center;
     min-height: 100vh;
 }
+
+a:link {
+  color: white;
+}
+
+a:visited {
+  color: white;
+}

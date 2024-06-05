@@ -416,6 +416,14 @@ input:not(:placeholder-shown) + .placeholder-text {
     display: flex;
 }
 
+a:link {
+  color: white;
+}
+
+a:visited {
+  color: white;
+}
+
 @media (min-width: 1000px) {
     .container {
         flex-direction: row;
