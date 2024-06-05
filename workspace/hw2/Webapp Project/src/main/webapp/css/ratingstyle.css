@@ -169,3 +169,11 @@ nav {
     text-align: center;
     margin-top: 10px;
 }
+footer {
+    width: 100%;
+    background: #2c2c2c;
+    color: #fff;
+    padding: 1em 0;
+    text-align: center;
+    box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.1);
+}
