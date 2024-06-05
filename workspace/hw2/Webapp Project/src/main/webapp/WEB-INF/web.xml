@@ -13,6 +13,43 @@
     <url-pattern>/faces/*</url-pattern>
   </servlet-mapping>
 
+   
+  <servlet>
+    <servlet-name>addAwardServlet</servlet-name>
+    <servlet-class>webapp.servlet.AddAwardServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>addAwardServlet</servlet-name>
+    <url-pattern>/add-award</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <servlet-name>RegisterUser</servlet-name>
+    <servlet-class>webapp.servlet.RegisterUserServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>RegisterUser</servlet-name>
+    <url-pattern>/register-user</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <servlet-name>UserLogin</servlet-name>
+    <servlet-class>webapp.servlet.UserLoginServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UserLogin</servlet-name>
+    <url-pattern>/user-login</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <servlet-name>UserHomePage</servlet-name>
+    <servlet-class>webapp.servlet.UserHomeServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UserHomePage</servlet-name>
+    <url-pattern>/user-home</url-pattern>
+  </servlet-mapping>
+  
   
   <servlet>
     <servlet-name>RestManagerServlet</servlet-name>
