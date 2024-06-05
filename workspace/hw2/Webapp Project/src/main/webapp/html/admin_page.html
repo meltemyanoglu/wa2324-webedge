@@ -19,6 +19,7 @@
         <li><a href="MoviePage.html">Movies</a></li>
         <li><a href="homepage.html">About</a></li>
         <li><a href="#">Contact</a></li>
+        <li><button class="logout-button" onclick="logout()">Logout</button></li>
     </ul>
 </nav>
 <main>
@@ -232,6 +233,16 @@
                 document.getElementById('deletePersonMovieID').value = movieID;
             });
     });
+        function logout() {
+        // Add your logout logic here, e.g., clearing session storage, redirecting to login page, etc.
+        alert('You have been logged out.');
+        // For example, to redirect to the login page:
+        window.location.href = '/login';
+    }
+        document.querySelector('.nav-toggle').addEventListener('click', function() {
+        document.querySelector('.nav-list').classList.toggle('active');
+    });
+
 </script>
 </body>
 </html>
