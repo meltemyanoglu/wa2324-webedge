@@ -1,8 +1,5 @@
 # WebEdge Project
-Movie Webapp is a movie application, including user interactions and member relationships. The developed website enables users to personalize their interface, add preferred movies, access information about actors and directors, and explore a catalog of popular films. 
-
-## Project Overview
-This project, named WebEdge, appears to be a web application with various features and functionalities. This project is developed using HTML, CSS, JavaScript (Frontend) , Java (Backend) and Postgres database. Also it includes  documentation in LaTeX format.
+Movie Webapp is a movie application, including user interactions and member relationships. The developed website enables users to personalize their interface, add preferred movies, access information about actors and directors, and explore a catalog of popular films. This project is developed using HTML, CSS, JavaScript (Frontend) , Java (Backend) and Postgres database. Also it includes  documentation in LaTeX format.
 
 ## Prerequisites
 - Java Runtime Environment (JRE)
@@ -28,32 +25,32 @@ The project has the following main directories:
 
 C:.
 ├───.idea
-├─── metadata
+├───metadata
 ├───.settings
-├─── bin
-└─── src
-    ├─── main
-    │   ├─── database
-    │   └─── java
-    │   │   └─── webapp
-    │   │       ├─── DAO
-    │   │       ├─── resource
-    │   │       ├─── rest
-    │   │       ├─── servlet
-    │   │       ├─── utils
-    │   ├─── resources
-    │   └─── webapp
-    │   │   ├─── html
-    │   │   ├─── css
-    │   │   ├─── jsp    
-    │   │   ├─── js  
-    │   │   ├─── META-INF
-    │   │   ├─── WEB-INF
-└─── target
-└───.classpath
-└───.project
-└─── nb-configuration.xml
-└─── pom.xml
+├───bin
+├───src
+│   ├───main
+│   │   ├───database
+│   │   ├───java
+│   │   │   └───webapp
+│   │   │       ├───DAO
+│   │   │       ├───resource
+│   │   │       ├───rest
+│   │   │       ├───servlet
+│   │   │       ├───utils
+│   │   ├───resources
+│   │   └───webapp
+│   │       ├───html
+│   │       ├───css
+│   │       ├───jsp
+│   │       ├───js
+│   │       ├───META-INF
+│   │       └───WEB-INF
+├───target
+├───.classpath
+├───.project
+└───nb-configuration.xml
+└───pom.xml
 
 ### Detailed Directory Description
 
