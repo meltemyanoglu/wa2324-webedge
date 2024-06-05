@@ -53,6 +53,7 @@ public class UserHomeServlet extends AbstractDatabaseServlet {
             
             if (session.getAttribute("user") != null) {
                 User user = (User) session.getAttribute("user");
+                //User user = new User("johndoe@gmail.com", "John", "Doe", "johndoe", "12345678");
 
                 GetWatchlistByUserEmailDAO userWatchlistDAO = new GetWatchlistByUserEmailDAO(con, user);
                 Integer[] userMovies = userWatchlistDAO.access().getOutputParam();
@@ -81,10 +82,10 @@ public class UserHomeServlet extends AbstractDatabaseServlet {
                     ratedMovieList.add(movie);
                 }
 
-                req.setAttribute("userWatchlist", movielist);
-                req.setAttribute("userRatings", rateslist);
-                req.setAttribute("userRatedMovies", ratedMovieList);
-                req.setAttribute("movieImageMap", movieImageMap);
+                session.setAttribute("userWatchlist", movielist);
+                session.setAttribute("userRatings", rateslist);
+                session.setAttribute("userRatedMovies", ratedMovieList);
+                session.setAttribute("movieImageMap", movieImageMap);
                 
                 req.getRequestDispatcher("jsp/user-home-page.jsp").forward(req, resp);
             } else {

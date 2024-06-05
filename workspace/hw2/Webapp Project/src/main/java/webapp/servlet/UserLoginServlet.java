@@ -53,11 +53,11 @@ public class UserLoginServlet extends AbstractDatabaseServlet {
     public void doPost(HttpServletRequest req, HttpServletResponse res) throws IOException, ServletException {
 
         // request parameters
-        //String email = req.getParameter("email");
-       // String password = req.getParameter("password");
+        String email = req.getParameter("email");
+        String password = req.getParameter("password");
         
      // Retrieve request parameters
-        StringBuilder sb = new StringBuilder();
+        /*StringBuilder sb = new StringBuilder();
         BufferedReader reader = req.getReader();
         try {
             String line;
@@ -70,7 +70,7 @@ public class UserLoginServlet extends AbstractDatabaseServlet {
 
         JSONObject jsonObject = new JSONObject(sb.toString());
         String email = jsonObject.getString("email");
-        String password = jsonObject.getString("password");
+        String password = jsonObject.getString("password");*/
 
         // model
         ErrorCode ec = null;
@@ -110,14 +110,8 @@ public class UserLoginServlet extends AbstractDatabaseServlet {
                 m = new Message(true, "everything works");
 
                 res.setStatus(HttpServletResponse.SC_OK);
-                res.setContentType("application/json");
-
-                JSONObject jsonObject1 = new JSONObject();
-                jsonObject1.put("data", "success");
-
-                PrintWriter writer = res.getWriter();
-                writer.write(jsonObject1.toString());
-                writer.flush();
+                
+                res.sendRedirect("/movie-webapp-1.00/user-home");
                 
             } else {
                 res.setStatus(ec.getHTTPCode());

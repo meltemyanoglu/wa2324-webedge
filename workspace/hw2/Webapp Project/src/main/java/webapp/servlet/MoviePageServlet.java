@@ -33,7 +33,7 @@ public class MoviePageServlet extends AbstractDatabaseServlet {
             req.setAttribute("releaseDate", movie.getReleaseDate());
             req.setAttribute("genre", movie.getGenre());
 
-            req.getRequestDispatcher("/movie.jsp").forward(req, res); // Forward to JSP page
+            req.getRequestDispatcher("/jsp/movie.jsp").forward(req, res); // Forward to JSP page
         } catch (NumberFormatException | SQLException ex) {
             // Handle exceptions
             req.setAttribute("error", ex.getMessage());

@@ -25,13 +25,10 @@ webapp.resource.Rates" %>
 </header>
 <nav>
     <button class="nav-toggle" aria-label="toggle navigation">&#9776;</button>
-    <% User user = (User) request.getAttribute("user"); %>
+    <% User user = (User) session.getAttribute("user"); %>
     <ul class="nav-list">
-        <li><a href="#">Home</a></li>
-        <li><a href="#">Movies</a></li>
-        <li><a href="#">About</a></li>
-        <li><a href="#">Contact</a></li>
-        <li><a href="/movie-webapp/user-home"><%= user.getName() %></a></li>
+        <li><a href="/movie-webapp-1.00/main-menu">Movies</a></li>
+        <li><a href="/movie-webapp-1.00/user-home"><%= user.getName() %></a></li>
     </ul>
 </nav>
 
@@ -55,7 +52,7 @@ webapp.resource.Rates" %>
 		       <ul>
 		        <% 
 		        
-		        List<Movie> userMovies = (List<Movie>) request.getAttribute("userWatchlist");
+		        List<Movie> userMovies = (List<Movie>) session.getAttribute("userWatchlist");
 
 		        if (userMovies != null) {
 		            for (Movie movie : userMovies) {
@@ -67,7 +64,7 @@ webapp.resource.Rates" %>
                             <img src="media/aladdin_mini.jpeg" alt="Movie 1">
                         </div>
                         <div class="card-middle">
-                            <div class="card-title"><%= movie.getTitle() %></div>
+                            <div class="card-title"><a href=<%= "http://localhost:8080/movie-webapp-1.00/movie?id=" + movie.getId() %>><%= movie.getTitle() %></a></div>
                             <div class="card-description">Genre: <%= movie.getGenre() %></div>
                             <div class="card-description">Director: <%= movie.getDirector() %></div>
                             <div class="card-description"><a href="<%= movie.getTrailerURL() %>" target="_blank">Trailer</a></div>
@@ -92,8 +89,8 @@ webapp.resource.Rates" %>
             <div class="column-title">Your Reviews<br>
             
             <%
-            	List<Rates> userRatings = (List<Rates>) request.getAttribute("userRatings");
-		        List<Movie> userRatedMovies = (List<Movie>) request.getAttribute("userRatedMovies");
+            	List<Rates> userRatings = (List<Rates>) session.getAttribute("userRatings");
+		        List<Movie> userRatedMovies = (List<Movie>) session.getAttribute("userRatedMovies");
 		        
 		        if (userRatings != null) {
 		            for (Movie movies2 : userRatedMovies) {	
