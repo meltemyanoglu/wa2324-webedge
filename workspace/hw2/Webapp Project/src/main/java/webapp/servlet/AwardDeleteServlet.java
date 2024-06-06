@@ -1,36 +1,84 @@
 package webapp.servlet;
 
+import webapp.DAO.GetPersonByIdDAO;
+import webapp.DAO.DeletePersonDAO;
+import webapp.resource.Award;
+import webapp.resource.Message;
+import webapp.utils.ErrorCode;
+
 import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpSession;
 import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+
+import org.apache.logging.log4j.message.StringFormattedMessage;
+
 import java.io.IOException;
 import java.io.PrintWriter;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-//import webapp.util.DatabaseConnection;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.sql.SQLException;
+import java.util.List;
+import java.util.*;
 
-@WebServlet(name = "AwardDeleteServlet", urlPatterns ="/award-delete")
+import org.json.JSONObject;
+import webapp.DAO.DeleteAwardDAO;
+import webapp.DAO.DeleteMovieDAO;
+import webapp.DAO.GetAwardByIdDAO;
+import webapp.DAO.GetMovieByIdDAO;
+import static webapp.servlet.AbstractDatabaseServlet.LOGGER;
+
+@WebServlet(name = "awarddeleteservlet", urlPatterns = "/award-delete")
 public class AwardDeleteServlet extends AbstractDatabaseServlet {
-    @Override
-    protected void doDelete(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
-        String pathInfo = req.getPathInfo();
-        int awardId = Integer.parseInt(pathInfo.substring(1));
-        boolean success = false;
+	
+	public void doPost (HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
 
-        try (Connection con = getConnection()) {
-            PreparedStatement statement = con.prepareStatement("DELETE FROM awards WHERE awardId = ?"); 
-            statement.setInt(1, awardId);
-            int rowsAffected = statement.executeUpdate();
-            success = rowsAffected > 0;
-        } catch (Exception e) {
-            e.printStackTrace();
+		ErrorCode ec = null;
+		Message m = null;
+                boolean iserror = true;
+		
+		try {
+                Integer id = Integer.parseInt(req.getParameter("id"));
+            
+			if (id == null || id < 1) {
+                    ec = ErrorCode.WRONG_FORMAT;
+                    m = new Message(true, "wrong id");
+            }
+            else {
+                Award aw = new GetAwardByIdDAO(getConnection(), id).access().getOutputParam();
+                Award delAward = new DeleteAwardDAO(getConnection(), aw).access().getOutputParam();
+                
+                if (delAward != null) {
+                    res.setStatus(HttpServletResponse.SC_OK);
+                    res.setContentType("application/json");
+                    iserror = false;
+                    m = new Message(false, "Award with id = " + id + " was succesfully deleted");
+                    res.getWriter().write(new JSONObject().put("success", "award removed").toString());
+                } else {
+                	ec = ErrorCode.NOT_FOUND;
+                	m = new Message(true, "Award not found");
+                }
+            }
+			
+        } catch (IOException | SQLException e){
+        	ec = ErrorCode.INTERNAL_ERROR;
+        	m = new Message ("Cannot find the award: unexpected error while accessing the database. " + "E200: " + e.getMessage());
+			LOGGER.error("Cannot find the award: unexpected error while accessing the database.", e);
+	
         }
+                if (!iserror){
+                HttpSession session = req.getSession();
 
-        res.setContentType("application/json");
-        PrintWriter out = res.getWriter();
-        out.print("{\"success\":" + success + "}");
-        out.flush();
-    }
+                // insert in the session the email an the role
+                session.setAttribute("message", m);
+                req.getRequestDispatcher("/jsp/person-deleted.jsp").forward(req, res);
+                } else {
+                    res.setStatus(ec.getHTTPCode());
+                    req.setAttribute("message", m);
+                }
+
+	}
+
 }

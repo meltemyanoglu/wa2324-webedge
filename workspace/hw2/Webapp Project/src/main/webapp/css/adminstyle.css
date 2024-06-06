@@ -339,6 +339,16 @@ button.delete {
     border-radius: 4px;
 }
 
+/* Styles for Modify or Delete Person Section */
+#modifyAwardSection {
+    margin-top: 2rem;
+}
+
+#modifyAwardSection h2 {
+    text-align: center;
+    color: white;
+}
+
 /* Additional Styles for Forms */
 input[type="text"], input[type="url"], input[type="date"], textarea, select {
     background-color: #f9f9f9;
