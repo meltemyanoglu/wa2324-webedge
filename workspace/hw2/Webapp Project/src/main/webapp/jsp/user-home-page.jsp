@@ -85,6 +85,7 @@ webapp.resource.Rates" %>
 		    	</ul>
                 
             </div>
+                        <div><a href="/movie-webapp-1.00/jsp/create-watchlist.jsp">Create new watchlist!</a></div>
         </div>
 
         <div class="column right">
@@ -121,7 +122,6 @@ webapp.resource.Rates" %>
             </div>
         </div>
     </div>
-
 
 </main>
 </body>

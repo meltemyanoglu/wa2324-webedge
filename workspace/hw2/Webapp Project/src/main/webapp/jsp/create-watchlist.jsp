@@ -38,15 +38,13 @@
             <div id="login">
 
                 <form action="/movie-webapp-1.00/create-watchlist" method="post">
-                     <input type="hidden" id="useremail" name="useremail" value="test@test.com">
+                     <input type="hidden" id="watchlist_name" name="watchlist_name" value="test@test.com">
 
-                    <div class="top-row">
                         <div class="field-wrap">
-                            <label for="title">
-                                Movies' Numbers<span class="req">*</span>
+                            <label for="ids">
+                                Movies' Ids<span class="req">*</span>
                             </label>
-                            <input type="text" name="title" required autocomplete="off" />
-                        </div>
+                            <input type="text" name="ids" required autocomplete="off" />
 
                     <button type="submit" id="sign-up" class="button button-block"/>Submit</button>
 

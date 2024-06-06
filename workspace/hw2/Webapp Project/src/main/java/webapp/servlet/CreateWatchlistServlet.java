@@ -10,6 +10,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import webapp.DAO.CreateWatchlistDAO;
 import webapp.resource.Movie;
 import webapp.resource.WatchList;
@@ -23,25 +24,24 @@ import java.util.List;
  * 
  * @author Meltem Yanoglu
  */
-@WebServlet("/createwatchlistservlet") 
+@WebServlet("/create-watchlist") 
 public final class CreateWatchlistServlet extends AbstractDatabaseServlet {
 
     public void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
 
         // Request parameters 
         String watchlistName = req.getParameter("watchlist_name");
-        List<String> movieIds = getMovieIdsFromRequest(req); // Assuming movie IDs are sent as strings
+        List<Integer> movieIds = getMovieIdsFromRequest(req); // Assuming movie IDs are sent as strings
 
         // Model
         WatchList watchlist = null;
         String message = null;
 
         try {
-            // Create a list of Movie objects (modify based on your logic)
-            List<Movie> movies = getMoviesFromRequest(movieIds); // Implement logic to retrieve Movie objects
+            // Create a list of Movie objects (modify based on your logic
 
             // Create a new watchlist object
-            watchlist = new WatchList(0, watchlistName, movies);
+            watchlist = new WatchList(0, watchlistName, movieIds);
 
             // Creates a new DAO object and stores the watchlist
             new CreateWatchlistDAO(getConnection(), watchlist).access();
@@ -59,54 +59,28 @@ public final class CreateWatchlistServlet extends AbstractDatabaseServlet {
 
             LOGGER.error("Failed to submit watchlist: invalid movie ID format.", ex);
         } finally {
-            // Sending response
-            sendResponse(res, message);
         }
+        
+        HttpSession session = req.getSession();
+        session.setAttribute("message", message);
+        req.getRequestDispatcher("/jsp/watchlist-created.jsp").forward(req, res);
     }
 
-    private List<Movie> getMoviesFromRequest(List<String> movieIds) throws NumberFormatException {
-        // Implement logic to retrieve Movie objects based on movie IDs
-        // You can potentially use a DAO to fetch movies by ID from the database
-        List<Movie> movies = new ArrayList<>();
-        // ... (logic to get Movie objects based on movieIds)
-        return movies;
-    }
-
-    private List<String> getMovieIdsFromRequest(HttpServletRequest req) {
+    private List<Integer> getMovieIdsFromRequest(HttpServletRequest req) {
         // Implement logic to extract movie IDs from the request
         // You can iterate through request parameters or use a specific format for movie IDs
-        List<String> movieIds = new ArrayList<>();
+        List<Integer> movieIds = new ArrayList<>();
+        String moviesString = req.getParameter("ids");
+        while (moviesString.indexOf(",") != -1){
+            String newMovie = moviesString.substring(0, moviesString.indexOf(","));
+            movieIds.add(Integer.valueOf(newMovie));
+            moviesString = moviesString.substring(moviesString.indexOf(",") + 2);
+        }
+        movieIds.add(Integer.valueOf(moviesString));
+        
         // ... (logic to extract movie IDs from the request)
         return movieIds;
     }
-
-    private void sendResponse(HttpServletResponse res, String message) throws IOException {
-        // set the MIME media type of the response
-        res.setContentType("text/html; charset=utf-8");
-
-        // get a stream to write the response
-        PrintWriter out = res.getWriter();
-    
-    // write the HTML page
-    out.printf("<!DOCTYPE html>%n");
-    out.printf("<html lang=\"en\">%n");
-    out.printf("<head>%n");
-    out.printf("<meta charset=\"utf-8\">%n");
-    out.printf("<title>Submit Watchlist</title>%n");
-    out.printf("</head>%n");
-    out.printf("<body>%n");
-    out.printf("<h1>Submit Watchlist</h1>%n");
-    out.printf("<hr/>%n");
-    out.printf("<p>%s</p>%n", message);
-    out.printf("</body>%n");
-    out.printf("</html>%n");
-
-    // flush the output stream buffer
-    out.flush();
-
-    // close the output stream
-    out.close();
-  }
 
 }
 

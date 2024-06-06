@@ -6,14 +6,14 @@ import java.util.List;
 public class WatchList {
     private int id;
     private String name;
-    private List<Movie> movies;
+    private List<Integer> movies;
 
     public WatchList(String name) {
         this.name = name;
         this.movies = new ArrayList<>();
     }
 
-    public WatchList(int id2, String name2, List<Movie> movies2) {
+    public WatchList(int id2, String name2, List<Integer> movies2) {
     	this.id = id2;
         this.name = name2;
         this.movies = movies2;
@@ -36,21 +36,21 @@ public class WatchList {
         this.name = name;
     }
 
-    public List<Movie> getMovies() {
+    public List<Integer> getMovies() {
         return movies;
     }
 
-    public void setMovies(List<Movie> movies) {
+    public void setMovies(List<Integer> movies) {
         this.movies = movies;
     }
 
     // Method to add a movie to the watchlist
-    public void addMovie(Movie movie) {
+    public void addMovie(Integer movie) {
         movies.add(movie);
     }
 
     // Method to remove a movie from the watchlist
-    public void removeMovie(Movie movie) {
+    public void removeMovie(Integer movie) {
         movies.remove(movie);
     }
 
