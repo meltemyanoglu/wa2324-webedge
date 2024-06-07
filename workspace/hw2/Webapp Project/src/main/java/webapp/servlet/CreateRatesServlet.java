@@ -16,7 +16,7 @@ import java.sql.Connection;
 import java.sql.SQLException;
 
 @WebServlet(name = "CreateRatesServlet", urlPatterns = "/createrates")
-public class CreateRatesServlet extends HttpServlet {
+public class CreateRatesServlet extends AbstractDatabaseServlet {
     private static final long serialVersionUID = 1L;
     private static final Logger LOGGER = LogManager.getLogger(CreateRatesServlet.class);
 
@@ -27,7 +27,7 @@ public class CreateRatesServlet extends HttpServlet {
         String review = request.getParameter("review");
 
         boolean errorFlag = false;
-
+        String msg = "";
         try {
             int movieId = Integer.parseInt(movieIdStr);
             int score = Integer.parseInt(scoreStr);
@@ -39,18 +39,20 @@ public class CreateRatesServlet extends HttpServlet {
             LOGGER.info("Data received: User Email: {}, Movie ID: {}, Score: {}, Review: {}", userEmail, movieId, score, review);
 
             // Call DAO to save the rating
-            Connection con = getConnection();
-            CreateRatesDAO createRatesDAO = new CreateRatesDAO(con, rates);
+            new CreateRatesDAO(getConnection(), rates).access();
             //createRatesDAO.doAccess();
 
         } catch (NumberFormatException e) {
             errorFlag = true;
+            msg = e.toString();
             LOGGER.error("Invalid number format for movieId or score: ", e);
         } catch (SQLException e) {
             errorFlag = true;
+            msg = e.getSQLState();
             LOGGER.error("SQL error while processing the rating: ", e);
         } catch (Exception e) {
             errorFlag = true;
+            msg = e.toString();
             LOGGER.error("Unexpected error while processing the rating: ", e);
         }
 
@@ -64,10 +66,5 @@ public class CreateRatesServlet extends HttpServlet {
 
 
         response.sendRedirect(request.getContextPath() + "/jsp/create-rates-form.jsp");
-    }
-
- 
-    private Connection getConnection() throws SQLException {
-        return ((AbstractDatabaseServlet) this.getServletContext().getAttribute("DB_CONNECTION")).getConnection();
     }
 }

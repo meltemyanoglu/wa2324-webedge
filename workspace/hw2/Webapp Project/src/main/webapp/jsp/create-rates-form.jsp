@@ -10,8 +10,24 @@
 <head>
 	<meta charset="UTF-8">
 	<title>Rating Confirmation</title>
+        <link rel="stylesheet" href="../css/style2.css">
 </head>
 <body>
+<body>
+<header>
+    <div class="header-content">
+        <h1>Rate a Movie</h1>
+        <p>We value your feedback!</p>
+    </div>
+</header>
+<nav>
+    <button class="nav-toggle" aria-label="toggle navigation">&#9776;</button>
+    <ul class="nav-list">
+        <li><a href="/movie-webapp-1.00/user-home"><%= user.getName() %></a></li>
+        <li><a href="/movie-webapp-1.00/main-menu">Movies</a></li>
+        <li><a href="/movie-webapp-1.00/user-login?query=logout">Logout</a></li>
+    </ul>
+</nav>
 <h1>Rating Confirmation</h1>
 <%
 
@@ -22,18 +38,16 @@
 	Boolean errorFlag = (Boolean) session.getAttribute("errorFlag");
 %>
 
-<c:choose>
-	<c:when test="${errorFlag != null && errorFlag}">
-		<p>There was an error processing your rating. Please try again.</p>
-	</c:when>
-	<c:otherwise>
-		<p>Thank you, <%= userEmail %>! Your rating has been submitted successfully.</p>
+<%
+    if (errorFlag == true) {
+    out.println("<p>There was an error processing your rating. Please try again.</p>");
+    } else { %>
+        <p>Thank you, <%= userEmail %>! Your rating has been submitted successfully.</p>
 		<p>Movie ID: <%= movieId %></p>
 		<p>Score: <%= score %></p>
 		<p>Review: <%= review %></p>
-	</c:otherwise>
-</c:choose>
+    <% }
+    %>
 
-<a href="<%= request.getContextPath() %>/index.jsp">Go back to home page</a>
 </body>
 </html>

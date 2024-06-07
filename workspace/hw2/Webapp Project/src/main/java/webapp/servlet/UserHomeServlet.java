@@ -42,6 +42,13 @@ public class UserHomeServlet extends AbstractDatabaseServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        HttpSession session = req.getSession();
+        if (session.getAttribute("usertype") == "admin"){
+
+            resp.setStatus(HttpServletResponse.SC_FORBIDDEN);
+                
+            resp.sendRedirect("/movie-webapp-1.00/admin-page");
+        } else {
         
         List<Movie> movielist = new ArrayList<>();
         List<Rates> rateslist = new ArrayList<>();
@@ -49,7 +56,6 @@ public class UserHomeServlet extends AbstractDatabaseServlet {
         //Map<Movie, String> movieImageMap = new HashMap<>();
         
         try (Connection con = getConnection()) {
-            HttpSession session = req.getSession();
             
             if (session.getAttribute("user") != null) {
                 //User user = (User) session.getAttribute("user");
@@ -94,9 +100,10 @@ public class UserHomeServlet extends AbstractDatabaseServlet {
         } catch (SQLException e) {
             e.printStackTrace();
         }
+       }
     } 
 
-    @Override
+    /*@Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         HttpSession session = req.getSession();
         User user = (User) session.getAttribute("user");
@@ -105,7 +112,7 @@ public class UserHomeServlet extends AbstractDatabaseServlet {
         user.addToWatchlist(movie);
 
         resp.sendRedirect("jsp/user-home-page.jsp");
-    }
+    }*/
     
     /*private String fetchOpenGraphImageUrl(String videoUrl) {
         try {

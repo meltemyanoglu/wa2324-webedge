@@ -3,8 +3,15 @@
     Created on : Jun 6, 2024, 9:57:51 AM
     Author     : vladislavtihonov
 --%>
-
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@page import="java.sql.Connection"%>
+<%@page import="webapp.DAO.GetMovieByIdDAO"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="webapp.resource.WatchList, webapp.resource.Movie, 
+webapp.resource.User, webapp.DAO.GetMovieByIdDAO, java.sql.Connection, 
+webapp.resource.Rates" %>
+<%@ page import="java.sql.*" %>
+<%@ page import="java.util.List"%>
+<%@ page import="java.lang.String"%>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,7 +19,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Panel</title>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/adminstyle.css">
+    <link rel="stylesheet" href="css/adminstyle.css">
 </head>
 <body>
 <header>
@@ -21,10 +28,11 @@
 
 <nav>
     <button class="nav-toggle" aria-label="toggle navigation">&#9776;</button>
+    <% User user = (User) session.getAttribute("user"); %>
     <ul class="nav-list">
-        <li><a href="homepage2.html">Home</a></li>
-        <li><a href="MoviePage.html">Movies</a></li>
-        <li><button class="logout-button" onclick="logout()">Logout</button></li>
+        <li><a href="/movie-webapp-1.00/admin-page"><%= user.getName() %></a></li>
+        <li><a href="/movie-webapp-1.00/main-menu">Movies</a></li>
+        <li><a href="/movie-webapp-1.00/user-login?query=logout">Logout</a></li>
     </ul>
 </nav>
 <main>

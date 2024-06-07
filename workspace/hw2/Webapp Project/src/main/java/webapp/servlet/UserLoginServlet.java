@@ -46,7 +46,7 @@ public class UserLoginServlet extends AbstractDatabaseServlet {
                 session.invalidate();  
             }
         }
-        resp.sendRedirect("jsp/user-login-form.jsp");
+        resp.sendRedirect("html/loginpage.html");
     	//req.getRequestDispatcher("jsp/user-login-form.jsp").forward(req, resp);
     }
 	
@@ -56,6 +56,7 @@ public class UserLoginServlet extends AbstractDatabaseServlet {
         // request parameters
         String email = req.getParameter("email");
         String password = req.getParameter("password");
+        String emailEnd = email.substring(email.indexOf("@")+1);
         
      // Retrieve request parameters
         /*StringBuilder sb = new StringBuilder();
@@ -107,12 +108,21 @@ public class UserLoginServlet extends AbstractDatabaseServlet {
             if (loggable) {
                 HttpSession session = req.getSession();
                 session.setAttribute("user", u);
+                if ("moviedb.com".equals(emailEnd)){
+                    session.setAttribute("usertype", "admin");
+                    m = new Message(true, "everything works");
 
-                m = new Message(true, "everything works");
-
-                res.setStatus(HttpServletResponse.SC_OK);
+                    res.setStatus(HttpServletResponse.SC_OK);
                 
-                res.sendRedirect("/movie-webapp-1.00/user-home");
+                    res.sendRedirect("/movie-webapp-1.00/admin-page");
+                } else {
+                    session.setAttribute("usertype", "user");
+                    m = new Message(true, "everything works");
+
+                    res.setStatus(HttpServletResponse.SC_OK);
+                
+                    res.sendRedirect("/movie-webapp-1.00/user-home");
+                }
                 
             } else {
                 res.setStatus(ec.getHTTPCode());
