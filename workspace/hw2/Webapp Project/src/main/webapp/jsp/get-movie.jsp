@@ -51,13 +51,10 @@ webapp.resource.Rates" %>
 </header>
 <nav>
   <button class="nav-toggle" aria-label="toggle navigation">&#9776;</button>
-  <ul class="nav-list">
-    <li><a href="#">Home</a></li>
-    <li><a href="#">Movies</a></li>
-    <li><a href="#">About</a></li>
-    <li><a href="#">Contact</a></li>
-    <li><a href="#">Sign Up</a></li>
-    <li><a href="#">Login</a></li>
+  <% User user = (User) session.getAttribute("user"); %>
+    <ul class="nav-list">
+        <li><a href="/movie-webapp-1.00/main-menu">Movies</a></li>
+        <li><a href="/movie-webapp-1.00/user-home"><%= user.getName() %></a></li>
   </ul>
 </nav>
 <main class="container">
@@ -98,7 +95,8 @@ webapp.resource.Rates" %>
         <h2><%= movie.getTitle()%></h2>
         <p><strong>Director:</strong> <%= movie.getDirector()%></p>
         <p><strong>Release Date:</strong> <%= movie.getReleaseDate()%></p>
-        <p><strong>Genre:</strong><%= movie.getGenre()%></p>
+        <p><strong>Genre:</strong> <%= movie.getGenre()%></p>
+        <p><strong>moviedb ID:</strong> <%= movie.getId()%></p>
         <p><a href="<%= movie.getTrailerURL() %>" target="_blank">Trailer</a></p>
       </div>
       <div class="column-title"><h2>Movie Reviews</h2><br>

@@ -37,12 +37,13 @@ webapp.resource.Rates" %>
 </nav>
 <main>
     <div id="form-links" class="form-selector">
-        <button onclick="showSection('movieFormSection')">Movie Form</button>
-        <button onclick="showSection('personFormSection')">Person Form</button>
-        <button onclick="showSection('awardFormSection')">Award Form</button>
-        <button onclick="showSection('modifyMovieSection')">Delete Movie</button>
-        <button onclick="showSection('modifyPersonSection')">Delete Person</button>
-        <button onclick="showSection('modifyAwardSection')">Delete Award</button>
+        <button onclick="showSection('movieFormSection')">Movie Form</button> <br>
+        <button onclick="showSection('personFormSection')">Person Form</button> <br>
+        <button onclick="showSection('awardFormSection')">Award Form</button> <br>
+        <button onclick="showSection('linkFormSection')">Link Movie and Person</button> <br>
+        <button onclick="showSection('modifyMovieSection')">Delete Movie</button> <br>
+        <button onclick="showSection('modifyPersonSection')">Delete Person</button> <br>
+        <button onclick="showSection('modifyAwardSection')">Delete Award</button> <br>
     </div>
 
     <section id="movieFormSection">
@@ -58,6 +59,11 @@ webapp.resource.Rates" %>
     <section id="awardFormSection">
         <h2>Create Award Form</h2>
          <a href="/movie-webapp-1.00/html/add-award.html">Go to form</a>
+    </section>
+    
+    <section id="linkFormSection">
+        <h2>Link Movie and Person</h2>
+         <a href="/movie-webapp-1.00/html/link-movie-person-role.html">Go to form</a>
     </section>
 
     <section id="modifyMovieSection">

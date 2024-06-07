@@ -4,6 +4,7 @@
     Author     : vladislav tikhonov
 --%>
 <%@ page import="webapp.resource.Message"%>
+<%@ page import="webapp.resource.User"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html lang="en">
@@ -24,11 +25,10 @@
 </header>
 <nav>
     <button class="nav-toggle" aria-label="toggle navigation">&#9776;</button>
+    <% User user = (User) session.getAttribute("user"); %>
     <ul class="nav-list">
-        <li><a href="#">Home</a></li>
-        <li><a href="#">Movies</a></li>
-        <li><a href="#">Sign Up</a></li>
-        <li><a href="#">Login</a></li>
+        <li><a href="/movie-webapp-1.00/main-menu">Movies</a></li>
+        <li><a href="/movie-webapp-1.00/user-home"><%= user.getName() %></a></li>
     </ul>
 </nav>
 <main class="container">

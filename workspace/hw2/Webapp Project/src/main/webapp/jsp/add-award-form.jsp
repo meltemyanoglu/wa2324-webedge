@@ -1,3 +1,4 @@
+<%@ page import="webapp.resource.User"%>
 <%@ page contentType="text/html;charset=utf-8" %>
 <!DOCTYPE html>
 <html lang="en">
@@ -11,11 +12,10 @@
 <body>
   <header>
     <nav>
-      <ul>
-        <li><a href="homepage.html">Home</a></li>
-        <li><a href="index.html">Awards</a></li>
-        <li><a href="add-award.html">Add Award</a></li>
-        <li><a href="award-details.html">Award Details</a></li>
+    <% User user = (User) session.getAttribute("user"); %>
+    <ul class="nav-list">
+        <li><a href="/movie-webapp-1.00/main-menu">Movies</a></li>
+        <li><a href="/movie-webapp-1.00/admin-page"><%= user.getName() %></a></li>
       </ul>
     </nav>
   </header>

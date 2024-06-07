@@ -30,16 +30,14 @@ webapp.resource.Rates" %>
 </header>
 <nav>
     <button class="nav-toggle" aria-label="toggle navigation">&#9776;</button>
+    <% User user = (User) session.getAttribute("user"); %>
     <ul class="nav-list">
-        <li><a href="homepage2.html">Home</a></li>
-        <li><a href="MoviePage.html">Movies</a></li>
-        <li><a href="signuppage.html">Sign Up</a></li>
-        <li><a href="loginpage.html">Login</a></li>
+        <li><a href="/movie-webapp-1.00/main-menu">Movies</a></li>
+        <li><a href="/movie-webapp-1.00/user-home"><%= user.getName() %></a></li>
     </ul>
 </nav>
 <div class="form-container">
     <div class="form-box">
-        <% User user = (User) session.getAttribute("user"); %>
         <% Movie movie = (Movie) session.getAttribute("movie"); %>
         <form id="ratingForm" action="/movie-webapp-1.00/createrates" method="POST">
             <input type="hidden" id="useremail" name="useremail" value=<%=user.getEmail()%>>

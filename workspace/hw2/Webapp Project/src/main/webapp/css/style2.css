@@ -397,7 +397,7 @@ input:not(:placeholder-shown) + .placeholder-text {
 }
 .card-description {
     font-size: 1em;
-    color: #555;
+    color: white;
 }
 
 .card-left {

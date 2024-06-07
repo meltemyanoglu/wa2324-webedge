@@ -15,6 +15,7 @@ import webapp.DAO.CreateWatchlistDAO;
 import webapp.resource.Movie;
 import webapp.resource.WatchList;
 import java.util.List;
+import webapp.DAO.DeleteWatchlistDAO;
 
 //import webapp.model.Movie; // Replace with your package path for Movie
 //import webapp.model.WatchList; // Replace with your package path for WatchList
@@ -39,6 +40,8 @@ public final class CreateWatchlistServlet extends AbstractDatabaseServlet {
 
         try {
             // Create a list of Movie objects (modify based on your logic
+            
+            new DeleteWatchlistDAO(getConnection(), watchlistName).access();
 
             // Create a new watchlist object
             watchlist = new WatchList(0, watchlistName, movieIds);

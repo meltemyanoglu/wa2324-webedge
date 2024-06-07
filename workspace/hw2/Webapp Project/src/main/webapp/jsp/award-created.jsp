@@ -4,13 +4,14 @@
     Author     : vladislav tikhonov
 --%>
 <%@ page import="webapp.resource.Message"%>
+<%@ page import="webapp.resource.User"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="refresh" content="7;url=http://localhost:8080/movie-webapp-1.00/html/loginpage.html" />
+    <meta http-equiv="refresh" content="7;url=http://localhost:8080/movie-webapp-1.00/admin-page" />
     <title>Movie Showcase</title>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style3.css">
@@ -25,10 +26,8 @@
 <nav>
     <button class="nav-toggle" aria-label="toggle navigation">&#9776;</button>
     <ul class="nav-list">
-        <li><a href="#">Home</a></li>
-        <li><a href="#">Movies</a></li>
-        <li><a href="#">Sign Up</a></li>
-        <li><a href="#">Login</a></li>
+        <li><a href="/movie-webapp-1.00/main-menu">Movies</a></li>
+        <li><a href="/movie-webapp-1.00/admin-page"><%= user.getName() %></a></li>
     </ul>
 </nav>
 <main class="container">

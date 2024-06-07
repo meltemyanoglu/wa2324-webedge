@@ -4,7 +4,15 @@
     Author     : vladislavtihonov
 --%>
 
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@page import="java.sql.Connection"%>
+<%@page import="webapp.DAO.GetMovieByIdDAO"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="webapp.resource.WatchList, webapp.resource.Movie, 
+webapp.resource.User, webapp.DAO.GetMovieByIdDAO, java.sql.Connection, 
+webapp.resource.Rates" %>
+<%@ page import="java.sql.*" %>
+<%@ page import="java.util.List"%>
+<%@ page import="java.lang.String"%>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -24,13 +32,13 @@
 <nav>
     <button class="nav-toggle" aria-label="toggle navigation">&#9776;</button>
     <ul class="nav-list">
-        <li><a href="#">Home</a></li>
-        <li><a href="#">Movies</a></li>
-        <li><a href="#">Sign Up</a></li>
-        <li><a href="#">Login</a></li>
+        <% User user = (User) session.getAttribute("user"); %>
+        <li><a href="/movie-webapp-1.00/main-menu">Movies</a></li>
+        <li><a href="/movie-webapp-1.00/user-home"><%= user.getName() %></a></li>
     </ul>
 </nav>
 <main class="container">
+    <h1>Create watchlist</h1>
     <div class="form">
 
 
@@ -38,7 +46,7 @@
             <div id="login">
 
                 <form action="/movie-webapp-1.00/create-watchlist" method="post">
-                     <input type="hidden" id="watchlist_name" name="watchlist_name" value="test@test.com">
+                     <input type="hidden" id="watchlist_name" name="watchlist_name" value=<%=user.getEmail()%>>
 
                         <div class="field-wrap">
                             <label for="ids">

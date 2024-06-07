@@ -58,8 +58,8 @@ public class UserHomeServlet extends AbstractDatabaseServlet {
         try (Connection con = getConnection()) {
             
             if (session.getAttribute("user") != null) {
-                //User user = (User) session.getAttribute("user");
-                User user = new User("johndoe@gmail.com", "John", "Doe", "johndoe", "12345678");
+                User user = (User) session.getAttribute("user");
+                //User user = new User("johndoe@gmail.com", "John", "Doe", "johndoe", "12345678");
 
                 GetWatchlistByUserEmailDAO userWatchlistDAO = new GetWatchlistByUserEmailDAO(con, user);
                 Integer[] userMovies = userWatchlistDAO.access().getOutputParam();

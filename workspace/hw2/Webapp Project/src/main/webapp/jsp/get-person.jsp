@@ -1,6 +1,7 @@
 <%@ page import="java.util.Random"%>
 <%@ page import="webapp.resource.Person"%>
 <%@ page import="webapp.resource.Movie"%>
+<%@ page import="webapp.resource.User"%>
 <%@ page import="java.util.List"%>
 <%@ page import="webapp.resource.Award"%>
 <%@ page import="org.javatuples.Pair"%>
@@ -22,11 +23,10 @@
     </div>
 </header>
 <nav>
+  <% User user = (User) session.getAttribute("user"); %>
     <ul class="nav-list">
-        <li><a href="#">Home</a></li>
-        <li><a href="#">Movies</a></li>
-        <li><a href="#">Sign Up</a></li>
-        <li><a href="#">Login</a></li>
+        <li><a href="/movie-webapp-1.00/main-menu">Movies</a></li>
+        <li><a href="/movie-webapp-1.00/user-home"><%= user.getName() %></a></li>
     </ul>
 </nav>
 		
@@ -49,6 +49,12 @@
                                                 <small class="person-description">
                                                     <%
                                                     out.println(", Date of Birth: " + p.getBirthdate() + ", Place of Birth: " + p.getBirthplace());
+                                                    %>
+                                                </small>
+                                                
+                                                <small class="person-description">
+                                                    <%
+                                                    out.println(", moviedb ID: " + p.getId());
                                                     %>
                                                 </small>
 					</div>

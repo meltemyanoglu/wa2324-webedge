@@ -32,7 +32,7 @@ webapp.resource.Rates" %>
     <button class="nav-toggle" aria-label="toggle navigation">&#9776;</button>
     <ul class="nav-list">
         <% User user = (User) session.getAttribute("user"); %>
-        <li><a href="#">Movies</a></li>
+        <li><a href="/movie-webapp-1.00/main-menu">Movies</a></li>
         <li><a href="/movie-webapp-1.00/user-home"><%= user.getName() %></a></li>
     </ul>
 </nav>
