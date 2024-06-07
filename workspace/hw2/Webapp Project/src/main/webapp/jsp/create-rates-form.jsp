@@ -3,7 +3,7 @@
     Created on : Apr 27, 2024, 09:20:12 PM
     Author     : Kejsi Bimaj
 --%>
-
+<%@ page import="webapp.resource.User"%>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
@@ -23,9 +23,9 @@
 <nav>
     <button class="nav-toggle" aria-label="toggle navigation">&#9776;</button>
     <ul class="nav-list">
-        <li><a href="/movie-webapp-1.00/user-home"><%= user.getName() %></a></li>
+        <% User user = (User) session.getAttribute("user"); %>
         <li><a href="/movie-webapp-1.00/main-menu">Movies</a></li>
-        <li><a href="/movie-webapp-1.00/user-login?query=logout">Logout</a></li>
+        <li><a href="/movie-webapp-1.00/user-home"><%= user.getName() %></a></li>
     </ul>
 </nav>
 <h1>Rating Confirmation</h1>
