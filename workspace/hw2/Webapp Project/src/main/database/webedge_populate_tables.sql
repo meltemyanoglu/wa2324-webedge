@@ -30,7 +30,9 @@ VALUES
     ('davidmitchell@yahoo.com', 'David', 'Mitchell', 'davidm', 'Dav!d!@#'),
     ('lillianperez@gmail.com', 'Lillian', 'Perez', 'lillianp', 'L!ll!@n#'),
     ('lucasroberts@hotmail.com', 'Lucas', 'Roberts', 'lucasr', 'Luc@s!@#'),
-    ('averyhill@yahoo.com', 'Avery', 'Hill', 'averyh', 'Av3ry!@#');
+    ('averyhill@yahoo.com', 'Avery', 'Hill', 'averyh', 'Av3ry!@#'),
+    ('jjeff@moviedb.com', 'John', 'Jefferson', 'jjeff', '12345'),
+    ('ahill@mail.com', 'Avery', 'Hill', 'averyh', 'test');
 
 
 INSERT INTO Person (personID, name, surname, shortBio, birthplace, birthdate, photolink, role)
